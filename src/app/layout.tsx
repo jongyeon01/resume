@@ -1,0 +1,34 @@
+import type { Metadata } from "next";
+import { Syne, Outfit } from "next/font/google";
+import "./globals.css";
+
+const syne = Syne({
+  subsets: ["latin"],
+  variable: "--font-syne",
+  display: "swap",
+});
+
+const outfit = Outfit({
+  subsets: ["latin"],
+  variable: "--font-outfit",
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  title: "Resume | Developer",
+  description: "개발자 이력서",
+};
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <html lang="ko" className={`scroll-smooth ${syne.variable} ${outfit.variable}`}>
+      <body className="font-[family-name:var(--font-outfit)] bg-bg text-text antialiased">
+        {children}
+      </body>
+    </html>
+  );
+}

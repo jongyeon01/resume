@@ -1,0 +1,29 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## 프로젝트 개요
+Next.js 16 App Router + React 19 + Tailwind v4 기반 1페이지 개발자 이력서. 브라우저 인쇄(A4) PDF 출력 전제.
+
+## 개발 명령어
+- `npm run dev` 개발 서버
+- `npm run build` / `npm start` 빌드·실행
+- `npm run lint` ESLint (eslint-config-next)
+
+## 핵심 원칙
+- 다크 테마 + accent `#f17400`. 색·폰트는 `globals.css` CSS 변수와 `@theme inline`으로 관리.
+- 폰트: 제목 Syne, 본문 Outfit (`layout.tsx`에서 next/font).
+- 모든 섹션은 `Section.tsx` 래퍼(인덱스/라벨/디바이더) 재사용. 새 섹션은 index 증가시켜 추가.
+- 애니메이션은 framer-motion. `"use client"` 필수.
+- 인쇄(@media print): 다크→라이트 반전, 노이즈 제거, `[style*="opacity/transform"]` 무력화로 모션 잔재 제거, `.print-hidden`으로 화면 전용 요소 숨김.
+- 경로 별칭 `@/*` → `src/*`.
+- 실제 내용은 컴포넌트 내 `TODO` 플레이스홀더 직접 교체.
+
+## 프로젝트 트리
+```
+src/
+  app/           layout.tsx, page.tsx(섹션 조립), globals.css(테마·인쇄)
+  components/    Hero, Experience, Projects, Skills, Education, Footer,
+                 Section(공통 래퍼), PrintButton(window.print)
+docs/            history.md(작업 기록)
+```
