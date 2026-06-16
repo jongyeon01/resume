@@ -12,9 +12,9 @@ export default function Home() {
       <PrintButton />
       <main>
         <Hero />
-        <Experience />
-        <Projects />
         <Skills />
+        <Projects />
+        <Experience />
         <Education />
       </main>
       <Footer />

@@ -9,7 +9,7 @@ import { experiences } from "@/data/experiences";
  */
 export default function Experience() {
   return (
-    <Section id="experience" index="01" label="Experience">
+    <Section id="experience" index="03" label="Experience">
       <div className="space-y-12">
         {experiences.map((exp) => (
           <div key={exp.company} className="grid gap-2 md:grid-cols-4">
