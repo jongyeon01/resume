@@ -13,7 +13,8 @@ Next.js 16 App Router + React 19 + Tailwind v4 기반 1페이지 개발자 이�
 ## 핵심 원칙
 - 다크 테마 + accent `#f17400`. 색·폰트는 `globals.css` CSS 변수와 `@theme inline`으로 관리.
 - 폰트: 제목 Syne, 본문 Outfit (`layout.tsx`에서 next/font).
-- 모든 섹션은 `Section.tsx` 래퍼(인덱스/라벨/디바이더) 재사용. 새 섹션은 index 증가시켜 추가.
+- 섹션 순서: 기본정보(Hero)→기술스택(01)→프로젝트(02)→경력(03)→교육(04). Hero는 프로필 이미지+포트폴리오 외부링크 버튼 포함.
+- 본문 섹션은 `Section.tsx` 래퍼(인덱스/라벨/디바이더) 재사용. 추가 시 index 증가.
 - 애니메이션은 framer-motion. `"use client"` 필수.
 - 인쇄(@media print): 다크→라이트 반전, 노이즈 제거, `[style*="opacity/transform"]` 무력화로 모션 잔재 제거, `.print-hidden`으로 화면 전용 요소 숨김.
 - 경로 별칭 `@/*` → `src/*`.
@@ -23,8 +24,9 @@ Next.js 16 App Router + React 19 + Tailwind v4 기반 1페이지 개발자 이�
 ```
 src/
   app/           layout.tsx, page.tsx(섹션 조립), globals.css(테마·인쇄)
-  components/    Hero, Experience, Projects, Skills, Education, Footer,
+  components/    Hero, Skills, Projects, Experience, Education, Footer,
                  Section(공통 래퍼), PrintButton(window.print)
   data/          profile, experiences, projects, skills, education(콘텐츠)
+public/          profile-placeholder.svg(프로필 이미지)
 docs/            history.md(작업 기록)
 ```
