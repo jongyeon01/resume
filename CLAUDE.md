@@ -17,7 +17,7 @@ Next.js 16 App Router + React 19 + Tailwind v4 기반 1페이지 개발자 이�
 - 애니메이션은 framer-motion. `"use client"` 필수.
 - 인쇄(@media print): 다크→라이트 반전, 노이즈 제거, `[style*="opacity/transform"]` 무력화로 모션 잔재 제거, `.print-hidden`으로 화면 전용 요소 숨김.
 - 경로 별칭 `@/*` → `src/*`.
-- 실제 내용은 컴포넌트 내 `TODO` 플레이스홀더 직접 교체.
+- 실제 내용은 `src/data/*.ts`의 플레이스홀더 직접 교체.
 
 ## 프로젝트 트리
 ```
@@ -25,5 +25,6 @@ src/
   app/           layout.tsx, page.tsx(섹션 조립), globals.css(테마·인쇄)
   components/    Hero, Experience, Projects, Skills, Education, Footer,
                  Section(공통 래퍼), PrintButton(window.print)
+  data/          profile, experiences, projects, skills, education(콘텐츠)
 docs/            history.md(작업 기록)
 ```
