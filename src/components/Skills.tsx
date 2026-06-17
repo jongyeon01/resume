@@ -9,7 +9,7 @@ import { skillCategories } from "@/data/skills";
  */
 export default function Skills() {
   return (
-    <Section id="skills" index="01" label="Skills">
+    <Section id="skills" index="02" label="Skills">
       <div className="grid gap-8 sm:grid-cols-2 md:grid-cols-3">
         {skillCategories.map(({ category, items }) => (
           <div key={category}>
