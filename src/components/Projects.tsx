@@ -9,7 +9,7 @@ import { projects } from "@/data/projects";
  */
 export default function Projects() {
   return (
-    <Section id="projects" index="02" label="Projects">
+    <Section id="projects" index="03" label="Projects">
       <div className="grid gap-6 sm:grid-cols-2">
         {projects.map((project) => (
           <div

@@ -9,7 +9,7 @@ import { education } from "@/data/education";
  */
 export default function Education() {
   return (
-    <Section id="education" index="04" label="Education">
+    <Section id="education" index="05" label="Education">
       <div className="space-y-8">
         {education.map((edu) => (
           <div key={edu.school} className="grid gap-2 md:grid-cols-4">
