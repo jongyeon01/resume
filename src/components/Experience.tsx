@@ -1,7 +1,8 @@
 "use client";
 
 import Section from "./Section";
-import { experiences } from "@/data/experiences";
+import SectionHeading from "./SectionHeading";
+import { experiences, experiencesHeading } from "@/data/experiences";
 
 /**
  * 경력 섹션 — 회사 / 기간 / 역할 / 성과.
@@ -10,6 +11,7 @@ import { experiences } from "@/data/experiences";
 export default function Experience() {
   return (
     <Section id="experience" index="04" label="Experience">
+      <SectionHeading {...experiencesHeading} />
       <div className="space-y-12">
         {experiences.map((exp) => (
           <div key={exp.company} className="grid gap-2 md:grid-cols-4">

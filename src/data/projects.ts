@@ -1,3 +1,5 @@
+import type { SectionHeading } from "./section";
+
 export interface Project {
   title: string;
   description: string;
@@ -5,6 +7,12 @@ export interface Project {
   github?: string;
   demo?: string;
 }
+
+export const projectsHeading: SectionHeading = {
+  headingLead: "아이디어를\n",
+  headingAccent: "현실",
+  headingTrail: "로 만듭니다",
+};
 
 export const projects: Project[] = [
   {

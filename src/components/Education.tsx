@@ -1,7 +1,8 @@
 "use client";
 
 import Section from "./Section";
-import { education } from "@/data/education";
+import SectionHeading from "./SectionHeading";
+import { education, educationHeading } from "@/data/education";
 
 /**
  * 학력 / 자격 섹션.
@@ -10,6 +11,7 @@ import { education } from "@/data/education";
 export default function Education() {
   return (
     <Section id="education" index="05" label="Education">
+      <SectionHeading {...educationHeading} />
       <div className="space-y-8">
         {education.map((edu) => (
           <div key={edu.school} className="grid gap-2 md:grid-cols-4">
