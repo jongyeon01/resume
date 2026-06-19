@@ -1,7 +1,8 @@
 "use client";
 
 import Section from "./Section";
-import { skillCategories } from "@/data/skills";
+import SectionHeading from "./SectionHeading";
+import { skillCategories, skillsHeading } from "@/data/skills";
 
 /**
  * 스킬 섹션 — 카테고리별 기술 스택.
@@ -10,6 +11,7 @@ import { skillCategories } from "@/data/skills";
 export default function Skills() {
   return (
     <Section id="skills" index="02" label="Skills">
+      <SectionHeading {...skillsHeading} />
       <div className="grid gap-8 sm:grid-cols-2 md:grid-cols-3">
         {skillCategories.map(({ category, items }) => (
           <div key={category}>

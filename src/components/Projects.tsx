@@ -1,7 +1,8 @@
 "use client";
 
 import Section from "./Section";
-import { projects } from "@/data/projects";
+import SectionHeading from "./SectionHeading";
+import { projects, projectsHeading } from "@/data/projects";
 
 /**
  * 프로젝트 섹션 — 대표 프로젝트 카드.
@@ -10,6 +11,7 @@ import { projects } from "@/data/projects";
 export default function Projects() {
   return (
     <Section id="projects" index="03" label="Projects">
+      <SectionHeading {...projectsHeading} />
       <div className="grid gap-6 sm:grid-cols-2">
         {projects.map((project) => (
           <div
