@@ -1,7 +1,9 @@
 "use client";
 
+import { motion } from "framer-motion";
 import Section from "./Section";
 import SectionHeading from "./SectionHeading";
+import { staggerList, fadeUpItem } from "@/lib/motion";
 import { experiences, experiencesHeading } from "@/data/experiences";
 
 /**
@@ -12,9 +14,15 @@ export default function Experience() {
   return (
     <Section id="experience" index="04" label="Experience">
       <SectionHeading {...experiencesHeading} />
-      <div className="space-y-12">
+      <motion.div
+        variants={staggerList}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true }}
+        className="space-y-12"
+      >
         {experiences.map((exp) => (
-          <div key={exp.company} className="grid gap-2 md:grid-cols-4">
+          <motion.div key={exp.company} variants={fadeUpItem} className="grid gap-2 md:grid-cols-4">
             <div className="md:col-span-1 font-mono text-xs sm:text-sm text-text-muted">
               {exp.period}
             </div>
@@ -29,9 +37,9 @@ export default function Experience() {
                 ))}
               </ul>
             </div>
-          </div>
+          </motion.div>
         ))}
-      </div>
+      </motion.div>
     </Section>
   );
 }
