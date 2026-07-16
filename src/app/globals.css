@@ -35,17 +35,74 @@ body {
   color: var(--color-text);
 }
 
-/* Noise grain overlay */
+/* Ambient glow — 화면 전용 accent 광원, 느린 드리프트 (인쇄 시 제거) */
 body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(700px circle at 85% 8%, rgba(241, 116, 0, 0.09), transparent 65%),
+    radial-gradient(1000px circle at 8% 95%, rgba(241, 116, 0, 0.05), transparent 65%),
+    radial-gradient(600px circle at 45% 55%, rgba(241, 116, 0, 0.03), transparent 70%);
+  animation: ambient-drift 24s ease-in-out infinite alternate;
+}
+
+@keyframes ambient-drift {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(2%, -2%, 0) scale(1.06);
+  }
+}
+
+/* Film grain — 화면 전용 미세 질감 (인쇄 시 제거) */
+body::after {
   content: "";
   position: fixed;
   inset: 0;
   z-index: 9999;
   pointer-events: none;
-  opacity: 0.03;
+  opacity: 0.02;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
   background-repeat: repeat;
   background-size: 256px 256px;
+}
+
+/* 프로필 conic 링 회전 */
+@keyframes ring-spin {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+.animate-ring-spin {
+  animation: ring-spin 8s linear infinite;
+}
+
+/* Accent 텍스트 글로우 — 인쇄 시 제거 */
+.glow-accent {
+  filter: drop-shadow(0 0 18px rgba(241, 116, 0, 0.35));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before,
+  .animate-ring-spin {
+    animation: none;
+  }
+}
+
+/* Accent gradient text — 인쇄에서는 단색 accent로 폴백 */
+.text-gradient-accent {
+  background: linear-gradient(120deg, #ffa04d 0%, #f17400 55%, #ff8c1a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 /* Custom scrollbar */
@@ -58,26 +115,24 @@ body::before {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--color-accent-20);
+  background: rgba(255, 255, 255, 0.12);
   border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--color-accent);
+  background: rgba(255, 255, 255, 0.24);
 }
 
-/* Section divider */
+/* Section divider — accent가 스며든 1px 시머 헤어라인 */
 .section-divider {
   height: 1px;
   background: linear-gradient(
     90deg,
     transparent 0%,
-    var(--color-border-accent) 20%,
-    var(--color-accent) 50%,
-    var(--color-border-accent) 80%,
+    rgba(241, 116, 0, 0.35) 25%,
+    rgba(255, 255, 255, 0.14) 55%,
     transparent 100%
   );
-  opacity: 0.4;
 }
 
 /* Selection */
@@ -89,7 +144,6 @@ body::before {
 /* ---------------------------------------------------------------------------
    Print / PDF (A4)
    화면용 디자인은 그대로 두고, 인쇄 시에만 가독성 위주로 전환한다.
-   - 노이즈 그레인 오버레이 제거
    - 다크 → 라이트 반전(잉크 절약 + 가독성)
    - 애니메이션으로 숨겨진 요소가 안 보이는 문제 방지(opacity/transform 무력화)
    - 섹션 단위 페이지 나눔
@@ -109,15 +163,33 @@ body::before {
     color: #1a1a1a !important;
   }
 
-  /* 노이즈 그레인 제거 */
-  body::before {
+  /* 앰비언트 광원·필름 그레인 제거 */
+  body::before,
+  body::after {
     display: none !important;
   }
 
-  /* accent 색은 인쇄에서도 강제 출력 */
+  /* 그라데이션 텍스트는 투명 처리되므로 단색 accent로 폴백 */
+  .text-gradient-accent {
+    background: none !important;
+    -webkit-text-fill-color: var(--color-accent) !important;
+    color: var(--color-accent) !important;
+  }
+
+  /* 화면 전용 글로우·링 애니메이션 제거 */
+  .glow-accent {
+    filter: none !important;
+  }
+  .animate-ring-spin {
+    animation: none !important;
+    display: none !important;
+  }
+
+  /* accent 색은 인쇄에서도 강제 출력, 글로우 섀도는 제거 */
   * {
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
+    box-shadow: none !important;
   }
 
   /* Framer Motion이 초기 상태(opacity:0, translateY)로 멈춰 인쇄 시
