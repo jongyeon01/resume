@@ -14,14 +14,14 @@ export default function SectionHeading({
 }: SectionHeadingData) {
   return (
     <motion.h2
-      initial={{ opacity: 0, y: 30 }}
+      initial={{ opacity: 0, y: 12 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      transition={{ duration: 0.6, delay: 0.2 }}
-      className="font-[family-name:var(--font-syne)] text-2xl sm:text-3xl md:text-4xl font-extrabold leading-tight tracking-tight mb-8 sm:mb-10 md:mb-12 whitespace-pre-line"
+      transition={{ duration: 0.6, ease: [0.32, 0.72, 0, 1] }}
+      className="font-[family-name:var(--font-syne)] text-2xl sm:text-3xl md:text-4xl font-bold leading-tight tracking-tight mb-8 sm:mb-10 md:mb-12 whitespace-pre-line"
     >
       {headingLead}
-      <span className="text-accent">{headingAccent}</span>
+      <span className="text-gradient-accent">{headingAccent}</span>
       {headingTrail}
     </motion.h2>
   );
