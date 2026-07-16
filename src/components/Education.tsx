@@ -1,7 +1,9 @@
 "use client";
 
+import { motion } from "framer-motion";
 import Section from "./Section";
 import SectionHeading from "./SectionHeading";
+import { staggerList, fadeUpItem } from "@/lib/motion";
 import { education, educationHeading } from "@/data/education";
 
 /**
@@ -12,9 +14,15 @@ export default function Education() {
   return (
     <Section id="education" index="05" label="Education">
       <SectionHeading {...educationHeading} />
-      <div className="space-y-8">
+      <motion.div
+        variants={staggerList}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true }}
+        className="space-y-8"
+      >
         {education.map((edu) => (
-          <div key={edu.school} className="grid gap-2 md:grid-cols-4">
+          <motion.div key={edu.school} variants={fadeUpItem} className="grid gap-2 md:grid-cols-4">
             <div className="md:col-span-1 font-mono text-xs sm:text-sm text-text-muted">
               {edu.period}
             </div>
@@ -26,9 +34,9 @@ export default function Education() {
                 {edu.degree}
               </p>
             </div>
-          </div>
+          </motion.div>
         ))}
-      </div>
+      </motion.div>
     </Section>
   );
 }
