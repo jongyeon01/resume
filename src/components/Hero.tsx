@@ -27,9 +27,8 @@ const staggerChars = (text: string, prefix: string) =>
 /**
  * 이력서 상단 헤더(기본정보).
  * - 헤드라인은 글자 단위 스태거 리빌, 이름은 그라데이션+글로우 단일 유닛
- * - 프로필은 더블 베젤 + 회전 conic 링(화면 전용)
+ * - 프로필은 더블 베젤 + 회전 conic 링
  * - 스크롤 시 이미지/텍스트가 다른 속도로 밀리는 미세 패럴랙스
- * - glow·도트 그리드·링·스크롤 인디케이터는 화면 전용(.print-hidden)
  */
 export default function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -47,10 +46,10 @@ export default function Hero() {
       className="relative flex min-h-screen items-center overflow-x-clip px-5 sm:px-6 md:px-8 lg:px-10"
     >
       {/* Background glow */}
-      <div className="print-hidden pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[400px] sm:w-[600px] sm:h-[600px] md:w-[800px] md:h-[800px] rounded-full bg-accent/[0.06] blur-[80px] sm:blur-[100px] md:blur-[120px]" />
+      <div className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[400px] sm:w-[600px] sm:h-[600px] md:w-[800px] md:h-[800px] rounded-full bg-accent/[0.06] blur-[80px] sm:blur-[100px] md:blur-[120px]" />
 
       {/* Dot grid — 중앙만 은은하게 드러나는 점 패턴 */}
-      <div className="print-hidden pointer-events-none absolute inset-0 [background-image:radial-gradient(rgba(255,255,255,0.07)_1px,transparent_1px)] [background-size:32px_32px] [mask-image:radial-gradient(ellipse_65%_60%_at_50%_45%,black,transparent)]" />
+      <div className="pointer-events-none absolute inset-0 [background-image:radial-gradient(rgba(255,255,255,0.07)_1px,transparent_1px)] [background-size:32px_32px] [mask-image:radial-gradient(ellipse_65%_60%_at_50%_45%,black,transparent)]" />
 
       <div className="mx-auto w-full max-w-7xl">
         <div className="flex flex-col gap-10 md:flex-row md:items-center md:gap-12 lg:gap-16">
@@ -64,7 +63,7 @@ export default function Hero() {
           >
             <div className="relative w-fit overflow-hidden rounded-[2rem] p-px">
               {/* 회전 conic 링 — 셸의 불투명 배경이 중앙을 가려 1px 프레임만 보인다 */}
-              <div className="print-hidden pointer-events-none absolute inset-0">
+              <div className="pointer-events-none absolute inset-0">
                 <div className="animate-ring-spin absolute left-1/2 top-1/2 aspect-square w-[160%] [background:conic-gradient(from_0deg,transparent_0%,rgba(241,116,0,0.55)_10%,transparent_22%)]" />
               </div>
               <div className="relative rounded-[calc(2rem-1px)] border border-white/10 bg-bg-elevated p-2 shadow-[inset_0_1px_1px_rgba(255,255,255,0.06)]">
@@ -153,7 +152,7 @@ export default function Hero() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.6, delay: 0.8 }}
-        className="print-hidden absolute bottom-6 sm:bottom-10 left-1/2 -translate-x-1/2 hidden sm:flex flex-col items-center gap-2"
+        className="absolute bottom-6 sm:bottom-10 left-1/2 -translate-x-1/2 hidden sm:flex flex-col items-center gap-2"
       >
         <span className="text-[10px] font-mono uppercase tracking-[0.3em] text-text-muted">
           Scroll
