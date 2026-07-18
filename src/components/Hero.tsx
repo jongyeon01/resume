@@ -138,11 +138,31 @@ export default function Hero() {
               {renderAccent(profile.summary)}
             </motion.p>
 
+            {/* 핵심 성과 지표 스트립 — 첫 화면에서 근거 숫자 노출 */}
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.65, ease: EASE }}
-              className="mt-8 sm:mt-10 flex flex-wrap gap-3 sm:gap-4"
+              className="mt-8 sm:mt-10 flex flex-wrap gap-x-10 gap-y-4 sm:gap-x-14 border-t border-white/10 pt-6 sm:pt-7"
+            >
+              {profile.stats.map((stat) => (
+                <div key={stat.label}>
+                  <div className="font-[family-name:var(--font-syne)] text-xl sm:text-2xl font-bold text-gradient-accent">
+                    <StatValue value={stat.value} />
+                  </div>
+                  <div className="mt-1 font-mono text-[10px] sm:text-xs uppercase tracking-widest text-text-muted">
+                    {stat.label}
+                  </div>
+                </div>
+              ))}
+            </motion.div>
+
+            {/* 주 CTA — 지표로 근거를 확인한 뒤 행동으로 잇는 동선 */}
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.8, ease: EASE }}
+              className="mt-8 sm:mt-10"
             >
               <a
                 href="#projects"
@@ -160,33 +180,6 @@ export default function Hero() {
                   <ArrowRight className="h-3.5 w-3.5" strokeWidth={2} />
                 </span>
               </a>
-              <a
-                href={profile.portfolioUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center rounded-full border border-white/10 px-6 sm:px-7 py-3 sm:py-3.5 text-sm font-semibold text-text transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] hover:border-accent/60 hover:text-accent active:scale-[0.98]"
-              >
-                연락하기
-              </a>
-            </motion.div>
-
-            {/* 핵심 성과 지표 스트립 — 첫 화면에서 근거 숫자 노출 */}
-            <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.8, ease: EASE }}
-              className="mt-10 sm:mt-12 flex flex-wrap gap-x-10 gap-y-4 sm:gap-x-14 border-t border-white/10 pt-6 sm:pt-7"
-            >
-              {profile.stats.map((stat) => (
-                <div key={stat.label}>
-                  <div className="font-[family-name:var(--font-syne)] text-xl sm:text-2xl font-bold text-gradient-accent">
-                    <StatValue value={stat.value} />
-                  </div>
-                  <div className="mt-1 font-mono text-[10px] sm:text-xs uppercase tracking-widest text-text-muted">
-                    {stat.label}
-                  </div>
-                </div>
-              ))}
             </motion.div>
           </motion.div>
         </div>
