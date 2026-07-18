@@ -3,7 +3,6 @@
 import { useRef } from "react";
 import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { ArrowRight } from "lucide-react";
 import { profile } from "@/data/profile";
 import { EASE } from "@/lib/motion";
 import { renderAccent } from "@/lib/accent";
@@ -29,7 +28,6 @@ const staggerChars = (text: string, prefix: string) =>
  * 이력서 상단 헤더(기본정보).
  * - 헤드라인은 글자 단위 스태거 리빌, 이름은 그라데이션+글로우 단일 유닛
  * - 프로필은 더블 베젤 + 회전 conic 링(화면 전용)
- * - 주 CTA는 마그네틱 + 샤인 스윕 + accent 글로우
  * - 스크롤 시 이미지/텍스트가 다른 속도로 밀리는 미세 패럴랙스
  * - glow·도트 그리드·링·스크롤 인디케이터는 화면 전용(.print-hidden)
  */
@@ -41,16 +39,6 @@ export default function Hero() {
   });
   const photoY = useTransform(scrollYProgress, [0, 1], [0, 60]);
   const textY = useTransform(scrollYProgress, [0, 1], [0, -40]);
-
-  const handleMagnet = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const dx = (e.clientX - rect.left - rect.width / 2) * 0.2;
-    const dy = (e.clientY - rect.top - rect.height / 2) * 0.3;
-    e.currentTarget.style.transform = `translate(${dx}px, ${dy}px)`;
-  };
-  const resetMagnet = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    e.currentTarget.style.transform = "";
-  };
 
   return (
     <section
@@ -138,14 +126,13 @@ export default function Hero() {
               {renderAccent(profile.summary)}
             </motion.p>
 
-            {/* 지표 + 주 CTA 한 행 — 근거 숫자 옆에 행동 버튼 */}
+            {/* 핵심 성과 지표 스트립 — 첫 화면에서 근거 숫자 노출 */}
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.65, ease: EASE }}
-              className="mt-8 sm:mt-10 flex flex-wrap items-center justify-between gap-x-10 gap-y-6 border-t border-white/10 pt-6 sm:pt-7"
+              className="mt-8 sm:mt-10 flex flex-wrap gap-x-10 gap-y-4 sm:gap-x-14 border-t border-white/10 pt-6 sm:pt-7"
             >
-              <div className="flex flex-wrap gap-x-10 gap-y-4 sm:gap-x-14">
               {profile.stats.map((stat) => (
                 <div key={stat.label}>
                   <div className="font-[family-name:var(--font-syne)] text-xl sm:text-2xl font-bold text-gradient-accent">
@@ -156,24 +143,6 @@ export default function Hero() {
                   </div>
                 </div>
               ))}
-              </div>
-
-              <a
-                href="#projects"
-                onMouseMove={handleMagnet}
-                onMouseLeave={resetMagnet}
-                className="group relative inline-flex items-center gap-3 overflow-hidden rounded-full bg-accent py-2 pl-6 pr-2 text-sm font-semibold text-bg shadow-[0_0_36px_rgba(241,116,0,0.3)] transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] hover:bg-accent/90 hover:shadow-[0_0_56px_rgba(241,116,0,0.45)] active:scale-[0.98]"
-              >
-                {/* 샤인 스윕 — hover 시 하이라이트가 표면을 훑고 지나간다 */}
-                <span
-                  aria-hidden
-                  className="print-hidden pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:translate-x-full"
-                />
-                프로젝트 보기
-                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-black/15 transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:-translate-y-px group-hover:translate-x-0.5">
-                  <ArrowRight className="h-3.5 w-3.5" strokeWidth={2} />
-                </span>
-              </a>
             </motion.div>
           </motion.div>
         </div>
