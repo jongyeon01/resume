@@ -138,13 +138,14 @@ export default function Hero() {
               {renderAccent(profile.summary)}
             </motion.p>
 
-            {/* 핵심 성과 지표 스트립 — 첫 화면에서 근거 숫자 노출 */}
+            {/* 지표 + 주 CTA 한 행 — 근거 숫자 옆에 행동 버튼 */}
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.65, ease: EASE }}
-              className="mt-8 sm:mt-10 flex flex-wrap gap-x-10 gap-y-4 sm:gap-x-14 border-t border-white/10 pt-6 sm:pt-7"
+              className="mt-8 sm:mt-10 flex flex-wrap items-center justify-between gap-x-10 gap-y-6 border-t border-white/10 pt-6 sm:pt-7"
             >
+              <div className="flex flex-wrap gap-x-10 gap-y-4 sm:gap-x-14">
               {profile.stats.map((stat) => (
                 <div key={stat.label}>
                   <div className="font-[family-name:var(--font-syne)] text-xl sm:text-2xl font-bold text-gradient-accent">
@@ -155,15 +156,8 @@ export default function Hero() {
                   </div>
                 </div>
               ))}
-            </motion.div>
+              </div>
 
-            {/* 주 CTA — 지표로 근거를 확인한 뒤 행동으로 잇는 동선 */}
-            <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.8, ease: EASE }}
-              className="mt-8 sm:mt-10"
-            >
               <a
                 href="#projects"
                 onMouseMove={handleMagnet}
