@@ -6,11 +6,24 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { profile } from "@/data/profile";
 import { EASE } from "@/lib/motion";
+import { renderAccent } from "@/lib/accent";
+import StatValue from "./StatValue";
 
 const headChar = {
   hidden: { opacity: 0, y: 24 },
   visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: EASE } },
 };
+
+/** \n은 <br>로, 글자는 스태거 span으로. 공백은 nbsp 유지 */
+const staggerChars = (text: string, prefix: string) =>
+  text.split("\n").flatMap((line, li) => [
+    ...(li > 0 ? [<br key={`${prefix}-br${li}`} />] : []),
+    ...line.split("").map((ch, ci) => (
+      <motion.span key={`${prefix}${li}-${ci}`} variants={headChar} className="inline-block">
+        {ch === " " ? "\u00A0" : ch}
+      </motion.span>
+    )),
+  ]);
 
 /**
  * 이력서 상단 헤더(기본정보).
@@ -103,23 +116,17 @@ export default function Hero() {
               variants={{ visible: { transition: { staggerChildren: 0.035, delayChildren: 0.15 } } }}
               className="font-[family-name:var(--font-syne)] text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.1] tracking-tight"
             >
-              {"안녕하세요,".split("").map((ch, i) => (
-                <motion.span key={`l${i}`} variants={headChar} className="inline-block">
-                  {ch}
+              {staggerChars(profile.headlineLead, "l")}
+              {/* 이름+마무리는 한 어절로 묶어 중간 줄바꿈 방지 */}
+              <span className="whitespace-nowrap">
+                <motion.span
+                  variants={headChar}
+                  className="glow-accent text-gradient-accent inline-block"
+                >
+                  {profile.name}
                 </motion.span>
-              ))}
-              <br />
-              <motion.span
-                variants={headChar}
-                className="glow-accent text-gradient-accent inline-block"
-              >
-                {profile.name}
-              </motion.span>
-              {"입니다.".split("").map((ch, i) => (
-                <motion.span key={`t${i}`} variants={headChar} className="inline-block">
-                  {ch}
-                </motion.span>
-              ))}
+                {staggerChars(profile.headlineTrail, "t")}
+              </span>
             </motion.h1>
 
             <motion.p
@@ -128,7 +135,7 @@ export default function Hero() {
               transition={{ duration: 0.6, delay: 0.5, ease: EASE }}
               className="mt-6 sm:mt-8 max-w-xl text-base sm:text-lg md:text-xl leading-relaxed text-text-muted"
             >
-              {profile.summary}
+              {renderAccent(profile.summary)}
             </motion.p>
 
             <motion.div
@@ -161,6 +168,25 @@ export default function Hero() {
               >
                 연락하기
               </a>
+            </motion.div>
+
+            {/* 핵심 성과 지표 스트립 — 첫 화면에서 근거 숫자 노출 */}
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.8, ease: EASE }}
+              className="mt-10 sm:mt-12 flex flex-wrap gap-x-10 gap-y-4 sm:gap-x-14 border-t border-white/10 pt-6 sm:pt-7"
+            >
+              {profile.stats.map((stat) => (
+                <div key={stat.label}>
+                  <div className="font-[family-name:var(--font-syne)] text-xl sm:text-2xl font-bold text-gradient-accent">
+                    <StatValue value={stat.value} />
+                  </div>
+                  <div className="mt-1 font-mono text-[10px] sm:text-xs uppercase tracking-widest text-text-muted">
+                    {stat.label}
+                  </div>
+                </div>
+              ))}
             </motion.div>
           </motion.div>
         </div>
