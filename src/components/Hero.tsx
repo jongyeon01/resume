@@ -1,87 +1,50 @@
 "use client";
 
-import { useRef } from "react";
 import Image from "next/image";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion } from "framer-motion";
 import { profile } from "@/data/profile";
 import { EASE } from "@/lib/motion";
 import { renderAccent } from "@/lib/accent";
 import StatValue from "./StatValue";
 
-const headChar = {
-  hidden: { opacity: 0, y: 24 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: EASE } },
-};
-
-/** \n은 <br>로, 글자는 스태거 span으로. 공백은 nbsp 유지 */
-const staggerChars = (text: string, prefix: string) =>
-  text.split("\n").flatMap((line, li) => [
-    ...(li > 0 ? [<br key={`${prefix}-br${li}`} />] : []),
-    ...line.split("").map((ch, ci) => (
-      <motion.span key={`${prefix}${li}-${ci}`} variants={headChar} className="inline-block">
-        {ch === " " ? "\u00A0" : ch}
-      </motion.span>
-    )),
-  ]);
-
 /**
  * 이력서 상단 헤더(기본정보).
- * - 헤드라인은 글자 단위 스태거 리빌, 이름은 그라데이션+글로우 단일 유닛
- * - 프로필은 더블 베젤 + 회전 conic 링
- * - 스크롤 시 이미지/텍스트가 다른 속도로 밀리는 미세 패럴랙스
+ * - 헤드라인은 통 페이드업, 이름은 그라데이션+글로우 단일 유닛
+ * - 프로필은 더블 베젤 프레임(보더 셸 + 동심원 radius)
  */
 export default function Hero() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start start", "end start"],
-  });
-  const photoY = useTransform(scrollYProgress, [0, 1], [0, 60]);
-  const textY = useTransform(scrollYProgress, [0, 1], [0, -40]);
-
   return (
     <section
-      ref={sectionRef}
       id="top"
       className="relative flex min-h-screen items-center overflow-x-clip px-5 sm:px-6 md:px-8 lg:px-10"
     >
-      {/* Background glow */}
-      <div className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[400px] sm:w-[600px] sm:h-[600px] md:w-[800px] md:h-[800px] rounded-full bg-accent/[0.06] blur-[80px] sm:blur-[100px] md:blur-[120px]" />
-
       {/* Dot grid — 중앙만 은은하게 드러나는 점 패턴 */}
       <div className="pointer-events-none absolute inset-0 [background-image:radial-gradient(rgba(255,255,255,0.07)_1px,transparent_1px)] [background-size:32px_32px] [mask-image:radial-gradient(ellipse_65%_60%_at_50%_45%,black,transparent)]" />
 
       <div className="mx-auto w-full max-w-7xl">
         <div className="flex flex-col gap-10 md:flex-row md:items-center md:gap-12 lg:gap-16">
-          {/* 좌측: 프로필 이미지 — conic 링 프레임 + 더블 베젤 */}
+          {/* 좌측: 프로필 이미지 — 더블 베젤 프레임 */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.6, delay: 0.2, ease: EASE }}
-            style={{ y: photoY }}
             className="shrink-0"
           >
-            <div className="relative w-fit overflow-hidden rounded-[2rem] p-px">
-              {/* 회전 conic 링 — 셸의 불투명 배경이 중앙을 가려 1px 프레임만 보인다 */}
-              <div className="pointer-events-none absolute inset-0">
-                <div className="animate-ring-spin absolute left-1/2 top-1/2 aspect-square w-[160%] [background:conic-gradient(from_0deg,transparent_0%,rgba(241,116,0,0.55)_10%,transparent_22%)]" />
-              </div>
-              <div className="relative rounded-[calc(2rem-1px)] border border-white/10 bg-bg-elevated p-2 shadow-[inset_0_1px_1px_rgba(255,255,255,0.06)]">
-                <div className="relative h-[165px] w-[165px] overflow-hidden rounded-[calc(2rem-0.5rem)] sm:h-[197px] sm:w-[197px] md:h-[229px] md:w-[229px] lg:h-[261px] lg:w-[261px]">
-                  <Image
-                    src="/profile-placeholder.svg"
-                    alt={`${profile.name} 프로필 사진`}
-                    fill
-                    className="object-cover"
-                    priority
-                  />
-                </div>
+            <div className="w-fit rounded-[2rem] border border-white/10 bg-bg-elevated p-2 shadow-[inset_0_1px_1px_rgba(255,255,255,0.06)]">
+              <div className="relative h-[165px] w-[165px] overflow-hidden rounded-[calc(2rem-0.5rem)] sm:h-[197px] sm:w-[197px] md:h-[229px] md:w-[229px] lg:h-[261px] lg:w-[261px]">
+                <Image
+                  src="/profile-placeholder.svg"
+                  alt={`${profile.name} 프로필 사진`}
+                  fill
+                  className="object-cover"
+                  priority
+                />
               </div>
             </div>
           </motion.div>
 
           {/* 우측: 텍스트 */}
-          <motion.div style={{ y: textY }} className="max-w-3xl">
+          <div className="max-w-3xl">
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -96,23 +59,18 @@ export default function Hero() {
               </span>
             </motion.div>
 
-            {/* 글자 단위 스태거 리빌 — 이름은 그라데이션+글로우 단일 유닛 */}
+            {/* 헤드라인 통 페이드업 — 이름은 그라데이션+글로우 단일 유닛 */}
             <motion.h1
-              initial="hidden"
-              animate="visible"
-              variants={{ visible: { transition: { staggerChildren: 0.035, delayChildren: 0.15 } } }}
-              className="font-[family-name:var(--font-syne)] text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.1] tracking-tight"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.15, ease: EASE }}
+              className="font-[family-name:var(--font-syne)] text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.1] tracking-tight whitespace-pre-line"
             >
-              {staggerChars(profile.headlineLead, "l")}
+              {profile.headlineLead}
               {/* 이름+마무리는 한 어절로 묶어 중간 줄바꿈 방지 */}
               <span className="whitespace-nowrap">
-                <motion.span
-                  variants={headChar}
-                  className="glow-accent text-gradient-accent inline-block"
-                >
-                  {profile.name}
-                </motion.span>
-                {staggerChars(profile.headlineTrail, "t")}
+                <span className="glow-accent text-gradient-accent">{profile.name}</span>
+                {profile.headlineTrail}
               </span>
             </motion.h1>
 
@@ -143,7 +101,7 @@ export default function Hero() {
                 </div>
               ))}
             </motion.div>
-          </motion.div>
+          </div>
         </div>
       </div>
 
@@ -154,9 +112,7 @@ export default function Hero() {
         transition={{ duration: 0.6, delay: 0.8 }}
         className="absolute bottom-6 sm:bottom-10 left-1/2 -translate-x-1/2 hidden sm:flex flex-col items-center gap-2"
       >
-        <span className="text-[10px] font-mono uppercase tracking-[0.3em] text-text-muted">
-          Scroll
-        </span>
+        <span className="text-[10px] font-mono uppercase tracking-[0.3em] text-text-muted">Scroll</span>
         <div className="h-8 w-px bg-gradient-to-b from-text-muted/50 to-transparent" />
       </motion.div>
     </section>

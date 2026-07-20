@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import Section from "./Section";
 import SectionHeading from "./SectionHeading";
-import { staggerList, fadeUpItem } from "@/lib/motion";
+import { EASE } from "@/lib/motion";
 import { education, educationHeading } from "@/data/education";
 
 /**
@@ -15,14 +15,14 @@ export default function Education() {
     <Section id="education" index="05" label="Education">
       <SectionHeading {...educationHeading} />
       <motion.div
-        variants={staggerList}
-        initial="hidden"
-        whileInView="visible"
+        initial={{ opacity: 0, y: 16 }}
+        whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
+        transition={{ duration: 0.6, ease: EASE }}
         className="space-y-8"
       >
         {education.map((edu) => (
-          <motion.div key={edu.school} variants={fadeUpItem} className="grid gap-2 md:grid-cols-4">
+          <div key={edu.school} className="grid gap-2 md:grid-cols-4">
             <div className="md:col-span-1 font-mono text-xs sm:text-sm text-text-muted">
               {edu.period}
             </div>
@@ -34,7 +34,7 @@ export default function Education() {
                 {edu.degree}
               </p>
             </div>
-          </motion.div>
+          </div>
         ))}
       </motion.div>
     </Section>
