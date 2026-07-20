@@ -18,7 +18,7 @@ export default function Footer() {
               href={href}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-mono text-[11px] uppercase tracking-widest text-text-muted transition-colors duration-300 hover:text-accent"
+              className="rounded font-mono text-[11px] uppercase tracking-widest text-text-muted transition-colors duration-300 hover:text-accent active:text-accent/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60 focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
             >
               {label}
             </a>

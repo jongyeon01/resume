@@ -30,6 +30,19 @@ html {
   scroll-behavior: smooth;
 }
 
+/* 모션 줄이기 — 부드러운 스크롤/CSS 트랜지션 무력화(§14) */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
 body {
   background-color: var(--color-bg);
   color: var(--color-text);

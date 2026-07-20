@@ -21,6 +21,7 @@ Next.js 16 App Router + React 19 + Tailwind v4 기반 1페이지 개발자 이�
 - 본문 섹션은 `Section.tsx` 래퍼(인덱스/라벨/디바이더) 재사용. 추가 시 index 증가.
 - 우측 사이드 네비(`SideNav`, 데스크톱): 인덱스+라벨 상시 노출, 현재 섹션만 accent+대시 강조. IntersectionObserver 스크롤스파이. 섹션 추가 시 `sections` 배열도 갱신.
 - 애니메이션은 framer-motion. `"use client"` 필수.
+- 접근성: 인터랙티브 요소(SideNav·Footer 링크)에 `active:` 눌림+`focus-visible:` 링. 모션 줄이기는 `MotionProvider`(MotionConfig reducedMotion="user")+globals.css 미디어쿼리로 전역 대응. 장식 카드엔 press 미부여.
 - 경로 별칭 `@/*` → `src/*`.
 - 실제 내용은 `src/data/*.ts`의 플레이스홀더 직접 교체. Footer는 `profile.email`(텍스트) + `profile.contacts`(label·href 외부 링크) 편집.
 
@@ -29,7 +30,8 @@ Next.js 16 App Router + React 19 + Tailwind v4 기반 1페이지 개발자 이�
 src/
   app/           layout.tsx, page.tsx(섹션 조립), globals.css(테마)
   components/    Hero, About, Skills, Projects, Experience, Education, Footer,
-                 Section(공통 래퍼), SideNav(우측 도트 네비), StatValue(카운트업)
+                 Section(공통 래퍼), SideNav(우측 도트 네비), StatValue(카운트업),
+                 MotionProvider(전역 reduced-motion)
   data/          profile, about, experiences, projects, skills, education(콘텐츠)
   lib/           motion.ts(공용 모션 토큰), accent.tsx(마커→accent 렌더)
 public/          profile-placeholder.svg(프로필 이미지)

@@ -52,7 +52,7 @@ export default function SideNav() {
             key={id}
             href={`#${id}`}
             aria-current={isActive ? "true" : undefined}
-            className="group flex items-center justify-end gap-3 py-0.5"
+            className="group flex items-center justify-end gap-3 rounded-md py-0.5 pl-2 transition-transform duration-150 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60"
           >
             <span className="flex items-baseline gap-2">
               {index && (
