@@ -19,6 +19,7 @@ Next.js 16 App Router + React 19 + Tailwind v4 기반 1페이지 개발자 이�
 - 폰트: 제목 Syne, 본문 Outfit (`layout.tsx`에서 next/font).
 - 섹션 순서: 기본정보(Hero)→소개(01)→기술스택(02)→프로젝트(03)→경력(04)→교육(05). Hero는 프로필 이미지+가치 제안 헤드라인(`headlineLead/Trail`)+하단 지표 스트립(`profile.stats` 카운트업).
 - 본문 섹션은 `Section.tsx` 래퍼(인덱스/라벨/디바이더) 재사용. 추가 시 index 증가.
+- 우측 사이드 네비(`SideNav`, 데스크톱): 인덱스+라벨 상시 노출, 현재 섹션만 accent+대시 강조. IntersectionObserver 스크롤스파이. 섹션 추가 시 `sections` 배열도 갱신.
 - 애니메이션은 framer-motion. `"use client"` 필수.
 - 경로 별칭 `@/*` → `src/*`.
 - 실제 내용은 `src/data/*.ts`의 플레이스홀더 직접 교체. Footer는 `profile.email`(텍스트) + `profile.contacts`(label·href 외부 링크) 편집.
@@ -28,7 +29,7 @@ Next.js 16 App Router + React 19 + Tailwind v4 기반 1페이지 개발자 이�
 src/
   app/           layout.tsx, page.tsx(섹션 조립), globals.css(테마)
   components/    Hero, About, Skills, Projects, Experience, Education, Footer,
-                 Section(공통 래퍼), StatValue(카운트업)
+                 Section(공통 래퍼), SideNav(우측 도트 네비), StatValue(카운트업)
   data/          profile, about, experiences, projects, skills, education(콘텐츠)
   lib/           motion.ts(공용 모션 토큰), accent.tsx(마커→accent 렌더)
 public/          profile-placeholder.svg(프로필 이미지)
