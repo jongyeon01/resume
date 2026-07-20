@@ -21,7 +21,7 @@ Next.js 16 App Router + React 19 + Tailwind v4 기반 1페이지 개발자 이�
 - 본문 섹션은 `Section.tsx` 래퍼(인덱스/라벨/디바이더) 재사용. 추가 시 index 증가.
 - 애니메이션은 framer-motion. `"use client"` 필수.
 - 경로 별칭 `@/*` → `src/*`.
-- 실제 내용은 `src/data/*.ts`의 플레이스홀더 직접 교체.
+- 실제 내용은 `src/data/*.ts`의 플레이스홀더 직접 교체. Footer는 `profile.email`(텍스트) + `profile.contacts`(label·href 외부 링크) 편집.
 
 ## 프로젝트 트리
 ```

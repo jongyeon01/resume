@@ -1,20 +1,29 @@
-"use client";
-
 import { profile } from "@/data/profile";
 
 /**
- * 이력서 하단 — 연락처 / 출력 안내.
+ * 이력서 하단 — 저작권 + 이메일(텍스트) + 외부 링크(GitHub·LinkedIn·Blog).
+ * 이메일은 복사용 텍스트, 나머지는 새 탭 링크.
  */
 export default function Footer() {
   return (
     <footer className="border-t border-border px-5 sm:px-6 md:px-8 lg:px-10 py-12">
-      <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
-        <p className="text-xs text-text-muted">
-          © 2026 {profile.name}
-        </p>
-        <p className="font-mono text-[10px] uppercase tracking-widest text-text-muted">
-          Built with the portfolio design system
-        </p>
+      <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-5 sm:flex-row sm:items-center">
+        <p className="text-xs text-text-muted">© 2026 {profile.name}</p>
+        <nav className="flex flex-wrap items-center gap-x-5 gap-y-2">
+          {/* 이메일은 링크 대신 복사 가능한 텍스트로 노출 */}
+          <span className="select-all font-mono text-[11px] text-text-muted">{profile.email}</span>
+          {profile.contacts.map(({ label, href }) => (
+            <a
+              key={label}
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-mono text-[11px] uppercase tracking-widest text-text-muted transition-colors duration-300 hover:text-accent"
+            >
+              {label}
+            </a>
+          ))}
+        </nav>
       </div>
     </footer>
   );
