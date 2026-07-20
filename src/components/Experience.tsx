@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import Section from "./Section";
 import SectionHeading from "./SectionHeading";
-import { staggerList, fadeUpItem } from "@/lib/motion";
+import { EASE } from "@/lib/motion";
 import { experiences, experiencesHeading } from "@/data/experiences";
 
 /**
@@ -15,14 +15,14 @@ export default function Experience() {
     <Section id="experience" index="04" label="Experience">
       <SectionHeading {...experiencesHeading} />
       <motion.div
-        variants={staggerList}
-        initial="hidden"
-        whileInView="visible"
+        initial={{ opacity: 0, y: 16 }}
+        whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
+        transition={{ duration: 0.6, ease: EASE }}
         className="space-y-12"
       >
         {experiences.map((exp) => (
-          <motion.div key={exp.company} variants={fadeUpItem} className="grid gap-2 md:grid-cols-4">
+          <div key={exp.company} className="grid gap-2 md:grid-cols-4">
             <div className="md:col-span-1 font-mono text-xs sm:text-sm text-text-muted">
               {exp.period}
             </div>
@@ -37,7 +37,7 @@ export default function Experience() {
                 ))}
               </ul>
             </div>
-          </motion.div>
+          </div>
         ))}
       </motion.div>
     </Section>

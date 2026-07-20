@@ -3,13 +3,12 @@
 import { motion } from "framer-motion";
 import Section from "./Section";
 import SectionHeading from "./SectionHeading";
-import SpotlightCard from "./SpotlightCard";
-import { staggerList, fadeUpItem } from "@/lib/motion";
+import { EASE } from "@/lib/motion";
 import { renderAccent } from "@/lib/accent";
 import { projects, projectsHeading } from "@/data/projects";
 
 /**
- * 프로젝트 섹션 — 더블 베젤 + 스포트라이트 카드, 스태거 등장.
+ * 프로젝트 섹션 — 더블 베젤 카드, 통 페이드업 등장.
  * 첫 카드는 Featured(2칸)로 키워 시선의 착지점을 만든다.
  * 세부 항목은 @/data/projects에서 교체.
  */
@@ -18,21 +17,17 @@ export default function Projects() {
     <Section id="projects" index="03" label="Projects">
       <SectionHeading {...projectsHeading} />
       <motion.div
-        variants={staggerList}
-        initial="hidden"
-        whileInView="visible"
+        initial={{ opacity: 0, y: 16 }}
+        whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
+        transition={{ duration: 0.6, ease: EASE }}
         className="grid gap-6 sm:grid-cols-2"
       >
         {projects.map((project, i) => {
           const featured = i === 0;
           return (
-            <motion.div
-              key={project.title}
-              variants={fadeUpItem}
-              className={featured ? "sm:col-span-2" : undefined}
-            >
-              <SpotlightCard className="h-full rounded-[1.5rem] border border-white/[0.08] bg-white/[0.03] p-1.5 transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] hover:-translate-y-0.5 hover:border-accent/25 hover:shadow-[0_0_48px_rgba(241,116,0,0.10)]">
+            <div key={project.title} className={featured ? "sm:col-span-2" : undefined}>
+              <div className="h-full rounded-[1.5rem] border border-white/[0.08] bg-white/[0.03] p-1.5 transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] hover:-translate-y-0.5 hover:border-accent/25 hover:shadow-[0_0_48px_rgba(241,116,0,0.10)]">
                 <div
                   className={`h-full rounded-[calc(1.5rem-0.375rem)] bg-bg-elevated shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] ${featured ? "p-6 sm:p-8" : "p-6"}`}
                 >
@@ -62,8 +57,8 @@ export default function Projects() {
                     ))}
                   </div>
                 </div>
-              </SpotlightCard>
-            </motion.div>
+              </div>
+            </div>
           );
         })}
       </motion.div>
