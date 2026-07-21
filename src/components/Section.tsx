@@ -2,14 +2,11 @@
 
 import { motion } from "framer-motion";
 import { EASE } from "@/lib/motion";
+import { sections } from "@/data/section";
 
 interface SectionProps {
-  /** 섹션 앵커 id (예: "experience") */
+  /** 섹션 앵커 id (예: "experience") — index·label은 레지스트리에서 조회 */
   id: string;
-  /** 라벨 앞 인덱스 (예: "01") */
-  index: string;
-  /** 섹션 라벨 (예: "Experience") */
-  label: string;
   children: React.ReactNode;
 }
 
@@ -18,7 +15,9 @@ interface SectionProps {
  * - 1px 플랫 디바이더
  * - "01 — Label" 형태의 섹션 헤더 (스크롤 인 애니메이션)
  */
-export default function Section({ id, index, label, children }: SectionProps) {
+export default function Section({ id, children }: SectionProps) {
+  // 인덱스·라벨은 sections 레지스트리에서 조회(SideNav와 단일 출처 공유)
+  const { index, label } = sections.find((s) => s.id === id)!;
   return (
     <section
       id={id}

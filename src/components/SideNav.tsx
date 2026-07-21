@@ -1,16 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-
-/** 사이드 네비 대상 섹션 — 앵커 id와 표시 라벨(섹션 인덱스 재사용) */
-const sections = [
-  { id: "top", index: "", label: "Intro" },
-  { id: "about", index: "01", label: "About" },
-  { id: "skills", index: "02", label: "Skills" },
-  { id: "projects", index: "03", label: "Projects" },
-  { id: "experience", index: "04", label: "Experience" },
-  { id: "education", index: "05", label: "Education" },
-];
+import { sections } from "@/data/section";
 
 /**
  * 우측 고정 사이드 네비게이션(데스크톱 전용).

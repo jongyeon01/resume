@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import Section from "./Section";
 import SectionHeading from "./SectionHeading";
-import { EASE } from "@/lib/motion";
+import { revealUp } from "@/lib/motion";
 import { education, educationHeading } from "@/data/education";
 
 /**
@@ -12,15 +12,9 @@ import { education, educationHeading } from "@/data/education";
  */
 export default function Education() {
   return (
-    <Section id="education" index="05" label="Education">
+    <Section id="education">
       <SectionHeading {...educationHeading} />
-      <motion.div
-        initial={{ opacity: 0, y: 16 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6, ease: EASE }}
-        className="space-y-8"
-      >
+      <motion.div {...revealUp} className="space-y-8">
         {education.map((edu) => (
           <div key={edu.school} className="grid gap-2 md:grid-cols-4">
             <div className="md:col-span-1 font-mono text-xs sm:text-sm text-text-muted">

@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import Section from "./Section";
 import SectionHeading from "./SectionHeading";
-import { EASE } from "@/lib/motion";
+import { revealUp } from "@/lib/motion";
 import { skillCategories, skillsHeading } from "@/data/skills";
 
 /**
@@ -12,13 +12,10 @@ import { skillCategories, skillsHeading } from "@/data/skills";
  */
 export default function Skills() {
   return (
-    <Section id="skills" index="02" label="Skills">
+    <Section id="skills">
       <SectionHeading {...skillsHeading} />
       <motion.div
-        initial={{ opacity: 0, y: 16 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6, ease: EASE }}
+        {...revealUp}
         className="grid gap-4 sm:gap-5 md:grid-cols-3"
       >
         {skillCategories.map(({ category, items }, i) => (

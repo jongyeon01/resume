@@ -1,20 +1,14 @@
-export interface About {
-  /** 강조 단어 앞 텍스트 */
-  headingLead: string;
-  /** accent 색으로 강조할 단어 */
-  headingAccent: string;
-  /** 강조 단어 뒤 텍스트 */
-  headingTrail: string;
-  /** 소개 문단(여러 개) — "**키워드**" 마커로 accent 강조 */
-  paragraphs: string[];
-}
+import type { SectionHeading } from "./section";
 
-export const about: About = {
+/** About 섹션 제목 — 다른 섹션과 동일하게 SectionHeading 공용 타입 사용 */
+export const aboutHeading: SectionHeading = {
   headingLead: "코드로 경험을\n",
   headingAccent: "설계",
   headingTrail: "합니다",
-  paragraphs: [
-    "사용자 중심의 웹 애플리케이션을 만드는 개발자입니다. 깔끔한 코드와 **직관적인 UI/UX**를 추구하며, 기술적 깊이와 디자인 감각의 균형을 중요하게 생각합니다.",
-    "다양한 프로젝트 경험을 통해 프론트엔드부터 백엔드까지 폭넓은 기술 역량을 갖추고 있으며, 문제를 분석하고 최적의 솔루션을 도출하는 과정을 즐깁니다.",
-  ],
 };
+
+/** 소개 문단(여러 개) — "**키워드**" 마커로 accent 강조 */
+export const aboutParagraphs: string[] = [
+  "사용자 중심의 웹 애플리케이션을 만드는 개발자입니다. 깔끔한 코드와 **직관적인 UI/UX**를 추구하며, 기술적 깊이와 디자인 감각의 균형을 중요하게 생각합니다.",
+  "다양한 프로젝트 경험을 통해 프론트엔드부터 백엔드까지 폭넓은 기술 역량을 갖추고 있으며, 문제를 분석하고 최적의 솔루션을 도출하는 과정을 즐깁니다.",
+];
