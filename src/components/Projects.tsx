@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import Section from "./Section";
 import SectionHeading from "./SectionHeading";
-import { EASE } from "@/lib/motion";
+import { revealUp } from "@/lib/motion";
 import { renderAccent } from "@/lib/accent";
 import { projects, projectsHeading } from "@/data/projects";
 
@@ -14,13 +14,10 @@ import { projects, projectsHeading } from "@/data/projects";
  */
 export default function Projects() {
   return (
-    <Section id="projects" index="03" label="Projects">
+    <Section id="projects">
       <SectionHeading {...projectsHeading} />
       <motion.div
-        initial={{ opacity: 0, y: 16 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6, ease: EASE }}
+        {...revealUp}
         className="grid gap-6 sm:grid-cols-2"
       >
         {projects.map((project, i) => {

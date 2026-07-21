@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import Section from "./Section";
 import SectionHeading from "./SectionHeading";
-import { EASE } from "@/lib/motion";
+import { revealUp } from "@/lib/motion";
 import { experiences, experiencesHeading } from "@/data/experiences";
 
 /**
@@ -12,15 +12,9 @@ import { experiences, experiencesHeading } from "@/data/experiences";
  */
 export default function Experience() {
   return (
-    <Section id="experience" index="04" label="Experience">
+    <Section id="experience">
       <SectionHeading {...experiencesHeading} />
-      <motion.div
-        initial={{ opacity: 0, y: 16 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6, ease: EASE }}
-        className="space-y-12"
-      >
+      <motion.div {...revealUp} className="space-y-12">
         {experiences.map((exp) => (
           <div key={exp.company} className="grid gap-2 md:grid-cols-4">
             <div className="md:col-span-1 font-mono text-xs sm:text-sm text-text-muted">
