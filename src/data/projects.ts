@@ -7,8 +7,6 @@ export interface Project {
   /** 핵심 성과 한 줄 — Featured 카드에서 크게 노출 */
   highlight?: string;
   tags: string[];
-  github?: string;
-  demo?: string;
 }
 
 export const projectsHeading: SectionHeading = {

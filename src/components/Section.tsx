@@ -5,8 +5,8 @@ import { EASE } from "@/lib/motion";
 import { sections } from "@/data/section";
 
 interface SectionProps {
-  /** 섹션 앵커 id (예: "experience") — index·label은 레지스트리에서 조회 */
-  id: string;
+  /** 섹션 앵커 id — 레지스트리에 있는 id만 허용(오타는 빌드 에러) */
+  id: (typeof sections)[number]["id"];
   children: React.ReactNode;
 }
 

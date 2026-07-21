@@ -6,11 +6,7 @@
   --color-text: #f0f0f0;
   --color-text-muted: #737373;
   --color-accent: #f17400;
-  --color-accent-soft: #f1740033;
-  --color-accent-10: rgba(241, 116, 0, 0.08);
-  --color-accent-20: rgba(241, 116, 0, 0.15);
   --color-border: rgba(255, 255, 255, 0.06);
-  --color-border-accent: rgba(241, 116, 0, 0.25);
 }
 
 @theme inline {
@@ -19,11 +15,7 @@
   --color-text: var(--color-text);
   --color-text-muted: var(--color-text-muted);
   --color-accent: var(--color-accent);
-  --color-accent-soft: var(--color-accent-soft);
-  --color-accent-10: var(--color-accent-10);
-  --color-accent-20: var(--color-accent-20);
   --color-border: var(--color-border);
-  --color-border-accent: var(--color-border-accent);
 }
 
 html {
