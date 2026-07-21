@@ -26,7 +26,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="ko" className={`scroll-smooth ${syne.variable} ${outfit.variable}`}>
+    <html lang="ko" className={`${syne.variable} ${outfit.variable}`}>
       <body className="font-[family-name:var(--font-outfit)] bg-bg text-text antialiased">
         <MotionProvider>{children}</MotionProvider>
       </body>
