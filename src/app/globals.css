@@ -38,8 +38,10 @@ html {
   *,
   *::before,
   *::after {
-    transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important; /* 무한 반복 애니메이션 정지 */
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
 

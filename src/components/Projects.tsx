@@ -49,7 +49,7 @@ export default function Projects() {
                   <p className="mt-3 text-sm text-text-muted leading-[1.8]">
                     {renderAccent(project.description)}
                   </p>
-                  <div className="mt-4 flex flex-wrap gap-2 text-[10px] uppercase tracking-[0.05em] text-text-muted">
+                  <div className="mt-4 flex flex-wrap gap-2 text-[10px] font-medium uppercase tracking-[0.05em] text-text-muted">
                     {project.tags.map((tag) => (
                       <span key={tag} className="rounded-full border border-border px-2.5 py-1">
                         {tag}
