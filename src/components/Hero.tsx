@@ -95,7 +95,7 @@ export default function Hero() {
                   <div className="font-[family-name:var(--font-syne)] text-xl sm:text-2xl font-bold text-gradient-accent">
                     <StatValue value={stat.value} />
                   </div>
-                  <div className="mt-1 font-mono text-[10px] sm:text-xs uppercase tracking-widest text-text-muted">
+                  <div className="mt-1 font-mono text-[10px] sm:text-xs font-medium uppercase tracking-widest text-text-muted">
                     {stat.label}
                   </div>
                 </div>

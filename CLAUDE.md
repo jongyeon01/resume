@@ -16,10 +16,10 @@ Next.js 16 App Router + React 19 + Tailwind v4 기반 1페이지 개발자 이�
 - 분위기 레이어: `body::before` 앰비언트 광원(정적), accent 강조는 `.text-gradient-accent`(이름·강조 단어·통계).
 - 모션 토큰은 `src/lib/motion.ts`(EASE) 공용. 섹션 등장은 스태거 없는 통 페이드업. Skills는 비대칭 Bento(첫 카드 2칸), Projects 첫 카드는 Featured(2칸+`highlight` 성과 한 줄).
 - 데이터 문자열의 `**키워드**`는 `renderAccent`(`src/lib/accent.tsx`)로 accent 강조 — summary·About 문단·프로젝트 설명에 적용.
-- 폰트: 제목 Syne, 본문 Outfit (`layout.tsx`에서 next/font).
+- 폰트: 제목 Syne, 본문 Outfit (`layout.tsx`에서 next/font). 작은 muted 라벨(지표·SideNav·태그·Footer 링크)은 색을 밝히지 않고 `font-medium`으로 가독성 확보(§15).
 - 섹션 순서: 기본정보(Hero)→소개(01)→기술스택(02)→프로젝트(03)→경력(04)→교육(05). Hero는 프로필 이미지+가치 제안 헤드라인(`headlineLead/Trail`)+하단 지표 스트립(`profile.stats` 카운트업).
 - 본문 섹션은 `Section.tsx` 래퍼(인덱스/라벨/디바이더) 재사용. 추가 시 index 증가.
-- 우측 사이드 네비(`SideNav`, 데스크톱): 인덱스+라벨 상시 노출, 현재 섹션만 accent+대시 강조. IntersectionObserver 스크롤스파이. 섹션 추가 시 `sections` 배열도 갱신.
+- 우측 사이드 네비(`SideNav`, 데스크톱): 판 없는 플레인 라벨(전 섹션 배경이 검정이라 별도 머티리얼 불필요). 인덱스+라벨 상시 노출, 현재 섹션만 accent+대시 강조. IntersectionObserver 스크롤스파이. 섹션 추가 시 `sections` 배열도 갱신.
 - 애니메이션은 framer-motion. `"use client"` 필수.
 - 접근성: 인터랙티브 요소(SideNav·Footer 링크)에 `active:` 눌림+`focus-visible:` 링. 모션 줄이기는 `MotionProvider`(MotionConfig reducedMotion="user")+globals.css 미디어쿼리로 전역 대응. 장식 카드엔 press 미부여.
 - 경로 별칭 `@/*` → `src/*`.
