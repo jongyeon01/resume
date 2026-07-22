@@ -25,6 +25,7 @@ Next.js 16 App Router + React 19 + Tailwind v4 기반 1페이지 개발자 이�
 - 애니메이션은 framer-motion. `"use client"` 필수.
 - 접근성: 인터랙티브 요소(SideNav·Footer 링크)에 `active:` 눌림+`focus-visible:` 링. 모션 줄이기는 `MotionProvider`(MotionConfig reducedMotion="user")+globals.css 미디어쿼리로 전역 대응. 장식 카드엔 press 미부여.
 - 경로 별칭 `@/*` → `src/*`.
+- 지식 정리: **얻은 지식(재사용할 판단·원칙)은 Obsidian 볼트(`~/obsidian/resume`)에**, **트러블슈팅(증상·원인·해결)은 Notion에** 정리한다. Obsidian은 원자 노트+링크(문장형 제목), Notion은 페이지 단위.
 - 실제 내용은 `src/data/*.ts`의 플레이스홀더 직접 교체. Footer는 `profile.email`(텍스트) + `profile.contacts`(label·href 외부 링크) 편집.
 
 ## 프로젝트 트리
