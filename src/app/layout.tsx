@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Syne, Outfit } from "next/font/google";
 import "./globals.css";
+import "lenis/dist/lenis.css";
+import SmoothScroll from "@/components/SmoothScroll";
 
 const syne = Syne({
   subsets: ["latin"],
@@ -27,6 +29,7 @@ export default function RootLayout({
   return (
     <html lang="ko" className={`${syne.variable} ${outfit.variable}`}>
       <body className="font-[family-name:var(--font-outfit)] bg-bg text-text antialiased">
+        <SmoothScroll />
         {children}
       </body>
     </html>
