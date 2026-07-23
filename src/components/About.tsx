@@ -1,9 +1,5 @@
-"use client";
-
-import { motion } from "framer-motion";
 import Section from "./Section";
 import SectionHeading from "./SectionHeading";
-import { revealUp } from "@/lib/motion";
 import { renderAccent } from "@/lib/accent";
 import { aboutHeading, aboutParagraphs } from "@/data/about";
 
@@ -14,14 +10,11 @@ export default function About() {
   return (
     <Section id="about">
       <SectionHeading {...aboutHeading} />
-      <motion.div
-        {...revealUp}
-        className="max-w-3xl space-y-4 sm:space-y-5 text-text-muted leading-[1.8] text-sm sm:text-[15px]"
-      >
+      <div className="max-w-3xl space-y-4 sm:space-y-5 text-text-muted leading-[1.8] text-sm sm:text-[15px]">
         {aboutParagraphs.map((paragraph) => (
           <p key={paragraph}>{renderAccent(paragraph)}</p>
         ))}
-      </motion.div>
+      </div>
     </Section>
   );
 }

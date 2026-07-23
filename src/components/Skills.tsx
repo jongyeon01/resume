@@ -1,9 +1,5 @@
-"use client";
-
-import { motion } from "framer-motion";
 import Section from "./Section";
 import SectionHeading from "./SectionHeading";
-import { revealUp } from "@/lib/motion";
 import { skillCategories, skillsHeading } from "@/data/skills";
 
 /**
@@ -14,10 +10,7 @@ export default function Skills() {
   return (
     <Section id="skills">
       <SectionHeading {...skillsHeading} />
-      <motion.div
-        {...revealUp}
-        className="grid gap-4 sm:gap-5 md:grid-cols-3"
-      >
+      <div className="grid gap-4 sm:gap-5 md:grid-cols-3">
         {skillCategories.map(({ category, items }, i) => (
           <div
             key={category}
@@ -40,7 +33,7 @@ export default function Skills() {
             </div>
           </div>
         ))}
-      </motion.div>
+      </div>
     </Section>
   );
 }

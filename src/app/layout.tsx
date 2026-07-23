@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Syne, Outfit } from "next/font/google";
-import MotionProvider from "@/components/MotionProvider";
 import "./globals.css";
 
 const syne = Syne({
@@ -28,7 +27,7 @@ export default function RootLayout({
   return (
     <html lang="ko" className={`${syne.variable} ${outfit.variable}`}>
       <body className="font-[family-name:var(--font-outfit)] bg-bg text-text antialiased">
-        <MotionProvider>{children}</MotionProvider>
+        {children}
       </body>
     </html>
   );

@@ -1,9 +1,5 @@
-"use client";
-
-import { motion } from "framer-motion";
 import Section from "./Section";
 import SectionHeading from "./SectionHeading";
-import { revealUp } from "@/lib/motion";
 import { experiences, experiencesHeading } from "@/data/experiences";
 
 /**
@@ -14,7 +10,7 @@ export default function Experience() {
   return (
     <Section id="experience">
       <SectionHeading {...experiencesHeading} />
-      <motion.div {...revealUp} className="space-y-12">
+      <div className="space-y-12">
         {experiences.map((exp) => (
           <div key={exp.company} className="grid gap-2 md:grid-cols-4">
             <div className="md:col-span-1 font-mono text-xs sm:text-sm text-text-muted">
@@ -33,7 +29,7 @@ export default function Experience() {
             </div>
           </div>
         ))}
-      </motion.div>
+      </div>
     </Section>
   );
 }
