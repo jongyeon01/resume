@@ -22,18 +22,20 @@ Next.js 16 App Router + React 19 + Tailwind v4 기반 1페이지 개발자 이�
 - 섹션 메타(id·index·label)는 `src/data/section.ts`의 `sections` 레지스트리 **단일 출처** — `Section` 헤더·`SideNav`가 함께 참조. 섹션 추가 시 이 배열 한 곳만 갱신. `Section`의 `id` prop은 이 배열에서 파생된 리터럴 유니온이라 오타는 빌드 타임에 잡힘.
 - Bento 카드(Skills·Projects)는 `col-span`을 베젤 div에 직접 부여 — 래핑 전용 div를 두지 않는다(그리드 아이템 기본 stretch라 높이 동일).
 - 우측 사이드 네비(`SideNav`, 데스크톱): 판 없는 플레인 라벨(전 섹션 배경이 검정이라 별도 머티리얼 불필요). 인덱스+라벨 상시 노출, 현재 섹션만 accent+대시 강조. IntersectionObserver 스크롤스파이. 섹션 목록은 위 `sections` 레지스트리 공유.
-- 애니메이션 없음 — 등장 모션·카운트업·framer-motion 의존성 전부 제거. 인터랙션은 hover·press CSS 트랜지션만. `"use client"`는 SideNav만(IntersectionObserver).
+- 애니메이션 없음 — 등장 모션·카운트업·framer-motion 의존성 전부 제거. 인터랙션은 hover·press CSS 트랜지션만. `"use client"`는 SideNav·BackToTop만(IntersectionObserver).
 - 접근성: 인터랙티브 요소(SideNav·Footer 링크)에 `active:` 눌림+`focus-visible:` 링. 모션 줄이기는 globals.css 미디어쿼리로 대응. 장식 카드엔 press 미부여.
 - 경로 별칭 `@/*` → `src/*`.
 - 지식 정리: **얻은 지식(재사용할 판단·원칙)은 Obsidian 볼트(`~/obsidian/resume`)에**, **트러블슈팅(증상·원인·해결)은 Notion에** 정리한다. Obsidian은 원자 노트+링크(문장형 제목), Notion은 페이지 단위.
-- 실제 내용은 `src/data/*.ts`의 플레이스홀더 직접 교체. Footer는 `profile.email`(텍스트) + `profile.contacts`(label·href 외부 링크) 편집.
+- 실제 내용은 `src/data/*.ts`의 플레이스홀더 직접 교체. Footer는 `profile.email`(텍스트) + `profile.contacts`(label·href 외부 링크) 편집 — 아이콘은 react-icons(fa6·si), Footer의 `contactIcons` 맵이 label로 매핑(없는 라벨은 텍스트만).
+- 모바일·태블릿(`lg` 미만)은 `BackToTop` 플로팅 버튼(#top 앵커)이 SideNav 대체.
 
 ## 프로젝트 트리
 ```
 src/
   app/           layout.tsx, page.tsx(섹션 조립), globals.css(테마)
   components/    Hero, About, Skills, Projects, Experience, Education, Footer,
-                 Section(공통 래퍼), SectionHeading(큰 제목), SideNav(우측 네비)
+                 Section(공통 래퍼), SectionHeading(큰 제목), SideNav(우측 네비),
+                 BackToTop(모바일 플로팅 TOP 버튼)
   data/          profile, about, experiences, projects, skills, education(콘텐츠),
                  section(SectionHeading 타입 + sections 레지스트리)
   lib/           accent.tsx(마커→accent 렌더)

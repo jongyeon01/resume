@@ -6,11 +6,13 @@ import Skills from "@/components/Skills";
 import Education from "@/components/Education";
 import Footer from "@/components/Footer";
 import SideNav from "@/components/SideNav";
+import BackToTop from "@/components/BackToTop";
 
 export default function Home() {
   return (
     <>
       <SideNav />
+      <BackToTop />
       <main>
         <Hero />
         <About />
