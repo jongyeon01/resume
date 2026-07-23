@@ -10,8 +10,10 @@ export default function Footer() {
       <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-5 sm:flex-row sm:items-center">
         <p className="text-xs text-text-muted">© 2026 {profile.name}</p>
         <nav className="flex flex-wrap items-center gap-x-5 gap-y-2">
-          {/* 이메일은 링크 대신 복사 가능한 텍스트로 노출 */}
-          <span className="select-all font-mono text-[11px] text-text-muted">{profile.email}</span>
+          {/* 이메일은 복사용 텍스트 — 모바일에선 전용 줄 차지 */}
+          <span className="w-full select-all font-mono text-[11px] text-text-muted sm:w-auto">
+            {profile.email}
+          </span>
           {profile.contacts.map(({ label, href }) => (
             <a
               key={label}
