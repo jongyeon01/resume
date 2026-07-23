@@ -48,7 +48,7 @@ export default function SideNav() {
             <span className="flex items-baseline gap-2">
               {index && (
                 <span
-                  className={`font-mono text-[9px] font-medium transition-colors duration-200 ${
+                  className={`font-mono text-[10px] font-medium transition-colors duration-200 ${
                     isActive ? "text-accent" : "text-text-muted/60"
                   }`}
                 >
@@ -56,7 +56,7 @@ export default function SideNav() {
                 </span>
               )}
               <span
-                className={`font-mono text-[10px] font-medium uppercase tracking-widest transition-colors duration-200 ${
+                className={`font-mono text-[11px] font-medium uppercase tracking-widest transition-colors duration-200 ${
                   isActive ? "text-text" : "text-text-muted group-hover:text-text"
                 }`}
               >
