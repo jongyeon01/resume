@@ -1,7 +1,3 @@
-"use client";
-
-import { motion } from "framer-motion";
-import { revealUp } from "@/lib/motion";
 import type { SectionHeading as SectionHeadingData } from "@/data/section";
 
 /**
@@ -14,13 +10,10 @@ export default function SectionHeading({
   headingTrail,
 }: SectionHeadingData) {
   return (
-    <motion.h2
-      {...revealUp}
-      className="font-[family-name:var(--font-syne)] text-2xl sm:text-3xl md:text-4xl font-bold leading-tight tracking-tight mb-8 sm:mb-10 md:mb-12 whitespace-pre-line"
-    >
+    <h2 className="font-[family-name:var(--font-syne)] text-2xl sm:text-3xl md:text-4xl font-bold leading-tight tracking-tight mb-8 sm:mb-10 md:mb-12 whitespace-pre-line">
       {headingLead}
       <span className="text-gradient-accent">{headingAccent}</span>
       {headingTrail}
-    </motion.h2>
+    </h2>
   );
 }

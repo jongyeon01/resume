@@ -1,14 +1,10 @@
-"use client";
-
-import { motion } from "framer-motion";
 import Section from "./Section";
 import SectionHeading from "./SectionHeading";
-import { revealUp } from "@/lib/motion";
 import { renderAccent } from "@/lib/accent";
 import { projects, projectsHeading } from "@/data/projects";
 
 /**
- * 프로젝트 섹션 — 더블 베젤 카드, 통 페이드업 등장.
+ * 프로젝트 섹션 — 더블 베젤 카드.
  * 첫 카드는 Featured(2칸)로 키워 시선의 착지점을 만든다.
  * 세부 항목은 @/data/projects에서 교체.
  */
@@ -16,10 +12,7 @@ export default function Projects() {
   return (
     <Section id="projects">
       <SectionHeading {...projectsHeading} />
-      <motion.div
-        {...revealUp}
-        className="grid gap-6 sm:grid-cols-2"
-      >
+      <div className="grid gap-6 sm:grid-cols-2">
         {projects.map((project, i) => {
           const featured = i === 0;
           return (
@@ -59,7 +52,7 @@ export default function Projects() {
             </div>
           );
         })}
-      </motion.div>
+      </div>
     </Section>
   );
 }
