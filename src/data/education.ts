@@ -14,8 +14,13 @@ export const educationHeading: SectionHeading = {
 
 export const education: Education[] = [
   {
-    period: "2016 — 2020",
-    school: "학교명 / 전공",
-    degree: "학위 / 비고를 여기에 작성합니다.",
+    period: "2020.03 — 2025.02",
+    school: "동서울대학교 / 컴퓨터통신과",
+    degree: "전문학사",
+  },
+  {
+    period: "2025.01 — 2025.05",
+    school: "내일배움캠프 / 웹 프론트엔드 개발 React 9기",
+    degree: "수료",
   },
 ];
