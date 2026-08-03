@@ -14,14 +14,14 @@ Next.js 16 App Router + React 19 + Tailwind v4 기반 1페이지 개발자 이�
 - 다크 테마 + accent `#f17400`. 색·폰트는 `globals.css` CSS 변수와 `@theme inline`으로 관리.
 - 프리미엄 다크 스타일: 헤어라인(white/10) 보더, 카드·프로필은 더블 베젤(외피+동심원 radius), 버튼은 pill(주 CTA는 중첩 원형 아이콘).
 - 분위기 레이어: `body::before` 앰비언트 광원(정적), accent 강조는 `.text-gradient-accent`(이름·강조 단어·통계).
-- Skills는 카테고리 카드 안 `이름(고정 폭)·3칸 게이지·숙련도 라벨` 행 — 숙련도 내림차순 정렬, 상단에 게이지 범례. 카테고리 2개 이상일 때만 비대칭 Bento(첫 카드 2칸). Projects 첫 카드는 Featured(2칸+`highlight` 성과 한 줄).
+- Skills·Projects는 **카드 없는 헤어라인 리스트**(`max-w-5xl`) — 우측 SideNav 밴드(x≥1285 @1440px)를 침범하지 않는 폭. Skills는 `<dl>`(좌측 카테고리 `col-span-2` / 우측 `이름(고정 폭)·3칸 게이지·숙련도 라벨` 행, 숙련도 내림차순 + 상단 범례), Projects는 `<ol>` 인덱스 리스트(좌측 `01`+Featured / 우측 제목·`highlight`·설명·태그). 두 섹션의 좌측 칼럼은 `col-span-2`로 시작 x를 맞춘다. 태그는 pill 대신 `·`로 이은 플레인 라벨.
 - Experience는 좌측 기간+재직형태 태그(데스크톱 스티키) / 우측 회사·`직무 · 직책`, 성과는 레일 위 `기간 → 제목 → 설명(62ch)`. 우측 정렬 텍스트는 SideNav와 겹치므로 쓰지 않는다.
 - 데이터 문자열의 `**키워드**`는 `renderAccent`(`src/lib/accent.tsx`)로 accent 강조 — summary·About 문단·프로젝트 설명에 적용.
 - 폰트: 제목 Syne, 본문 Outfit (`layout.tsx`에서 next/font). 작은 muted 라벨(지표·SideNav·태그·Footer 링크)은 색을 밝히지 않고 `font-medium`으로 가독성 확보(§15).
 - 섹션 순서: 기본정보(Hero)→소개(01)→기술스택(02)→프로젝트(03)→경력(04)→교육(05). Hero는 프로필 이미지+가치 제안 헤드라인(`headlineLead/Trail`)+하단 지표 스트립(`profile.stats` 정적 표시).
 - 본문 섹션은 `Section.tsx` 래퍼(디바이더+"01 라벨" 헤더) 재사용. `<Section id>`만 넘기면 index·label은 레지스트리에서 조회. 큰 제목은 `SectionHeading`(`headingLead/Accent/Trail`) 공용.
 - 섹션 메타(id·index·label)는 `src/data/section.ts`의 `sections` 레지스트리 **단일 출처** — `Section` 헤더·`SideNav`가 함께 참조. 섹션 추가 시 이 배열 한 곳만 갱신. `Section`의 `id` prop은 이 배열에서 파생된 리터럴 유니온이라 오타는 빌드 타임에 잡힘.
-- Bento 카드(Skills·Projects)는 `col-span`을 베젤 div에 직접 부여 — 래핑 전용 div를 두지 않는다(그리드 아이템 기본 stretch라 높이 동일).
+- 더블 베젤 카드는 Hero 프로필에만 남는다 — Skills·Projects는 카드를 걷어내고 헤어라인+여백으로 구획한다.
 - 우측 사이드 네비(`SideNav`, 데스크톱): 판 없는 플레인 라벨(전 섹션 배경이 검정이라 별도 머티리얼 불필요). 인덱스+라벨 상시 노출, 현재 섹션만 accent+대시 강조. IntersectionObserver 스크롤스파이. 섹션 목록은 위 `sections` 레지스트리 공유.
 - 애니메이션 없음 — 등장 모션·카운트업·framer-motion 의존성 전부 제거. 인터랙션은 hover·press CSS 트랜지션만. 스크롤은 Lenis(`SmoothScroll`, reduced-motion 시 미기동·CSS 폴백). `"use client"`는 SideNav·BackToTop·SmoothScroll만.
 - 접근성: 인터랙티브 요소(SideNav·Footer 링크)에 `active:` 눌림+`focus-visible:` 링. 모션 줄이기는 globals.css 미디어쿼리로 대응. 장식 카드엔 press 미부여.

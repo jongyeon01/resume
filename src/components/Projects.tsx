@@ -4,55 +4,59 @@ import { renderAccent } from "@/lib/accent";
 import { projects, projectsHeading } from "@/data/projects";
 
 /**
- * 프로젝트 섹션 — 더블 베젤 카드.
- * 첫 카드는 Featured(2칸)로 키워 시선의 착지점을 만든다.
- * 세부 항목은 @/data/projects에서 교체.
+ * 프로젝트 섹션 — 카드 없이 헤어라인으로 나눈 인덱스 리스트.
+ * 첫 항목은 Featured로 제목을 키우고 `highlight` 성과를 한 줄 노출한다.
  */
 export default function Projects() {
   return (
     <Section id="projects">
       <SectionHeading {...projectsHeading} />
-      <div className="grid gap-6 sm:grid-cols-2">
+
+      {/* max-w — 우측 SideNav 밴드를 침범하지 않는 콘텐츠 폭 */}
+      <ol className="max-w-5xl border-t border-white/[0.08]">
         {projects.map((project, i) => {
           const featured = i === 0;
           return (
-            <div
+            <li
               key={project.title}
-              className={`h-full rounded-[1.5rem] border border-white/[0.08] bg-white/[0.03] p-1.5 transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] hover:-translate-y-0.5 hover:border-accent/25 hover:shadow-[0_0_48px_rgba(241,116,0,0.10)] ${featured ? "sm:col-span-2" : ""}`}
+              className="group grid gap-x-8 gap-y-2 border-b border-white/[0.08] py-8 md:grid-cols-12 md:py-10"
             >
-              <div
-                className={`h-full rounded-[calc(1.5rem-0.375rem)] bg-bg-elevated shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] ${featured ? "p-6 sm:p-8" : "p-6"}`}
-              >
+              <div className="md:col-span-2">
+                <span className="font-mono text-xs font-medium tabular-nums text-text-muted transition-colors duration-300 group-hover:text-accent">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
                 {featured && (
-                  <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-accent">
+                  <span className="ml-3 font-mono text-[10px] uppercase tracking-[0.2em] text-accent md:ml-0 md:mt-2 md:block">
                     Featured
                   </span>
                 )}
+              </div>
+
+              <div className="md:col-span-10">
                 <h3
-                  className={`font-[family-name:var(--font-syne)] font-bold ${featured ? "mt-2 text-xl sm:text-2xl" : "text-lg sm:text-xl"}`}
+                  className={`font-[family-name:var(--font-syne)] font-bold transition-transform duration-300 group-hover:translate-x-1 ${
+                    featured ? "text-2xl sm:text-3xl" : "text-xl sm:text-2xl"
+                  }`}
                 >
                   {project.title}
                 </h3>
                 {project.highlight && (
-                  <p className="mt-3 font-[family-name:var(--font-syne)] text-lg sm:text-xl font-bold text-gradient-accent">
+                  <p className="mt-2 font-[family-name:var(--font-syne)] text-lg font-bold text-gradient-accent sm:text-xl">
                     {project.highlight}
                   </p>
                 )}
-                <p className="mt-3 text-sm text-text-muted leading-[1.8]">
+                <p className="mt-3 max-w-[62ch] text-sm leading-[1.85] text-text-muted sm:text-[15px]">
                   {renderAccent(project.description)}
                 </p>
-                <div className="mt-4 flex flex-wrap gap-2 text-[10px] font-medium uppercase tracking-[0.05em] text-text-muted">
-                  {project.tags.map((tag) => (
-                    <span key={tag} className="rounded-full border border-border px-2.5 py-1">
-                      {tag}
-                    </span>
-                  ))}
-                </div>
+                {/* pill 제거 — 구분자로 이은 플레인 라벨 */}
+                <p className="mt-4 font-mono text-[10px] font-medium uppercase tracking-[0.15em] text-text-muted">
+                  {project.tags.join(" · ")}
+                </p>
               </div>
-            </div>
+            </li>
           );
         })}
-      </div>
+      </ol>
     </Section>
   );
 }
