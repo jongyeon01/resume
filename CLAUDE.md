@@ -14,7 +14,8 @@ Next.js 16 App Router + React 19 + Tailwind v4 기반 1페이지 개발자 이�
 - 다크 테마 + accent `#f17400`. 색·폰트는 `globals.css` CSS 변수와 `@theme inline`으로 관리.
 - 프리미엄 다크 스타일: 헤어라인(white/10) 보더, 카드·프로필은 더블 베젤(외피+동심원 radius), 버튼은 pill(주 CTA는 중첩 원형 아이콘).
 - 분위기 레이어: `body::before` 앰비언트 광원(정적), accent 강조는 `.text-gradient-accent`(이름·강조 단어·통계).
-- Skills는 비대칭 Bento(첫 카드 2칸), Projects 첫 카드는 Featured(2칸+`highlight` 성과 한 줄).
+- Skills는 카테고리 카드 안 `이름(고정 폭)·3칸 게이지·숙련도 라벨` 행 — 숙련도 내림차순 정렬, 상단에 게이지 범례. 카테고리 2개 이상일 때만 비대칭 Bento(첫 카드 2칸). Projects 첫 카드는 Featured(2칸+`highlight` 성과 한 줄).
+- Experience는 좌측 기간+재직형태 태그(데스크톱 스티키) / 우측 회사·`직무 · 직책`, 성과는 레일 위 `기간 → 제목 → 설명(62ch)`. 우측 정렬 텍스트는 SideNav와 겹치므로 쓰지 않는다.
 - 데이터 문자열의 `**키워드**`는 `renderAccent`(`src/lib/accent.tsx`)로 accent 강조 — summary·About 문단·프로젝트 설명에 적용.
 - 폰트: 제목 Syne, 본문 Outfit (`layout.tsx`에서 next/font). 작은 muted 라벨(지표·SideNav·태그·Footer 링크)은 색을 밝히지 않고 `font-medium`으로 가독성 확보(§15).
 - 섹션 순서: 기본정보(Hero)→소개(01)→기술스택(02)→프로젝트(03)→경력(04)→교육(05). Hero는 프로필 이미지+가치 제안 헤드라인(`headlineLead/Trail`)+하단 지표 스트립(`profile.stats` 정적 표시).

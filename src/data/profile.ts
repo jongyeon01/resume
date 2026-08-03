@@ -27,20 +27,19 @@ export interface Profile {
 }
 
 export const profile: Profile = {
-  position: "POSITION",
-  name: "홍길동",
+  position: "Frontend Developer",
+  name: "김종연",
   headlineLead: "사용자 경험을\n숫자로 증명하는 ",
   headlineTrail: "입니다.",
   summary: "한 줄 소개를 여기에 작성합니다. **핵심 키워드**는 이렇게 강조합니다.",
-  email: "email@example.com",
+  email: "tyjysong0712@gmail.com",
   contacts: [
     { label: "GitHub", href: "https://github.com/username" },
     { label: "LinkedIn", href: "https://linkedin.com/in/username" },
     { label: "Blog", href: "https://blog.example.com" },
   ],
   stats: [
-    { value: "3+", label: "Years Exp." },
-    { value: "10+", label: "Projects" },
-    { value: "60%", label: "LCP Improved" },
+    { value: "3 months", label: "Exp." },
+    { value: "1+", label: "Projects" },
   ],
 };
