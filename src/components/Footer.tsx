@@ -17,7 +17,7 @@ const contactIcons: Record<string, IconType> = {
 export default function Footer() {
   return (
     <footer className="border-t border-border px-5 sm:px-6 md:px-8 lg:px-10 py-12">
-      <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-5 sm:flex-row">
+      <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-5 sm:flex-row">
         <p className="text-xs text-text-muted">© 2026 {profile.name}</p>
         <nav className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 sm:justify-start">
           {/* 이메일은 복사용 텍스트 — 모바일에선 전용 줄 차지 */}
