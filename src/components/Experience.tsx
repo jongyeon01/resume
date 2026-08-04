@@ -4,8 +4,8 @@ import { renderAccent } from "@/lib/accent";
 import { experiences, experiencesHeading } from "@/data/experiences";
 
 /**
- * 경력 섹션 — 좌측 기간·재직형태(스티키) + 우측 회사·성과 타임라인.
- * 성과는 제목 / 기간 / 설명 단위로 레일 위에 쌓인다.
+ * 경력 섹션 — 좌측 기간·재직형태 + 우측 회사·성과 목록.
+ * 성과는 점 마커와 함께 기간 / 제목 / 설명 단위로 쌓인다.
  */
 export default function Experience() {
   return (
@@ -42,11 +42,11 @@ export default function Experience() {
                 )}
               </p>
 
-              <ol className="mt-7 space-y-7 border-l border-border pl-6">
+              <ol className="mt-7 space-y-7 pl-6">
                 {exp.achievements.map((achievement) => (
                   <li key={achievement.title} className="group relative">
-                    {/* 레일 위 마커 — hover 시 accent로 점등 */}
-                    <span className="absolute -left-[26px] top-[5px] h-1.5 w-1.5 rounded-full bg-white/25 transition-colors duration-300 group-hover:bg-accent" />
+                    {/* 성과 마커 — 연결선 없이 점만, hover 시 accent로 점등 */}
+                    <span className="absolute -left-[22px] top-[5px] h-1.5 w-1.5 rounded-full bg-white/25 transition-colors duration-300 group-hover:bg-accent" />
                     {/* 기간은 제목 위 — 우측 정렬 시 SideNav와 겹친다 */}
                     <p className="font-mono text-[11px] font-medium tabular-nums text-text-muted">
                       {achievement.period}
