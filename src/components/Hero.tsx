@@ -16,7 +16,8 @@ export default function Hero() {
       {/* Dot grid — 중앙만 은은하게 드러나는 점 패턴 */}
       <div className="pointer-events-none absolute inset-0 [background-image:radial-gradient(rgba(255,255,255,0.07)_1px,transparent_1px)] [background-size:32px_32px] [mask-image:radial-gradient(ellipse_65%_60%_at_50%_45%,black,transparent)]" />
 
-      <div className="mx-auto w-full max-w-7xl">
+      {/* max-w-5xl — 본문 섹션과 좌측 정렬 축을 공유 */}
+      <div className="mx-auto w-full max-w-5xl">
         <div className="flex flex-col gap-10 md:flex-row md:items-center md:gap-12 lg:gap-16">
           {/* 좌측: 프로필 이미지 — 더블 베젤 프레임 */}
           <div className="shrink-0">
@@ -35,12 +36,10 @@ export default function Hero() {
 
           {/* 우측: 텍스트 */}
           <div className="max-w-3xl">
+            {/* 직무 태그 — 본문 섹션의 사각 accent 태그와 동일 형태 */}
             <div className="mb-6">
-              <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1">
-                <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-                <span className="font-mono text-[10px] sm:text-xs tracking-[0.2em] text-accent uppercase">
-                  {profile.position}
-                </span>
+              <span className="inline-block rounded-[5px] border border-accent/25 bg-accent/[0.07] px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.2em] text-accent sm:text-xs">
+                {profile.position}
               </span>
             </div>
 
@@ -59,7 +58,7 @@ export default function Hero() {
             </p>
 
             {/* 핵심 성과 지표 스트립 — 첫 화면에서 근거 숫자 노출 */}
-            <div className="mt-8 sm:mt-10 flex flex-wrap gap-x-10 gap-y-4 sm:gap-x-14 border-t border-white/10 pt-6 sm:pt-7">
+            <div className="mt-8 sm:mt-10 flex flex-wrap gap-x-10 gap-y-4 sm:gap-x-14 border-t border-border pt-6 sm:pt-7">
               {profile.stats.map((stat) => (
                 <div key={stat.label}>
                   <div className="font-[family-name:var(--font-syne)] text-xl sm:text-2xl font-bold text-gradient-accent">

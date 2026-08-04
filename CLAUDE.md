@@ -14,7 +14,9 @@ Next.js 16 App Router + React 19 + Tailwind v4 기반 1페이지 개발자 이�
 - 다크 테마 + accent `#f17400`. 색·폰트는 `globals.css` CSS 변수와 `@theme inline`으로 관리.
 - 프리미엄 다크 스타일: 헤어라인(white/10) 보더, 카드·프로필은 더블 베젤(외피+동심원 radius), 버튼은 pill(주 CTA는 중첩 원형 아이콘).
 - 분위기 레이어: `body::before` 앰비언트 광원(정적), accent 강조는 `.text-gradient-accent`(이름·강조 단어·통계).
-- Skills·Projects는 **카드 없는 헤어라인 리스트**(`max-w-5xl`) — 우측 SideNav 밴드(x≥1285 @1440px)를 침범하지 않는 폭. Skills는 `<dl>`(좌측 카테고리 `col-span-2` / 우측 `이름(고정 폭)·3칸 게이지·숙련도 라벨` 행, 숙련도 내림차순 + 상단 범례), Projects는 `<ol>` 인덱스 리스트(좌측 `01`+Featured / 우측 제목·`highlight`·설명·태그). 두 섹션의 좌측 칼럼은 `col-span-2`로 시작 x를 맞춘다. 태그는 pill 대신 `·`로 이은 플레인 라벨.
+- **공통 행 골격(전 본문 섹션 동일)**: `border-t`로 시작하는 리스트 + 각 행 `grid gap-x-8 border-b border-border py-8 md:grid-cols-12 md:py-10` — 좌측 메타 `col-span-3`(mono `tabular-nums` 기간 + 사각 accent 태그 `rounded-[5px] border-accent/25 bg-accent/[0.07]`) / 우측 본문 `col-span-9`(Syne 제목 + muted 서브라인 + 설명 `max-w-[62ch]`). About=직무 태그+문단, Skills=`<dl>`(카테고리/게이지 행), Projects=`<ol>`(`01`+Featured/제목·highlight·설명), Experience=기간+재직형태/회사·성과 레일, Education=기간+학위/학교·전공.
+- 폭은 `Section`의 `max-w-5xl` **한 곳**에서 결정 — Hero·Footer도 같은 값이라 페이지 전체가 좌측 정렬 축 하나를 공유하고, 우측 SideNav 밴드(x≥1285 @1440px)와 겹치지 않는다. 개별 컴포넌트에 `max-w`를 따로 두지 않는다.
+- 헤어라인은 `border-border`(globals.css `--color-border`, 0.14) 단일 토큰 — `white/10`·`white/[0.08]` 임의값을 쓰지 않는다. 태그·배지는 pill 금지(사각 `rounded-[5px]`), 프로젝트 태그는 `·`로 이은 플레인 라벨.
 - Experience는 좌측 기간+재직형태 태그(데스크톱 스티키) / 우측 회사·`직무 · 직책`, 성과는 레일 위 `기간 → 제목 → 설명(62ch)`. 우측 정렬 텍스트는 SideNav와 겹치므로 쓰지 않는다.
 - 데이터 문자열의 `**키워드**`는 `renderAccent`(`src/lib/accent.tsx`)로 accent 강조 — summary·About 문단·프로젝트 설명에 적용.
 - 폰트: 제목 Syne, 본문 Outfit (`layout.tsx`에서 next/font). 작은 muted 라벨(지표·SideNav·태그·Footer 링크)은 색을 밝히지 않고 `font-medium`으로 가독성 확보(§15).

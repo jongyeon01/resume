@@ -11,11 +11,14 @@ export default function Experience() {
   return (
     <Section id="experience">
       <SectionHeading {...experiencesHeading} />
-      <div className="space-y-14 sm:space-y-16 md:space-y-20">
+      <ol className="border-t border-border">
         {experiences.map((exp) => (
-          <article key={exp.company} className="grid gap-x-8 gap-y-4 md:grid-cols-12">
-            {/* 좌측 메타 — 데스크톱에서는 스크롤을 따라 고정 */}
-            <div className="md:col-span-3 md:sticky md:top-24 md:self-start">
+          <li
+            key={exp.company}
+            className="grid gap-x-8 gap-y-4 border-b border-border py-8 md:grid-cols-12 md:py-12"
+          >
+            {/* 좌측 메타 — 기간 + 재직형태 태그 */}
+            <div className="md:col-span-3">
               <p className="font-mono text-xs font-medium tabular-nums text-text-muted sm:text-[13px]">
                 {exp.period}
               </p>
@@ -39,7 +42,7 @@ export default function Experience() {
                 )}
               </p>
 
-              <ol className="mt-7 space-y-7 border-l border-white/[0.08] pl-6">
+              <ol className="mt-7 space-y-7 border-l border-border pl-6">
                 {exp.achievements.map((achievement) => (
                   <li key={achievement.title} className="group relative">
                     {/* 레일 위 마커 — hover 시 accent로 점등 */}
@@ -58,9 +61,9 @@ export default function Experience() {
                 ))}
               </ol>
             </div>
-          </article>
+          </li>
         ))}
-      </div>
+      </ol>
     </Section>
   );
 }

@@ -12,16 +12,16 @@ export default function Projects() {
     <Section id="projects">
       <SectionHeading {...projectsHeading} />
 
-      {/* max-w — 우측 SideNav 밴드를 침범하지 않는 콘텐츠 폭 */}
-      <ol className="max-w-5xl border-t border-white/[0.08]">
+      <ol className="border-t border-border">
         {projects.map((project, i) => {
           const featured = i === 0;
           return (
             <li
               key={project.title}
-              className="group grid gap-x-8 gap-y-2 border-b border-white/[0.08] py-8 md:grid-cols-12 md:py-10"
+              className="group grid gap-x-8 gap-y-2 border-b border-border py-8 md:grid-cols-12 md:py-10"
             >
-              <div className="md:col-span-2">
+              {/* col-span-3 — 전 섹션 공통 메타 칼럼 폭 */}
+              <div className="md:col-span-3">
                 <span className="font-mono text-xs font-medium tabular-nums text-text-muted transition-colors duration-300 group-hover:text-accent">
                   {String(i + 1).padStart(2, "0")}
                 </span>
@@ -32,7 +32,7 @@ export default function Projects() {
                 )}
               </div>
 
-              <div className="md:col-span-10">
+              <div className="md:col-span-9">
                 <h3
                   className={`font-[family-name:var(--font-syne)] font-bold transition-transform duration-300 group-hover:translate-x-1 ${
                     featured ? "text-2xl sm:text-3xl" : "text-xl sm:text-2xl"

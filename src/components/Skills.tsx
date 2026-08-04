@@ -32,21 +32,7 @@ export default function Skills() {
     <Section id="skills">
       <SectionHeading {...skillsHeading} />
 
-      {/* 게이지 의미를 알려주는 범례 — 제목 바로 아래에 붙인다 */}
-      <div className="-mt-2 mb-10 flex flex-wrap items-center gap-x-6 gap-y-2 sm:mb-12">
-        {([3, 2, 1] as SkillLevel[]).map((level) => (
-          <span
-            key={level}
-            className="flex items-center gap-2 text-[11px] font-medium tracking-wide text-text-muted"
-          >
-            <LevelGauge level={level} />
-            {skillLevelLabels[level]}
-          </span>
-        ))}
-      </div>
-
-      {/* max-w — 우측 SideNav 밴드를 침범하지 않는 콘텐츠 폭 */}
-      <dl className="max-w-5xl border-t border-white/[0.08]">
+      <dl className="border-t border-border">
         {skillCategories.map(({ category, items }) => {
           // 숙련도 높은 순 정렬(동률은 데이터 순서 유지)
           const sorted = [...items].sort((a, b) => b.level - a.level);
@@ -54,13 +40,13 @@ export default function Skills() {
           return (
             <div
               key={category}
-              className="grid gap-x-8 gap-y-3 border-b border-white/[0.08] py-6 md:grid-cols-12 md:py-8"
+              className="grid gap-x-8 gap-y-3 border-b border-border py-8 md:grid-cols-12 md:py-10"
             >
-              {/* col-span-2 — Projects 인덱스 칼럼과 시작 x좌표를 맞춘다 */}
-              <dt className="font-[family-name:var(--font-syne)] text-sm font-bold uppercase tracking-widest text-accent md:col-span-2">
+              {/* col-span-3 — 전 섹션 공통 메타 칼럼 폭 */}
+              <dt className="font-[family-name:var(--font-syne)] text-sm font-bold uppercase tracking-widest text-accent md:col-span-3">
                 {category}
               </dt>
-              <dd className="md:col-span-10">
+              <dd className="md:col-span-9">
                 <ul className="grid gap-x-10 sm:grid-cols-2">
                   {sorted.map(({ name, level }) => (
                     <li key={name} className="flex items-center gap-3 py-2 sm:gap-4">

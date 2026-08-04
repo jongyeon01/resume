@@ -6,7 +6,8 @@
   --color-text: #f0f0f0;
   --color-text-muted: #737373;
   --color-accent: #f17400;
-  --color-border: rgba(255, 255, 255, 0.06);
+  /* 헤어라인 단일 토큰 — 섹션 행 구분선·Footer가 공유 */
+  --color-border: rgba(255, 255, 255, 0.14);
 }
 
 @theme inline {
