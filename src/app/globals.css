@@ -4,7 +4,8 @@
   --color-bg: #000000;
   --color-bg-elevated: #0a0a0a;
   --color-text: #f0f0f0;
-  --color-text-muted: #737373;
+  /* #737373은 검정 배경에서 4.42:1로 WCAG AA(4.5:1) 미달 — 1스텝 올려 4.56:1 */
+  --color-text-muted: #757575;
   --color-accent: #f17400;
   /* 헤어라인 단일 토큰 — 섹션 행 구분선·Footer가 공유 */
   --color-border: rgba(255, 255, 255, 0.14);
