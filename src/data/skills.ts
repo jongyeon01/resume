@@ -36,4 +36,15 @@ export const skillCategories: SkillCategory[] = [
       { name: "Tailwind CSS", level: 3 },
     ],
   },
+  {
+    category: "상태관리",
+    items: [
+      { name: "Zustand", level: 3 },
+      { name: "Tanstack Query", level: 3 },
+    ],
+  },
+  {
+    category: "애니메이션",
+    items: [{ name: "GSAP", level: 3 }],
+  },
 ];
