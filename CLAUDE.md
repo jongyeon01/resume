@@ -12,7 +12,7 @@ Next.js 16 App Router + React 19 + Tailwind v4 기반 1페이지 개발자 이�
 
 ## 핵심 원칙
 - 다크 테마 + accent `#f17400`. 색·폰트는 `globals.css` CSS 변수와 `@theme inline`으로 관리.
-- 프리미엄 다크 스타일: 헤어라인(white/10) 보더, 카드·프로필은 더블 베젤(외피+동심원 radius), 버튼은 pill(주 CTA는 중첩 원형 아이콘).
+- 프리미엄 다크 스타일: 헤어라인 보더 + 여백으로 구획. 프레임·베젤은 쓰지 않고, Hero 프로필도 라운드 마스크(`rounded-[1.5rem]`)만 둔다.
 - 분위기 레이어: `body::before` 앰비언트 광원(정적), accent 강조는 `.text-gradient-accent`(이름·강조 단어·통계).
 - **공통 행 골격(전 본문 섹션 동일)**: `border-t`로 시작하는 리스트 + 각 행 `grid gap-x-8 border-b border-border py-8 md:grid-cols-12 md:py-10` — 좌측 메타 `col-span-3`(mono `tabular-nums` 기간 + 사각 accent 태그 `rounded-[5px] border-accent/25 bg-accent/[0.07]`) / 우측 본문 `col-span-9`(Syne 제목 + muted 서브라인 + 설명 `max-w-[62ch]`). About=문단만(태그·구분선 없음), Skills=`<dl>`(카테고리/게이지 행), Projects=`<ol>`(`01`+Featured/제목·highlight·설명), Experience=기간+재직형태/회사·성과 목록, Education=기간+학위/학교·전공.
 - 폭은 `Section`의 `max-w-5xl` **한 곳**에서 결정 — Hero·Footer도 같은 값이라 페이지 전체가 좌측 정렬 축 하나를 공유하고, 우측 SideNav 밴드(x≥1285 @1440px)와 겹치지 않는다. 개별 컴포넌트에 `max-w`를 따로 두지 않는다.
@@ -20,10 +20,10 @@ Next.js 16 App Router + React 19 + Tailwind v4 기반 1페이지 개발자 이�
 - Experience는 좌측 기간+재직형태 태그 / 우측 회사·`직무 · 직책`, 성과는 점 마커(연결선 없음)와 함께 `기간 → 제목 → 설명(62ch)`. 우측 정렬 텍스트는 SideNav와 겹치므로 쓰지 않는다.
 - 데이터 문자열의 `**키워드**`는 `renderAccent`(`src/lib/accent.tsx`)로 accent 강조 — summary·About 문단·프로젝트 설명에 적용.
 - 폰트: 제목 Syne, 본문 Outfit (`layout.tsx`에서 next/font). 작은 muted 라벨(지표·SideNav·태그·Footer 링크)은 색을 밝히지 않고 `font-medium`으로 가독성 확보(§15).
-- 섹션 순서: 기본정보(Hero)→소개(01)→기술스택(02)→프로젝트(03)→경력(04)→교육(05). Hero는 프로필 이미지+가치 제안 헤드라인(`headlineLead/Trail`)+하단 지표 스트립(`profile.stats` 정적 표시).
+- 섹션 순서: 기본정보(Hero)→소개(01)→기술스택(02)→프로젝트(03)→경력(04)→교육(05). Hero는 프로필 이미지+가치 제안 헤드라인(`headlineLead/Trail`)+요약 한 줄(`summary`). 지표 스트립은 제거 — 숫자는 Experience 성과에서만 말한다.
 - 본문 섹션은 `Section.tsx` 래퍼(디바이더+"01 라벨" 헤더) 재사용. `<Section id>`만 넘기면 index·label은 레지스트리에서 조회. 큰 제목은 `SectionHeading`(`headingLead/Accent/Trail`) 공용.
 - 섹션 메타(id·index·label)는 `src/data/section.ts`의 `sections` 레지스트리 **단일 출처** — `Section` 헤더·`SideNav`가 함께 참조. 섹션 추가 시 이 배열 한 곳만 갱신. `Section`의 `id` prop은 이 배열에서 파생된 리터럴 유니온이라 오타는 빌드 타임에 잡힘.
-- 더블 베젤 카드는 Hero 프로필에만 남는다 — Skills·Projects는 카드를 걷어내고 헤어라인+여백으로 구획한다.
+- 더블 베젤 카드는 전 구간에서 제거됐다 — Hero 프로필 포함 어디에도 카드·프레임을 두지 않고 헤어라인+여백으로만 구획한다.
 - 우측 사이드 네비(`SideNav`, 데스크톱): 판 없는 플레인 라벨(전 섹션 배경이 검정이라 별도 머티리얼 불필요). 인덱스+라벨 상시 노출, 현재 섹션만 accent+대시 강조. IntersectionObserver 스크롤스파이. 섹션 목록은 위 `sections` 레지스트리 공유.
 - 애니메이션 없음 — 등장 모션·카운트업·framer-motion 의존성 전부 제거. 인터랙션은 hover·press CSS 트랜지션만. 스크롤은 Lenis(`SmoothScroll`, reduced-motion 시 미기동·CSS 폴백). `"use client"`는 SideNav·BackToTop·SmoothScroll만.
 - 접근성: 인터랙티브 요소(SideNav·Footer 링크)에 `active:` 눌림+`focus-visible:` 링. 모션 줄이기는 globals.css 미디어쿼리로 대응. 장식 카드엔 press 미부여.
@@ -42,6 +42,6 @@ src/
   data/          profile, about, experiences, projects, skills, education(콘텐츠),
                  section(SectionHeading 타입 + sections 레지스트리)
   lib/           accent.tsx(마커→accent 렌더)
-public/          profile-placeholder.svg(프로필 이미지)
+public/          profile.jpg(프로필 이미지)
 docs/            history.md(작업 기록)
 ```

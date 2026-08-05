@@ -9,29 +9,16 @@ import { renderAccent } from "@/lib/accent";
  */
 export default function Hero() {
   return (
-    <section
-      id="top"
-      className="relative flex min-h-screen items-center overflow-x-clip px-5 sm:px-6 md:px-8 lg:px-10"
-    >
+    <section id="top" className="relative flex min-h-screen items-center overflow-x-clip px-5 sm:px-6 md:px-8 lg:px-10">
       {/* Dot grid — 중앙만 은은하게 드러나는 점 패턴 */}
       <div className="pointer-events-none absolute inset-0 [background-image:radial-gradient(rgba(255,255,255,0.07)_1px,transparent_1px)] [background-size:32px_32px] [mask-image:radial-gradient(ellipse_65%_60%_at_50%_45%,black,transparent)]" />
 
       {/* max-w-5xl — 본문 섹션과 좌측 정렬 축을 공유 */}
       <div className="mx-auto w-full max-w-5xl">
         <div className="flex flex-col gap-10 md:flex-row md:items-center md:gap-12 lg:gap-16">
-          {/* 좌측: 프로필 이미지 — 더블 베젤 프레임 */}
-          <div className="shrink-0">
-            <div className="w-fit rounded-[2rem] border border-white/10 bg-bg-elevated p-2 shadow-[inset_0_1px_1px_rgba(255,255,255,0.06)]">
-              <div className="relative h-[165px] w-[165px] overflow-hidden rounded-[calc(2rem-0.5rem)] sm:h-[197px] sm:w-[197px] md:h-[229px] md:w-[229px] lg:h-[261px] lg:w-[261px]">
-                <Image
-                  src="/profile-placeholder.svg"
-                  alt={`${profile.name} 프로필 사진`}
-                  fill
-                  className="object-cover"
-                  priority
-                />
-              </div>
-            </div>
+          {/* 좌측: 프로필 이미지 — 프레임 없이 라운드 마스크만 */}
+          <div className="relative h-[165px] w-[165px] shrink-0 overflow-hidden rounded-[1.5rem] sm:h-[197px] sm:w-[197px] md:h-[229px] md:w-[229px] lg:h-[261px] lg:w-[261px]">
+            <Image src="/profile.jpg" alt={`${profile.name} 프로필 사진`} fill className="object-cover" priority />
           </div>
 
           {/* 우측: 텍스트 */}
@@ -56,20 +43,6 @@ export default function Hero() {
             <p className="mt-6 sm:mt-8 max-w-xl text-base sm:text-lg md:text-xl leading-relaxed text-text-muted">
               {renderAccent(profile.summary)}
             </p>
-
-            {/* 핵심 성과 지표 스트립 — 첫 화면에서 근거 숫자 노출 */}
-            <div className="mt-8 sm:mt-10 flex flex-wrap gap-x-10 gap-y-4 sm:gap-x-14 border-t border-border pt-6 sm:pt-7">
-              {profile.stats.map((stat) => (
-                <div key={stat.label}>
-                  <div className="font-[family-name:var(--font-syne)] text-xl sm:text-2xl font-bold text-gradient-accent">
-                    {stat.value}
-                  </div>
-                  <div className="mt-1 font-mono text-[10px] sm:text-xs font-medium uppercase tracking-widest text-text-muted">
-                    {stat.label}
-                  </div>
-                </div>
-              ))}
-            </div>
           </div>
         </div>
       </div>
