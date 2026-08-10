@@ -31,5 +31,6 @@ export const profile: Profile = {
     { label: "GitHub", href: "https://github.com/username" },
     { label: "LinkedIn", href: "https://linkedin.com/in/username" },
     { label: "Blog", href: "https://blog.example.com" },
+    { label: "Portfolio", href: "https://portfolio.example.com" },
   ],
 };

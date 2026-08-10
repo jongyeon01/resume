@@ -1,6 +1,6 @@
 import { profile } from "@/data/profile";
 import type { IconType } from "react-icons";
-import { FaEnvelope, FaGithub, FaLinkedin } from "react-icons/fa6";
+import { FaBriefcase, FaEnvelope, FaGithub, FaLinkedin } from "react-icons/fa6";
 import { SiVelog } from "react-icons/si";
 
 /* contacts label → 아이콘 매핑 (데이터는 그대로 유지) */
@@ -8,10 +8,11 @@ const contactIcons: Record<string, IconType> = {
   GitHub: FaGithub,
   LinkedIn: FaLinkedin,
   Blog: SiVelog,
+  Portfolio: FaBriefcase,
 };
 
 /**
- * 이력서 하단 — 저작권 + 이메일(텍스트) + 외부 링크(GitHub·LinkedIn·Blog).
+ * 이력서 하단 — 저작권 + 이메일(텍스트) + 외부 링크(GitHub·LinkedIn·Blog·Portfolio).
  * 이메일은 복사용 텍스트, 나머지는 새 탭 링크.
  */
 export default function Footer() {
