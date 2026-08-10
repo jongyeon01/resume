@@ -28,7 +28,11 @@ export default function RootLayout({
 }) {
   return (
     <html lang="ko" className={`${syne.variable} ${outfit.variable}`}>
-      <body className="font-[family-name:var(--font-outfit)] bg-bg text-text antialiased">
+      {/* 확장 프로그램이 body에 속성을 주입해 하이드레이션 경고 발생 → 억제 */}
+      <body
+        className="font-[family-name:var(--font-outfit)] bg-bg text-text antialiased"
+        suppressHydrationWarning
+      >
         <SmoothScroll />
         {children}
       </body>
