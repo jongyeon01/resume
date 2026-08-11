@@ -21,7 +21,7 @@ Next.js 16 App Router + React 19 + Tailwind v4 기반 1페이지 개발자 이�
 - 데이터 문자열의 `**키워드**`는 `renderAccent`(`src/lib/accent.tsx`)로 accent 강조 — summary·About 문단·프로젝트 설명에 적용.
 - 폰트: 제목 Syne, 본문 Outfit (`layout.tsx`에서 next/font). 작은 muted 라벨(지표·SideNav·태그·Footer 링크)은 색을 밝히지 않고 `font-medium`으로 가독성 확보(§15).
 - 섹션 순서: 기본정보(Hero)→소개(01)→기술스택(02)→프로젝트(03)→경력(04)→교육(05). Hero는 프로필 이미지+가치 제안 헤드라인(`headlineLead/Trail`)+요약 한 줄(`summary`). 지표 스트립은 제거 — 숫자는 Experience 성과에서만 말한다.
-- 본문 섹션은 `Section.tsx` 래퍼(디바이더+"01 라벨" 헤더) 재사용. `<Section id>`만 넘기면 index·label은 레지스트리에서 조회. 큰 제목은 `SectionHeading`(`headingLead/Accent/Trail`) 공용.
+- 본문 섹션은 `Section.tsx` 래퍼("01 라벨" 헤더) 재사용 — 섹션 구분선은 두지 않는다(여백만으로 구획). `<Section id>`만 넘기면 index·label은 레지스트리에서 조회. 큰 제목은 `SectionHeading`(`headingLead/Accent/Trail`) 공용.
 - 섹션 메타(id·index·label)는 `src/data/section.ts`의 `sections` 레지스트리 **단일 출처** — `Section` 헤더·`SideNav`가 함께 참조. 섹션 추가 시 이 배열 한 곳만 갱신. `Section`의 `id` prop은 이 배열에서 파생된 리터럴 유니온이라 오타는 빌드 타임에 잡힘.
 - 더블 베젤 카드는 전 구간에서 제거됐다 — Hero 프로필 포함 어디에도 카드·프레임을 두지 않고 헤어라인+여백으로만 구획한다.
 - 우측 사이드 네비(`SideNav`, 데스크톱): 판 없는 플레인 라벨(전 섹션 배경이 검정이라 별도 머티리얼 불필요). 인덱스+라벨 상시 노출, 현재 섹션만 accent+대시 강조. IntersectionObserver 스크롤스파이. 섹션 목록은 위 `sections` 레지스트리 공유.
@@ -31,6 +31,7 @@ Next.js 16 App Router + React 19 + Tailwind v4 기반 1페이지 개발자 이�
 - 지식 정리: **얻은 지식(재사용할 판단·원칙)은 Obsidian 볼트(`~/obsidian/resume`)에**, **트러블슈팅(증상·원인·해결)은 Notion에** 정리한다. Obsidian은 원자 노트+링크(문장형 제목), Notion은 페이지 단위.
 - 실제 내용은 `src/data/*.ts`의 플레이스홀더 직접 교체. Footer는 `profile.email`(텍스트) + `profile.contacts`(label·href 외부 링크) 편집 — 아이콘은 react-icons(fa6·si), Footer의 `contactIcons` 맵이 label로 매핑(없는 라벨은 텍스트만).
 - 모바일·태블릿(`lg` 미만)은 `BackToTop` 플로팅 버튼(#top 앵커)이 SideNav 대체.
+- PDF 저장은 라이브러리 없이 브라우저 인쇄(`PrintButton`의 `window.print()`) — 지면 스타일은 globals.css `@media print`가 `:root` 색 변수를 라이트 팔레트로 덮어 전체 반전. 배경 의존 스타일(`.text-gradient-accent`)은 단색 폴백, 고정 요소(SideNav·BackToTop·버튼 자신)는 `print:hidden`. 배경색은 브라우저가 인쇄에서 생략하므로 `print-color-adjust: exact`로 강제. **`white/20` 같은 하드코딩 색은 변수를 경유하지 않아 인쇄에서 반전되지 않으니 반드시 토큰(`text-text-muted`·`bg-border`)을 쓴다.** 지면 분할은 `main > section { break-before: page }` — 섹션당 1장, Hero만 예외(`:first-child`).
 
 ## 프로젝트 트리
 ```
@@ -38,7 +39,8 @@ src/
   app/           layout.tsx, page.tsx(섹션 조립), globals.css(테마)
   components/    Hero, About, Skills, Projects, Experience, Education, Footer,
                  Section(공통 래퍼), SectionHeading(큰 제목), SideNav(우측 네비),
-                 BackToTop(모바일 플로팅 TOP 버튼), SmoothScroll(Lenis 기동)
+                 BackToTop(모바일 플로팅 TOP 버튼), SmoothScroll(Lenis 기동),
+                 PrintButton(Footer의 PDF 저장 버튼)
   data/          profile, about, experiences, projects, skills, education(콘텐츠),
                  section(SectionHeading 타입 + sections 레지스트리)
   lib/           accent.tsx(마커→accent 렌더)

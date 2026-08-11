@@ -47,8 +47,8 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* Scroll indicator — 정적 라인 */}
-      <div className="absolute bottom-6 sm:bottom-10 left-1/2 -translate-x-1/2 hidden sm:flex flex-col items-center gap-2">
+      {/* Scroll indicator — 정적 라인. 지면에선 의미 없어 제외 */}
+      <div className="absolute bottom-6 sm:bottom-10 left-1/2 -translate-x-1/2 hidden sm:flex flex-col items-center gap-2 print:hidden">
         <span className="text-[10px] font-mono uppercase tracking-[0.3em] text-text-muted">Scroll</span>
         <div className="h-8 w-px bg-gradient-to-b from-text-muted/50 to-transparent" />
       </div>

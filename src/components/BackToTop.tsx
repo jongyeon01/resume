@@ -25,7 +25,7 @@ export default function BackToTop() {
     <a
       href="#top"
       aria-label="맨 위로 이동"
-      className={`fixed bottom-5 right-5 z-40 flex h-11 w-11 items-center justify-center rounded-full border border-border bg-bg/80 text-text-muted backdrop-blur transition-opacity duration-300 hover:text-accent active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60 lg:hidden ${
+      className={`fixed bottom-5 right-5 z-40 flex h-11 w-11 items-center justify-center rounded-full border border-border bg-bg/80 text-text-muted backdrop-blur transition-opacity duration-300 hover:text-accent active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60 lg:hidden print:hidden ${
         show ? "opacity-100" : "pointer-events-none opacity-0"
       }`}
     >

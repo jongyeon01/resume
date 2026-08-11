@@ -88,20 +88,71 @@ body::before {
   background: rgba(255, 255, 255, 0.24);
 }
 
-/* Section divider — accent가 스며든 1px 시머 헤어라인 */
-.section-divider {
-  height: 1px;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(241, 116, 0, 0.35) 25%,
-    rgba(255, 255, 255, 0.14) 55%,
-    transparent 100%
-  );
-}
-
 /* Selection */
 ::selection {
   background: var(--color-accent);
   color: var(--color-bg);
+}
+
+/* 인쇄/PDF 저장 — 브라우저가 배경을 빼고 찍으므로 라이트 팔레트로 반전 */
+@media print {
+  @page {
+    margin: 14mm;
+  }
+
+  /* 변수만 갈아끼우면 Tailwind 유틸리티 전체가 함께 반전된다 */
+  :root {
+    --color-bg: #ffffff;
+    --color-bg-elevated: #ffffff;
+    --color-text: #111111;
+    --color-text-muted: #4a4a4a;
+    --color-border: rgba(0, 0, 0, 0.2);
+  }
+
+  /* 브라우저 기본값은 배경색을 생략 — 게이지·태그가 사라지므로 강제 출력 */
+  * {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  /* 앰비언트 광원은 지면에서 불필요 */
+  body::before {
+    display: none;
+  }
+
+  .glow-accent {
+    filter: none;
+  }
+
+  /* background-clip 텍스트는 배경 제거 시 사라짐 → 단색 accent 폴백 */
+  .text-gradient-accent {
+    background: none;
+    color: var(--color-accent);
+    -webkit-text-fill-color: var(--color-accent);
+  }
+
+  /* 섹션마다 새 페이지 — 첫 섹션(Hero)은 그대로 1페이지 상단 */
+  main > section {
+    break-before: page;
+  }
+
+  main > section:first-child {
+    break-before: auto;
+  }
+
+  /* Hero의 100vh는 지면에선 무의미 — 반올림으로 빈 페이지가 생기는 것 방지 */
+  #top {
+    min-height: 0;
+  }
+
+  /* 항목이 페이지 경계에서 잘리지 않게 */
+  li {
+    break-inside: avoid;
+  }
+
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+  }
 }
