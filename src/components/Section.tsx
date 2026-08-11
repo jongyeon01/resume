@@ -19,7 +19,8 @@ export default function Section({ id, children }: SectionProps) {
       className="relative overflow-x-clip px-5 sm:px-6 md:px-8 lg:px-10 py-20 sm:py-24 md:py-28 lg:py-32"
     >
       {/* max-w-5xl — 전 섹션 공통 폭. 우측 SideNav 밴드를 침범하지 않는다 */}
-      <div className="mx-auto max-w-5xl">
+      {/* pt-* — 제거된 구분선이 갖고 있던 여백 승계(마진 상쇄 회피용 패딩) */}
+      <div className="mx-auto max-w-5xl pt-12 sm:pt-16 md:pt-20">
         <div className="mb-10 sm:mb-12 md:mb-16 flex items-center gap-3">
           <span className="font-mono text-xs tracking-widest text-accent">{index}</span>
           <span className="block h-px w-12 bg-gradient-to-r from-accent/70 to-transparent" />
