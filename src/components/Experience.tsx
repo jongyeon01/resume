@@ -36,7 +36,7 @@ export default function Experience() {
                 {exp.jobFunction}
                 {exp.position && (
                   <>
-                    <span className="mx-2 text-white/20">·</span>
+                    <span className="mx-2 text-text-muted/50">·</span>
                     {exp.position}
                   </>
                 )}
@@ -46,7 +46,7 @@ export default function Experience() {
                 {exp.achievements.map((achievement) => (
                   <li key={achievement.title} className="group relative">
                     {/* 성과 마커 — 연결선 없이 점만, hover 시 accent로 점등 */}
-                    <span className="absolute -left-[22px] top-[5px] h-1.5 w-1.5 rounded-full bg-white/25 transition-colors duration-300 group-hover:bg-accent" />
+                    <span className="absolute -left-[22px] top-[5px] h-1.5 w-1.5 rounded-full bg-text-muted/60 transition-colors duration-300 group-hover:bg-accent" />
                     {/* 기간은 제목 위 — 우측 정렬 시 SideNav와 겹친다 */}
                     <p className="font-mono text-[11px] font-medium tabular-nums text-text-muted">
                       {achievement.period}

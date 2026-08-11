@@ -15,7 +15,7 @@ function LevelGauge({ level }: { level: SkillLevel }) {
         <span
           key={step}
           className={`h-[3px] w-4 rounded-full sm:w-5 ${
-            step <= level ? "bg-accent" : "bg-white/[0.12]"
+            step <= level ? "bg-accent" : "bg-border"
           }`}
         />
       ))}

@@ -1,4 +1,5 @@
 import { profile } from "@/data/profile";
+import PrintButton from "./PrintButton";
 import type { IconType } from "react-icons";
 import { FaBriefcase, FaEnvelope, FaGithub, FaLinkedin } from "react-icons/fa6";
 import { SiVelog } from "react-icons/si";
@@ -20,7 +21,8 @@ export default function Footer() {
     <footer className="border-t border-border px-5 sm:px-6 md:px-8 lg:px-10 py-12">
       <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-5 sm:flex-row">
         <p className="text-xs text-text-muted">© 2026 {profile.name}</p>
-        <nav className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 sm:justify-start">
+        {/* 이메일~PDF 버튼 묶음 — 지면에선 클릭 불가라 통째로 제외 */}
+        <nav className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 sm:justify-start print:hidden">
           {/* 이메일은 복사용 텍스트 — 모바일에선 전용 줄 차지 */}
           <span className="inline-flex w-full items-center justify-center gap-1.5 font-mono text-xs text-text-muted sm:w-auto sm:justify-start">
             <FaEnvelope className="text-sm" aria-hidden />
@@ -41,6 +43,7 @@ export default function Footer() {
               </a>
             );
           })}
+          <PrintButton />
         </nav>
       </div>
     </footer>

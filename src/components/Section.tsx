@@ -8,8 +8,7 @@ interface SectionProps {
 
 /**
  * 절제된 섹션 골격을 재사용하는 래퍼.
- * - 1px 플랫 디바이더
- * - "01 — Label" 형태의 섹션 헤더
+ * - "01 — Label" 형태의 섹션 헤더만 두고 구분선은 없음
  */
 export default function Section({ id, children }: SectionProps) {
   // 인덱스·라벨은 sections 레지스트리에서 조회(SideNav와 단일 출처 공유)
@@ -21,9 +20,6 @@ export default function Section({ id, children }: SectionProps) {
     >
       {/* max-w-5xl — 전 섹션 공통 폭. 우측 SideNav 밴드를 침범하지 않는다 */}
       <div className="mx-auto max-w-5xl">
-        {/* 시머 디바이더 라인 */}
-        <div className="section-divider mb-12 sm:mb-16 md:mb-20" />
-
         <div className="mb-10 sm:mb-12 md:mb-16 flex items-center gap-3">
           <span className="font-mono text-xs tracking-widest text-accent">{index}</span>
           <span className="block h-px w-12 bg-gradient-to-r from-accent/70 to-transparent" />

@@ -32,7 +32,7 @@ export default function SideNav() {
     <nav
       aria-label="섹션 네비게이션"
       // 인트로 구간에선 숨김 → About(top 외 섹션)부터 페이드인
-      className={`fixed right-6 top-1/2 z-40 hidden -translate-y-1/2 flex-col gap-2 transition-opacity duration-500 lg:flex ${
+      className={`fixed right-6 top-1/2 z-40 hidden -translate-y-1/2 flex-col gap-2 transition-opacity duration-500 lg:flex print:hidden ${
         active === "top" ? "pointer-events-none opacity-0" : "opacity-100"
       }`}
     >
