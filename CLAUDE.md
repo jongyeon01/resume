@@ -31,20 +31,23 @@ Next.js 16 App Router + React 19 + Tailwind v4 기반 1페이지 개발자 이�
 - 지식 정리: **얻은 지식(재사용할 판단·원칙)은 Obsidian 볼트(`~/obsidian/resume`)에**, **트러블슈팅(증상·원인·해결)은 Notion에** 정리한다. Obsidian은 원자 노트+링크(문장형 제목), Notion은 페이지 단위.
 - 실제 내용은 `src/data/*.ts`의 플레이스홀더 직접 교체. Footer는 `profile.email`(텍스트) + `profile.contacts`(label·href 외부 링크) 편집 — 아이콘은 react-icons(fa6·si), Footer의 `contactIcons` 맵이 label로 매핑(없는 라벨은 텍스트만).
 - 모바일·태블릿(`lg` 미만)은 `BackToTop` 플로팅 버튼(#top 앵커)이 SideNav 대체.
+- 버튼은 `components/ui/button.tsx`의 `buttonVariants`(shadcn **패턴만** — cva+`cn()`, shadcn 본체·radix·components.json 없음. shadcn `--accent`가 무채색 hover 틴트라 이 팔레트와 토큰 이름이 충돌해 `npx shadcn add`는 쓰지 않는다). variant는 accent 예산 등급 `accent`(틴트) / `outline` / `bare`, 링크에는 `className={buttonVariants(...)}`. `cn()`은 `lib/utils.ts`.
+- `not-found.tsx`: 404 라벨 → Syne 제목 → muted 설명 → `buttonVariants()` HOME — portfolio와 동일 구성.
 - `/qr`(`app/qr/page.tsx`): 이력서 URL QR — Server Component에서 `qrcode`로 빌드 타임 SVG(클라이언트 JS 0), URL은 `lib/site.ts`의 `siteUrl`(`NEXT_PUBLIC_SITE_URL` → Vercel 주입 → localhost) 단일 출처. 흰 카드+검은 모듈은 스캔 신뢰성 우선 예외. UI(라벨→카드→outline 버튼)는 portfolio `/qr`과 동일. `robots noindex`.
 - PDF 저장은 라이브러리 없이 브라우저 인쇄(`PrintButton`의 `window.print()`) — 지면 스타일은 globals.css `@media print`가 `:root` 색 변수를 라이트 팔레트로 덮어 전체 반전. 배경 의존 스타일(`.text-gradient-accent`)은 단색 폴백, 고정 요소(SideNav·BackToTop·버튼 자신)는 `print:hidden`. 배경색은 브라우저가 인쇄에서 생략하므로 `print-color-adjust: exact`로 강제. **`white/20` 같은 하드코딩 색은 변수를 경유하지 않아 인쇄에서 반전되지 않으니 반드시 토큰(`text-text-muted`·`bg-border`)을 쓴다.** 지면 분할은 `main > section { break-before: page }` — 섹션당 1장, Hero만 예외(`:first-child`).
 
 ## 프로젝트 트리
 ```
 src/
-  app/           layout.tsx, page.tsx(섹션 조립), globals.css(테마), qr/page.tsx(URL QR)
+  app/           layout.tsx, page.tsx(섹션 조립), globals.css(테마), qr/page.tsx(URL QR),
+                 not-found.tsx(404)
   components/    Hero, About, Skills, Projects, Experience, Education, Footer,
                  Section(공통 래퍼), SectionHeading(큰 제목), SideNav(우측 네비),
                  BackToTop(모바일 플로팅 TOP 버튼), SmoothScroll(Lenis 기동),
-                 PrintButton(Footer의 PDF 저장 버튼)
+                 PrintButton(Footer의 PDF 저장 버튼), ui/button.tsx(buttonVariants)
   data/          profile, about, experiences, projects, skills, education(콘텐츠),
                  section(SectionHeading 타입 + sections 레지스트리)
-  lib/           accent.tsx(마커→accent 렌더), site.ts(siteUrl 단일 출처)
+  lib/           accent.tsx(마커→accent 렌더), site.ts(siteUrl 단일 출처), utils.ts(cn)
 public/          profile.jpg(프로필 이미지)
 docs/            history.md(작업 기록)
 ```
