@@ -1,12 +1,14 @@
 @import "tailwindcss";
 
+/* 컬러 토큰 — portfolio(globals.css)와 동일 값으로 통일(2026-08-15) */
 :root {
-  --color-bg: #000000;
-  --color-bg-elevated: #0a0a0a;
-  --color-text: #f0f0f0;
-  /* #737373은 검정 배경에서 4.42:1로 WCAG AA(4.5:1) 미달 — 1스텝 올려 4.56:1 */
-  --color-text-muted: #757575;
-  --color-accent: #f17400;
+  --color-bg: #121212;
+  --color-bg-elevated: #1a1a1a;
+  --color-text: #fafafa;
+  /* #121212 배경에서 4.88:1 (WCAG AA 충족) */
+  --color-text-muted: #828282;
+  /* 채도 완화한 오렌지 — #121212 위 6.9:1 */
+  --color-accent: #e8863a;
   /* 헤어라인 단일 토큰 — 섹션 행 구분선·Footer가 공유 */
   --color-border: rgba(255, 255, 255, 0.14);
 }
@@ -59,12 +61,17 @@ body::before {
 
 /* Accent 텍스트 글로우 */
 .glow-accent {
-  filter: drop-shadow(0 0 18px rgba(241, 116, 0, 0.35));
+  filter: drop-shadow(0 0 18px color-mix(in srgb, var(--color-accent) 35%, transparent));
 }
 
-/* Accent gradient text — 인쇄에서는 단색 accent로 폴백 */
+/* Accent gradient text — accent 토큰에서 파생, 인쇄에서는 단색 accent로 폴백 */
 .text-gradient-accent {
-  background: linear-gradient(120deg, #ffa04d 0%, #f17400 55%, #ff8c1a 100%);
+  background: linear-gradient(
+    120deg,
+    color-mix(in srgb, var(--color-accent) 80%, white) 0%,
+    var(--color-accent) 55%,
+    color-mix(in srgb, var(--color-accent) 90%, white) 100%
+  );
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;

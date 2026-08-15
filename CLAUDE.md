@@ -11,7 +11,7 @@ Next.js 16 App Router + React 19 + Tailwind v4 기반 1페이지 개발자 이�
 - `npm run lint` ESLint (eslint-config-next)
 
 ## 핵심 원칙
-- 다크 테마 + accent `#f17400`. 색·폰트는 `globals.css` CSS 변수와 `@theme inline`으로 관리.
+- 다크 테마(bg `#121212`·text `#fafafa`·muted `#828282`) + accent `#e8863a` — **portfolio 프로젝트와 동일 토큰**, 바꿀 땐 양쪽 함께. 색·폰트는 `globals.css` CSS 변수와 `@theme inline`으로 관리하고 그라디언트·글로우도 `color-mix`로 accent 토큰에서 파생(하드코딩 hex 금지).
 - 프리미엄 다크 스타일: 헤어라인 보더 + 여백으로 구획. 프레임·베젤은 쓰지 않고, Hero 프로필도 라운드 마스크(`rounded-[1.5rem]`)만 둔다.
 - 분위기 레이어: `body::before` 앰비언트 광원(정적), accent 강조는 `.text-gradient-accent`(이름·강조 단어·통계).
 - **공통 행 골격(전 본문 섹션 동일)**: `border-t`로 시작하는 리스트 + 각 행 `grid gap-x-8 border-b border-border py-8 md:grid-cols-12 md:py-10` — 좌측 메타 `col-span-3`(mono `tabular-nums` 기간 + 사각 accent 태그 `rounded-[5px] border-accent/25 bg-accent/[0.07]`) / 우측 본문 `col-span-9`(Syne 제목 + muted 서브라인 + 설명 `max-w-[62ch]`). About=문단만(태그·구분선 없음), Skills=`<dl>`(카테고리/게이지 행), Projects=`<ol>`(`01`+Featured/제목·highlight·설명), Experience=기간+재직형태/회사·성과 목록, Education=기간+학위/학교·전공.
