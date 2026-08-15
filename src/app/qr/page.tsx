@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import QRCode from "qrcode";
+import { buttonVariants } from "@/components/ui/button";
 import { siteUrl } from "@/lib/site";
 
 // 발표장용 도구 페이지 — 검색에 잡힐 이유가 없다
@@ -36,11 +37,7 @@ export default async function QrPage() {
         // 자체 생성한 SVG 문자열 — 외부 입력 아님
         dangerouslySetInnerHTML={{ __html: svg }}
       />
-      {/* portfolio buttonVariants({ variant: "outline" })와 같은 규격 */}
-      <Link
-        href="/"
-        className="rounded-[5px] border border-text/30 px-6 py-3 font-mono text-xs font-medium uppercase tracking-widest text-text transition-colors duration-300 hover:border-accent/50 hover:text-accent active:opacity-70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60 focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
-      >
+      <Link href="/" className={buttonVariants({ variant: "outline" })}>
         Resume
       </Link>
     </main>
