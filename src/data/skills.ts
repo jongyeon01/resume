@@ -33,18 +33,18 @@ export const skillCategories: SkillCategory[] = [
       { name: "React", level: 3 },
       { name: "Next.js", level: 3 },
       { name: "TypeScript", level: 2 },
-      { name: "Tailwind CSS", level: 3 },
+      { name: "Tailwind CSS", level: 2 },
     ],
   },
   {
     category: "상태관리",
     items: [
-      { name: "Zustand", level: 3 },
-      { name: "Tanstack Query", level: 3 },
+      { name: "Zustand", level: 2 },
+      { name: "Tanstack Query", level: 2 },
     ],
   },
   {
     category: "애니메이션",
-    items: [{ name: "GSAP", level: 3 }],
+    items: [{ name: "GSAP", level: 1 }],
   },
 ];
