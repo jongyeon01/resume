@@ -18,7 +18,15 @@ export default function Hero() {
         <div className="flex flex-col gap-10 md:flex-row md:items-center md:gap-12 lg:gap-16">
           {/* 좌측: 프로필 이미지 — 프레임 없이 라운드 마스크만 */}
           <div className="relative h-[165px] w-[165px] shrink-0 overflow-hidden rounded-[1.5rem] sm:h-[197px] sm:w-[197px] md:h-[229px] md:w-[229px] lg:h-[261px] lg:w-[261px]">
-            <Image src="/profile.jpg" alt={`${profile.name} 프로필 사진`} fill className="object-cover" priority />
+            {/* sizes — 위 박스 폭 단계와 동일하게 유지 */}
+            <Image
+              src="/profile.jpg"
+              alt={`${profile.name} 프로필 사진`}
+              fill
+              sizes="(min-width: 1024px) 261px, (min-width: 768px) 229px, (min-width: 640px) 197px, 165px"
+              className="object-cover"
+              priority
+            />
           </div>
 
           {/* 우측: 텍스트 */}
