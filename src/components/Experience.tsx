@@ -5,7 +5,7 @@ import { experiences, experiencesHeading } from "@/data/experiences";
 
 /**
  * 경력 섹션 — 좌측 기간·재직형태 + 우측 회사·성과 목록.
- * 성과는 점 마커와 함께 기간 / 제목 / 설명 단위로 쌓인다.
+ * 성과는 점 마커와 함께 기간 / 제목 / 직책 / 설명 / 스택 순으로 쌓인다.
  */
 export default function Experience() {
   return (
@@ -54,9 +54,21 @@ export default function Experience() {
                     <h4 className="mt-1.5 font-[family-name:var(--font-syne)] text-[15px] font-bold sm:text-base">
                       {achievement.title}
                     </h4>
+                    {/* 직책 — 없으면 생략 */}
+                    {achievement.role && (
+                      <p className="mt-1 text-[13px] font-medium text-text-muted">
+                        {achievement.role}
+                      </p>
+                    )}
                     <p className="mt-2.5 max-w-[62ch] text-sm leading-[1.85] text-text-muted sm:text-[15px]">
                       {renderAccent(achievement.description)}
                     </p>
+                    {/* 기술 스택 — Projects 태그와 동일 형태 */}
+                    {achievement.skills && (
+                      <p className="mt-3 font-mono text-[10px] font-medium uppercase tracking-[0.15em] text-text-muted">
+                        {achievement.skills.join(" · ")}
+                      </p>
+                    )}
                   </li>
                 ))}
               </ol>
