@@ -60,9 +60,14 @@ export default function Experience() {
                         {achievement.role}
                       </p>
                     )}
-                    <p className="mt-2.5 max-w-[62ch] text-sm leading-[1.85] text-text-muted sm:text-[15px]">
-                      {renderAccent(achievement.description)}
-                    </p>
+                    {/* 설명 — 대시 목록, \n은 항목 내 줄바꿈 */}
+                    <ul className="mt-2.5 max-w-[62ch] space-y-2 text-sm leading-[1.85] text-text-muted sm:text-[15px]">
+                      {achievement.description.map((line) => (
+                        <li key={line} className="relative whitespace-pre-line pl-4 before:absolute before:left-0 before:content-['-']">
+                          {renderAccent(line)}
+                        </li>
+                      ))}
+                    </ul>
                     {/* 기술 스택 — Projects 태그와 동일 형태 */}
                     {achievement.skills && (
                       <p className="mt-3 font-mono text-[10px] font-medium uppercase tracking-[0.15em] text-text-muted">
