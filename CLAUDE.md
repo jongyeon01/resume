@@ -17,7 +17,7 @@ Next.js 16 App Router + React 19 + Tailwind v4 기반 1페이지 개발자 이�
 - **공통 행 골격(전 본문 섹션 동일)**: `border-t`로 시작하는 리스트 + 각 행 `grid gap-x-8 border-b border-border py-8 md:grid-cols-12 md:py-10` — 좌측 메타 `col-span-3`(mono `tabular-nums` 기간 + 사각 accent 태그 `rounded-[5px] border-accent/25 bg-accent/[0.07]`) / 우측 본문 `col-span-9`(Syne 제목 + muted 서브라인 + 설명 `max-w-[62ch]`). About=문단만(태그·구분선 없음), Skills=`<dl>`(카테고리/게이지 행), Projects=`<ol>`(`01`+Featured/제목·highlight·설명), Experience=기간+재직형태/회사·성과 목록, Education=기간+학위/학교·전공.
 - 폭은 `Section`의 `max-w-5xl` **한 곳**에서 결정 — Hero·Footer도 같은 값이라 페이지 전체가 좌측 정렬 축 하나를 공유하고, 우측 SideNav 밴드(x≥1285 @1440px)와 겹치지 않는다. 개별 컴포넌트에 `max-w`를 따로 두지 않는다.
 - 헤어라인은 `border-border`(globals.css `--color-border`, 0.14) 단일 토큰 — `white/10`·`white/[0.08]` 임의값을 쓰지 않는다. 태그·배지는 pill 금지(사각 `rounded-[5px]`), 프로젝트 태그는 `·`로 이은 플레인 라벨.
-- Experience는 좌측 기간+재직형태 태그 / 우측 회사·`직무 · 직책`, 성과는 점 마커(연결선 없음)와 함께 `기간 → 제목 → 직책(role?) → 설명(62ch) → 스택(skills?, Projects 태그와 동일 플레인 라벨)`. 우측 정렬 텍스트는 SideNav와 겹치므로 쓰지 않는다.
+- Experience는 좌측 기간+재직형태 태그 / 우측 회사·`직무 · 직책`, 성과는 점 마커(연결선 없음)와 함께 `기간 → 제목 → 직책(role?) → 설명(`string[]`, `-` 대시 목록·`\n` 줄바꿈·62ch) → 스택(skills?, Projects 태그와 동일 플레인 라벨)`. 우측 정렬 텍스트는 SideNav와 겹치므로 쓰지 않는다.
 - 데이터 문자열의 `**키워드**`는 `renderAccent`(`src/lib/accent.tsx`)로 accent 강조 — summary·About 문단·프로젝트 설명에 적용.
 - 폰트: 제목 Syne, 본문 Outfit (`layout.tsx`에서 next/font). 작은 muted 라벨(지표·SideNav·태그·Footer 링크)은 색을 밝히지 않고 `font-medium`으로 가독성 확보(§15).
 - 섹션 순서: 기본정보(Hero)→소개(01)→기술스택(02)→프로젝트(03)→경력(04)→교육(05). Hero는 프로필 이미지+가치 제안 헤드라인(`headlineLead/Trail`)+요약 한 줄(`summary`). 지표 스트립은 제거 — 숫자는 Experience 성과에서만 말한다.
