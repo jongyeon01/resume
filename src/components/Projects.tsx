@@ -5,7 +5,7 @@ import { projects, projectsHeading } from "@/data/projects";
 
 /**
  * 프로젝트 섹션 — 카드 없이 헤어라인으로 나눈 인덱스 리스트.
- * 첫 항목은 Featured로 제목을 키우고 `highlight` 성과를 한 줄 노출한다.
+ * 모든 항목을 같은 위계로 나열하고, `highlight`가 있으면 한 줄 노출한다.
  */
 export default function Projects() {
   return (
@@ -13,9 +13,7 @@ export default function Projects() {
       <SectionHeading {...projectsHeading} />
 
       <ol className="border-t border-border">
-        {projects.map((project, i) => {
-          const featured = i === 0;
-          return (
+        {projects.map((project, i) => (
             <li
               key={project.title}
               className="group grid gap-x-8 gap-y-2 border-b border-border py-8 md:grid-cols-12 md:py-10"
@@ -25,19 +23,10 @@ export default function Projects() {
                 <span className="font-mono text-xs font-medium tabular-nums text-text-muted transition-colors duration-300 group-hover:text-accent">
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                {featured && (
-                  <span className="ml-3 font-mono text-[10px] uppercase tracking-[0.2em] text-accent md:ml-0 md:mt-2 md:block">
-                    Featured
-                  </span>
-                )}
               </div>
 
               <div className="md:col-span-9">
-                <h3
-                  className={`font-[family-name:var(--font-syne)] font-bold transition-transform duration-300 group-hover:translate-x-1 ${
-                    featured ? "text-2xl sm:text-3xl" : "text-xl sm:text-2xl"
-                  }`}
-                >
+                <h3 className="font-[family-name:var(--font-syne)] text-xl font-bold transition-transform duration-300 group-hover:translate-x-1 sm:text-2xl">
                   {project.title}
                 </h3>
                 {project.highlight && (
@@ -54,8 +43,7 @@ export default function Projects() {
                 </p>
               </div>
             </li>
-          );
-        })}
+        ))}
       </ol>
     </Section>
   );

@@ -4,7 +4,7 @@ export interface Project {
   title: string;
   /** "**키워드**" 마커로 accent 강조 */
   description: string;
-  /** 핵심 성과 한 줄 — Featured 카드에서 크게 노출 */
+  /** 핵심 성과 한 줄 — 제목 아래 accent로 노출 */
   highlight?: string;
   tags: string[];
 }
