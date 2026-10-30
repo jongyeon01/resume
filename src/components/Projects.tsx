@@ -26,7 +26,7 @@ export default function Projects() {
               </div>
 
               <div className="md:col-span-9">
-                <h3 className="font-[family-name:var(--font-syne)] text-xl font-bold transition-transform duration-300 group-hover:translate-x-1 sm:text-2xl">
+                <h3 className="font-[family-name:var(--font-syne)] text-xl font-bold sm:text-2xl">
                   {project.title}
                 </h3>
                 {project.highlight && (
