@@ -10,7 +10,7 @@ export default function SectionHeading({
   headingTrail,
 }: SectionHeadingData) {
   return (
-    <h2 className="font-[family-name:var(--font-syne)] text-2xl sm:text-3xl md:text-4xl font-bold leading-tight tracking-tight mb-8 sm:mb-10 md:mb-12 whitespace-pre-line">
+    <h2 className="font-[family-name:var(--font-syne)] text-2xl sm:text-3xl md:text-4xl font-bold leading-tight tracking-tight mb-8 sm:mb-10 md:mb-12 print:mb-4 print:text-2xl whitespace-pre-line">
       {headingLead}
       <span className="text-gradient-accent">{headingAccent}</span>
       {headingTrail}

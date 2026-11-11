@@ -16,7 +16,7 @@ export default function Education() {
           return (
             <li
               key={edu.school}
-              className="grid gap-x-8 gap-y-2 border-b border-border py-8 md:grid-cols-12 md:py-10"
+              className="grid gap-x-8 gap-y-2 border-b border-border py-8 md:grid-cols-12 md:py-10 print:py-4"
             >
               <div className="md:col-span-3">
                 <p className="font-mono text-xs font-medium tabular-nums text-text-muted sm:text-[13px]">

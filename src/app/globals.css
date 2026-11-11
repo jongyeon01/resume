@@ -155,14 +155,27 @@ body::before {
     min-height: 0;
   }
 
+  /* Footer를 마지막 장 하단에 — 마지막 섹션을 한 장 높이만큼 늘림 */
+  footer {
+    height: 3rem;
+    padding-block: 1rem 0;
+  }
+
+  main > section:last-child {
+    /* 100vh = 지면 1장, -2px는 반올림으로 빈 장 생김 방지 */
+    min-height: calc(100vh - 3rem - 2px);
+  }
+
   /* 항목이 페이지 경계에서 잘리지 않게 */
   li {
     break-inside: avoid;
   }
 
+  /* 제목은 줄 단위로 쪼개지지 않고 본문과 붙어 다님 */
   h1,
   h2,
   h3 {
+    break-inside: avoid;
     break-after: avoid;
   }
 }
