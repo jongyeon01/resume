@@ -37,6 +37,16 @@ export const skillCategories: SkillCategory[] = [
     ],
   },
   {
+    category: "백엔드",
+    items: [
+      { name: "SUPABASE", level: 3 },
+      { name: "Node.js", level: 2 },
+      { name: "Express", level: 2 },
+      { name: "POSTGRESQL", level: 2 },
+      { name: "AWS RDS", level: 2 },
+    ],
+  },
+  {
     category: "상태관리",
     items: [
       { name: "Zustand", level: 2 },
