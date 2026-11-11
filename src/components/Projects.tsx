@@ -42,10 +42,6 @@ export default function Projects() {
                     </li>
                   ))}
                 </ul>
-                {/* pill 제거 — 구분자로 이은 플레인 라벨 */}
-                <p className="mt-4 font-mono text-[10px] font-medium uppercase tracking-[0.15em] text-text-muted">
-                  {project.tags.join(" · ")}
-                </p>
               </div>
             </li>
         ))}

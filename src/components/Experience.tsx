@@ -68,7 +68,7 @@ export default function Experience() {
                         </li>
                       ))}
                     </ul>
-                    {/* 기술 스택 — Projects 태그와 동일 형태 */}
+                    {/* 기술 스택 — `·`로 이은 mono 라벨 */}
                     {achievement.skills && (
                       <p className="mt-3 font-mono text-[10px] font-medium uppercase tracking-[0.15em] text-text-muted">
                         {achievement.skills.join(" · ")}
