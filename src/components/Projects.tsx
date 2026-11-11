@@ -16,7 +16,7 @@ export default function Projects() {
         {projects.map((project, i) => (
             <li
               key={project.title}
-              className="group grid gap-x-8 gap-y-2 border-b border-border py-8 md:grid-cols-12 md:py-10"
+              className="group grid gap-x-8 gap-y-2 border-b border-border py-8 md:grid-cols-12 md:py-10 print:py-4"
             >
               {/* col-span-3 — 전 섹션 공통 메타 칼럼 폭 */}
               <div className="md:col-span-3">

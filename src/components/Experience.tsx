@@ -15,7 +15,7 @@ export default function Experience() {
         {experiences.map((exp) => (
           <li
             key={exp.company}
-            className="grid gap-x-8 gap-y-4 border-b border-border py-8 md:grid-cols-12 md:py-12"
+            className="grid gap-x-8 gap-y-4 border-b border-border py-8 md:grid-cols-12 md:py-12 print:py-4"
           >
             {/* 좌측 메타 — 기간 + 재직형태 태그 */}
             <div className="md:col-span-3">
@@ -42,7 +42,7 @@ export default function Experience() {
                 )}
               </p>
 
-              <ol className="mt-7 space-y-7 pl-6">
+              <ol className="mt-7 space-y-7 pl-6 print:mt-4 print:space-y-4">
                 {exp.achievements.map((achievement) => (
                   <li key={achievement.title} className="group relative">
                     {/* 성과 마커 — 연결선 없이 점만, hover 시 accent로 점등 */}

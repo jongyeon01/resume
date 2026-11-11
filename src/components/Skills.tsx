@@ -40,7 +40,7 @@ export default function Skills() {
           return (
             <div
               key={category}
-              className="grid gap-x-8 gap-y-3 border-b border-border py-8 md:grid-cols-12 md:py-10"
+              className="grid gap-x-8 gap-y-3 border-b border-border py-8 md:grid-cols-12 md:py-10 print:py-4"
             >
               {/* col-span-3 — 전 섹션 공통 메타 칼럼 폭 */}
               <dt className="font-[family-name:var(--font-syne)] text-sm font-bold uppercase tracking-widest text-accent md:col-span-3">
