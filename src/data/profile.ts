@@ -20,9 +20,9 @@ export interface Profile {
 }
 
 export const profile: Profile = {
-  position: "Frontend Developer",
+  position: "Product Engineer",
   name: "김종연",
-  headlineLead: "AI 에이전트로\n제품 전 과정을 만드는 ",
+  headlineLead: "문제에서 시작해\n 제품으로 증명하는 ",
   headlineTrail: "입니다.",
   summary:
     "**AI 에이전트**를 도구가 아니라 개발 프로세스로 다룹니다. 기획·설계·구현을 한 흐름으로 이어 **제품을 완성**합니다.",
