@@ -34,9 +34,14 @@ export default function Projects() {
                     {project.highlight}
                   </p>
                 )}
-                <p className="mt-3 max-w-[62ch] text-sm leading-[1.85] text-text-muted sm:text-[15px]">
-                  {renderAccent(project.description)}
-                </p>
+                {/* 설명 — 대시 목록, \n은 항목 내 줄바꿈 */}
+                <ul className="mt-3 max-w-[62ch] space-y-2 text-sm leading-[1.85] text-text-muted sm:text-[15px]">
+                  {project.description.map((line) => (
+                    <li key={line} className="relative whitespace-pre-line pl-4 before:absolute before:left-0 before:content-['-']">
+                      {renderAccent(line)}
+                    </li>
+                  ))}
+                </ul>
                 {/* pill 제거 — 구분자로 이은 플레인 라벨 */}
                 <p className="mt-4 font-mono text-[10px] font-medium uppercase tracking-[0.15em] text-text-muted">
                   {project.tags.join(" · ")}
