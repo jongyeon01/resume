@@ -31,7 +31,7 @@ export default function Education() {
                   {school}
                 </h3>
                 {major.length > 0 && (
-                  <p className="mt-1.5 text-sm font-medium text-text-muted">{major.join(" / ")}</p>
+                  <p className="mt-1.5 text-sm font-medium text-text-body">{major.join(" / ")}</p>
                 )}
               </div>
             </li>
