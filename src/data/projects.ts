@@ -23,7 +23,7 @@ export const projects: Project[] = [
       "사용자 관점의 품질 검증: 신규 사용자 계정과 iOS Safari 환경에서 실제 사용 흐름을 검증하고, 주요 결함 8건 발견 및 수정",
       "실측 기반 성능 개선: Vercel 서버리스 함수 리전을 서울로 변경하여 TTFB를 574~1,402ms에서 133~138ms로 단축",
     ],
-    highlight: "핵심 지표 00% 개선",
+    highlight: "",
   },
   {
     title: "scored",
@@ -33,5 +33,6 @@ export const projects: Project[] = [
       "프라이버시 중심 아키텍처 설계: 로컬 데이터 분석과 URL Fragment 기반 데이터 전달을 통해 대화 원문을 서버로 전송하지 않는 구조 구현",
       "데이터 신뢰성 및 품질 개선: 중복 세션 제거 로직을 구현하여 통계 정확성을 높이고, 단위 테스트와 Playwright E2E 테스트로 핵심 기능 검증",
     ],
+    highlight: "",
   },
 ];
