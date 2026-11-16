@@ -1,5 +1,5 @@
 export interface SectionHeading {
-  /** 강조 단어 앞 텍스트 (개행은 \n) */
+  /** 강조 단어 앞 텍스트 (개행은 \n, "**키워드**"로 추가 강조) */
   headingLead: string;
   /** accent 색으로 강조할 단어 */
   headingAccent: string;
