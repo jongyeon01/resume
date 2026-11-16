@@ -4,7 +4,7 @@ import type { SectionHeading } from "./section";
 export const aboutHeading: SectionHeading = {
   headingLead: "기획, 설계\n",
   headingAccent: "배포까지 해내는",
-  headingTrail: "개발자",
+  headingTrail: " 프로덕트 엔지니어",
 };
 
 /** 소개 문단(여러 개) — "**키워드**" 마커로 accent 강조 */
