@@ -3,7 +3,7 @@
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
 ## 프로젝트 개요
-Next.js 16 App Router + React 19 + Tailwind v4 기반 1페이지 개발자 이력서.
+Next.js 16 App Router + React 19 + Tailwind v4 기반 1페이지 프로덕트 엔지니어 이력서.
 
 ## 개발 명령어
 - `npm run dev` 개발 서버
