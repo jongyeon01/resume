@@ -24,7 +24,7 @@ export interface Profile {
 export const profile: Profile = {
   position: "Product Engineer",
   name: "김종연",
-  headlineLead: "문제에서 시작해\n 제품으로 증명하는 ",
+  headlineLead: "문제에서 시작해\n 해결책을 제품으로 만드는 ",
   headlineTrail: "입니다.",
   summary:
     "**AI 에이전트**를 도구가 아니라 개발 프로세스로 다룹니다. 기획·설계·구현을 한 흐름으로 이어 **제품을 완성**합니다.",
@@ -32,6 +32,7 @@ export const profile: Profile = {
   contacts: [
     { label: "GitHub", href: "https://github.com/jongyeon01" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/%EC%A2%85%EC%97%B0-%EA%B9%80-a02aa2327/" },
+    { label: "Threads", href: "https://www.threads.com/@soma.in.dev" },
     { label: "Blog", href: "https://velog.io/@kjjyyy01" },
     { label: "Portfolio", href: "https://www.jongyeon.dev" },
   ],
