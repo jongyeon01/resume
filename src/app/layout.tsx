@@ -17,8 +17,8 @@ const outfit = Outfit({
 });
 
 export const metadata: Metadata = {
-  title: "Resume | Developer",
-  description: "개발자 이력서",
+  title: "Resume | Product Engineer",
+  description: "프로덕트 엔지니어 이력서",
 };
 
 export default function RootLayout({
