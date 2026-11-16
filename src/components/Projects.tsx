@@ -29,11 +29,11 @@ export default function Projects() {
     <Section id="projects">
       <SectionHeading {...projectsHeading} />
 
-      <ol className="border-t border-border">
+      <ol className="divide-y divide-border">
         {projects.map((project, i) => (
             <li
               key={project.title}
-              className="group grid gap-x-8 gap-y-2 border-b border-border py-8 md:grid-cols-12 md:py-10 print:py-4"
+              className="group grid gap-x-8 gap-y-2 py-8 md:grid-cols-12 md:py-10 print:py-4"
             >
               {/* col-span-3 — 전 섹션 공통 메타 칼럼 폭 */}
               <div className="md:col-span-3">
