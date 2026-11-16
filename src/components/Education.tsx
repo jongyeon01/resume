@@ -9,14 +9,14 @@ export default function Education() {
   return (
     <Section id="education">
       <SectionHeading {...educationHeading} />
-      <ol className="border-t border-border">
+      <ol className="divide-y divide-border">
         {education.map((edu) => {
           // "학교 / 전공" 문자열을 제목·서브라인으로 분리(데이터는 그대로)
           const [school, ...major] = edu.school.split(" / ");
           return (
             <li
               key={edu.school}
-              className="grid gap-x-8 gap-y-2 border-b border-border py-8 md:grid-cols-12 md:py-10 print:py-4"
+              className="grid gap-x-8 gap-y-2 py-8 md:grid-cols-12 md:py-10 print:py-4"
             >
               <div className="md:col-span-3">
                 <p className="font-mono text-xs font-medium tabular-nums text-text-muted sm:text-[13px]">
