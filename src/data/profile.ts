@@ -13,10 +13,12 @@ export interface Profile {
   headlineTrail: string;
   /** "**키워드**" 마커로 accent 강조 — 강조는 문장당 2개까지 */
   summary: string;
-  /** Footer에 텍스트로 노출되는 이메일(링크 아님, 복사용) */
+  /** Footer 복사 버튼으로 노출되는 이메일 */
   email: string;
   /** Footer에 노출되는 외부 링크 */
   contacts: ContactLink[];
+  /** Footer Contact 헤드라인 — [앞, accent, 뒤], \n 줄바꿈 허용 */
+  footerHeadline: [string, string, string];
 }
 
 export const profile: Profile = {
@@ -33,4 +35,5 @@ export const profile: Profile = {
     { label: "Blog", href: "https://velog.io/@kjjyyy01" },
     { label: "Portfolio", href: "https://www.jongyeon.dev" },
   ],
+  footerHeadline: ["함께 해결할 문제가 있다면,\n", "이야기", " 나누고 싶습니다."],
 };
