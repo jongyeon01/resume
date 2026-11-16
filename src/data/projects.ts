@@ -17,9 +17,9 @@ export interface Project {
 }
 
 export const projectsHeading: SectionHeading = {
-  headingLead: "아이디어를\n",
-  headingAccent: "현실",
-  headingTrail: "로 만듭니다",
+  headingLead: "직접 기획하고 구현한 ",
+  headingAccent: "제품",
+  headingTrail: "",
 };
 
 export const projects: Project[] = [

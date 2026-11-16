@@ -2,9 +2,9 @@ import type { SectionHeading } from "./section";
 
 /** About 섹션 제목 — 다른 섹션과 동일하게 SectionHeading 공용 타입 사용 */
 export const aboutHeading: SectionHeading = {
-  headingLead: "기획, 설계\n",
-  headingAccent: "배포까지 해내는",
-  headingTrail: " 프로덕트 엔지니어",
+  headingLead: "**문제 정의**부터 ",
+  headingAccent: "제품 개선",
+  headingTrail: "까지",
 };
 
 /** 소개 문단(여러 개) — "**키워드**" 마커로 accent 강조 */

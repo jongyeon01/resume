@@ -7,9 +7,9 @@ export interface Education {
 }
 
 export const educationHeading: SectionHeading = {
-  headingLead: "배움의\n",
-  headingAccent: "발자취",
-  headingTrail: "입니다",
+  headingLead: "개발 역량의 ",
+  headingAccent: "출발점",
+  headingTrail: "",
 };
 
 export const education: Education[] = [
