@@ -11,11 +11,11 @@ export default function Experience() {
   return (
     <Section id="experience">
       <SectionHeading {...experiencesHeading} />
-      <ol className="border-t border-border">
+      <ol className="divide-y divide-border">
         {experiences.map((exp) => (
           <li
             key={exp.company}
-            className="grid gap-x-8 gap-y-4 border-b border-border py-8 md:grid-cols-12 md:py-12 print:py-4"
+            className="grid gap-x-8 gap-y-4 py-8 md:grid-cols-12 md:py-12 print:py-4"
           >
             {/* 좌측 메타 — 기간 + 재직형태 태그 */}
             <div className="md:col-span-3">
