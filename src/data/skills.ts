@@ -14,8 +14,8 @@ export interface SkillCategory {
 }
 
 export const skillsHeading: SectionHeading = {
-  headingLead: "기술로 기반을\n",
-  headingAccent: "다집니다",
+  headingLead: "제품을 구현하는 ",
+  headingAccent: "기술과 도구",
   headingTrail: "",
 };
 

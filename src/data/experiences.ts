@@ -26,9 +26,9 @@ export interface Experience {
 }
 
 export const experiencesHeading: SectionHeading = {
-  headingLead: "경험으로\n",
-  headingAccent: "성장",
-  headingTrail: "했습니다",
+  headingLead: "실무에서의 ",
+  headingAccent: "구현과 검증",
+  headingTrail: "",
 };
 
 export const experiences: Experience[] = [
