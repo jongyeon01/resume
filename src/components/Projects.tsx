@@ -3,6 +3,10 @@ import Section from "./Section";
 import SectionHeading from "./SectionHeading";
 import { renderAccent } from "@/lib/accent";
 import { projects, projectsHeading } from "@/data/projects";
+import { profile } from "@/data/profile";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+import { FaArrowUpRightFromSquare } from "react-icons/fa6";
 
 /** 대시 목록 — 설명·성과 공용 */
 function DashList({ items }: { items: string[] }) {
@@ -25,6 +29,9 @@ const labelClass = "mb-2 text-[11px] font-medium tracking-[0.12em] text-text-mut
  * 좌측 번호·기간 / 우측 제목→highlight→핵심 가치→설명→성과. 빈 필드는 생략.
  */
 export default function Projects() {
+  // 포트폴리오 주소 — Footer와 같은 contacts 단일 출처
+  const portfolio = profile.contacts.find((c) => c.label === "Portfolio")?.href;
+
   return (
     <Section id="projects">
       <SectionHeading {...projectsHeading} />
@@ -93,6 +100,21 @@ export default function Projects() {
             </li>
         ))}
       </ol>
+
+      {/* 포트폴리오 CTA — 프로젝트를 다 읽은 지점 */}
+      {portfolio && (
+        <div className="mt-6 md:grid md:grid-cols-12 md:gap-x-8 print:hidden">
+          <a
+            href={portfolio}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={cn(buttonVariants({ variant: "accent" }), "gap-2 font-[family-name:var(--font-outfit)] text-sm normal-case tracking-normal md:col-span-9 md:col-start-4 md:justify-self-start")}
+          >
+            포트폴리오에서 더 보기
+            <FaArrowUpRightFromSquare className="text-sm" aria-hidden />
+          </a>
+        </div>
+      )}
     </Section>
   );
 }
