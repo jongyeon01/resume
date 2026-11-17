@@ -21,6 +21,10 @@ export const skillsHeading: SectionHeading = {
 
 export const skillCategories: SkillCategory[] = [
   {
+    category: "AI Tools",
+    items: [{ name: "Claude Code", level: 3 }],
+  },
+  {
     category: "Frontend",
     items: [
       { name: "React", level: 3 },
@@ -37,6 +41,7 @@ export const skillCategories: SkillCategory[] = [
       { name: "Express", level: 2 },
       { name: "PostgreSQL", level: 2 },
       { name: "AWS RDS", level: 2 },
+      { name: "AWS EC2", level: 2 },
     ],
   },
   {
