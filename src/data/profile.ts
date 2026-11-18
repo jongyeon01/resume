@@ -28,7 +28,7 @@ export const profile: Profile = {
   headlineTrail: "입니다.",
   summary:
     "**AI 에이전트**를 도구가 아니라 개발 프로세스로 다룹니다. 기획·설계·구현을 한 흐름으로 이어 **제품을 완성**합니다.",
-  email: "tyjysong0712@gmail.com",
+  email: "somaindev@gmail.com",
   contacts: [
     { label: "GitHub", href: "https://github.com/jongyeon01" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/%EC%A2%85%EC%97%B0-%EA%B9%80-a02aa2327/" },
