@@ -17,7 +17,7 @@ const outfit = Outfit({
 });
 
 export const metadata: Metadata = {
-  title: "Resume | Product Engineer",
+  title: "김종연 이력서",
   description: "프로덕트 엔지니어 이력서",
 };
 
