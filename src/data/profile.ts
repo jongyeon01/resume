@@ -7,10 +7,8 @@ export interface ContactLink {
 export interface Profile {
   position: string;
   name: string;
-  /** 이름 앞 가치 제안 문구 — \n 줄바꿈 허용 */
-  headlineLead: string;
-  /** 이름 뒤 마무리 문구 */
-  headlineTrail: string;
+  /** Hero 메인 문구 — \n 줄바꿈·"**키워드**" accent 허용 */
+  headline: string;
   /** "**키워드**" 마커로 accent 강조 — 강조는 문장당 2개까지 */
   summary: string;
   /** Footer 복사 버튼으로 노출되는 이메일 */
@@ -24,8 +22,7 @@ export interface Profile {
 export const profile: Profile = {
   position: "Product Engineer",
   name: "김종연",
-  headlineLead: "문제에서 시작해\n 해결책을 제품으로 만드는 ",
-  headlineTrail: "입니다.",
+  headline: "**불편함**을 발견하고,\n**제품**으로 해결합니다.",
   summary:
     "**AI 에이전트**를 도구가 아니라 개발 프로세스로 다룹니다. 기획·설계·구현을 한 흐름으로 이어 **제품을 완성**합니다.",
   email: "somaindev@gmail.com",
