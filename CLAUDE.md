@@ -18,9 +18,9 @@ Next.js 16 App Router + React 19 + Tailwind v4 기반 1페이지 프로덕트 �
 - 폭은 `Section`의 `max-w-5xl` **한 곳**에서 결정 — Hero·Footer도 같은 값이라 페이지 전체가 좌측 정렬 축 하나를 공유하고, 우측 SideNav 밴드(x≥1285 @1440px)와 겹치지 않는다. 개별 컴포넌트에 `max-w`를 따로 두지 않는다.
 - 헤어라인은 `border-border`(globals.css `--color-border`, 0.14) 단일 토큰 — `white/10`·`white/[0.08]` 임의값을 쓰지 않는다. 태그·배지는 pill 금지(사각 `rounded-[5px]`), 기술 스택 나열은 `·`로 이은 플레인 라벨.
 - Experience는 좌측 기간+재직형태 태그 / 우측 회사·`직무 · 직책`, 성과는 점 마커(연결선 없음)와 함께 `기간 → 제목 → 직책(role?) → 설명(`string[]`, `-` 대시 목록·`\n` 줄바꿈·62ch) → 스택(skills?, `·`로 이은 mono 플레인 라벨)`. 우측 정렬 텍스트는 SideNav와 겹치므로 쓰지 않는다.
-- 데이터 문자열의 `**키워드**`는 `renderAccent`(`src/lib/accent.tsx`)로 accent 강조 — summary·About 문단·프로젝트 설명에 적용. 섹션 제목 `headingLead`도 같은 마커를 지원(두 번째 인자로 `text-gradient-accent` 전달).
+- 데이터 문자열의 `**키워드**`는 `renderAccent`(`src/lib/accent.tsx`)로 accent 강조 — Hero headline·summary·About 문단·프로젝트 설명에 적용. 섹션 제목 `headingLead`도 같은 마커를 지원(두 번째 인자로 `text-gradient-accent` 전달).
 - 폰트: 제목 Syne, 본문 Outfit (`layout.tsx`에서 next/font). 작은 muted 라벨(지표·SideNav·태그·Footer 링크)은 색을 밝히지 않고 `font-medium`으로 가독성 확보(§15). 읽어야 할 본문 설명(About 문단·Projects·Experience 설명 목록·Education 전공)은 **`text-text-body` 토큰**(globals.css `--color-text-body` = text 80% `color-mix`, 인쇄 시 자동 반전) — 새 설명 텍스트도 이 토큰을 쓰고 `text-text/80` 같은 임의 투명도는 쓰지 않는다. 기간·직무·스택 같은 메타는 `text-text-muted`.
-- 섹션 순서: 기본정보(Hero)→소개(01)→기술스택(02)→프로젝트(03)→경력(04)→교육(05). Hero는 프로필 이미지+가치 제안 헤드라인(`headlineLead/Trail`)+요약 한 줄(`summary`). 지표 스트립은 제거 — 숫자는 Experience 성과에서만 말한다.
+- 섹션 순서: 기본정보(Hero)→소개(01)→기술스택(02)→프로젝트(03)→경력(04)→교육(05). Hero는 프로필 이미지+가치 제안 헤드라인(`headline`, 이름 없이 한 문장·`**불편함**`·`**제품**` 마커를 `renderAccent(…, "glow-accent text-gradient-accent")`로 강조)+요약 한 줄(`summary`). 지표 스트립은 제거 — 숫자는 Experience 성과에서만 말한다.
 - 본문 섹션은 `Section.tsx` 래퍼("01 라벨" 헤더) 재사용 — 섹션 구분선은 두지 않는다(여백만으로 구획). `<Section id>`만 넘기면 index·label은 레지스트리에서 조회. 큰 제목은 `SectionHeading`(`headingLead/Accent/Trail`) 공용.
 - 섹션 메타(id·index·label)는 `src/data/section.ts`의 `sections` 레지스트리 **단일 출처** — `Section` 헤더·`SideNav`가 함께 참조. 섹션 추가 시 이 배열 한 곳만 갱신. `Section`의 `id` prop은 이 배열에서 파생된 리터럴 유니온이라 오타는 빌드 타임에 잡힘.
 - 더블 베젤 카드는 전 구간에서 제거됐다 — Hero 프로필 포함 어디에도 카드·프레임을 두지 않고 헤어라인+여백으로만 구획한다.
