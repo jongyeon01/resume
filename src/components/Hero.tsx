@@ -38,14 +38,9 @@ export default function Hero() {
               </span>
             </div>
 
-            {/* 헤드라인 — 이름은 그라데이션+글로우 단일 유닛 */}
+            {/* 헤드라인 — 가치 제안 한 문장 */}
             <h1 className="font-[family-name:var(--font-syne)] text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.1] tracking-tight whitespace-pre-line">
-              {profile.headlineLead}
-              {/* 이름+마무리는 한 어절로 묶어 중간 줄바꿈 방지 */}
-              <span className="whitespace-nowrap">
-                <span className="glow-accent text-gradient-accent">{profile.name}</span>
-                {profile.headlineTrail}
-              </span>
+              {renderAccent(profile.headline, "glow-accent text-gradient-accent")}
             </h1>
 
             <p className="mt-6 sm:mt-8 max-w-xl text-base sm:text-lg md:text-xl leading-relaxed text-text-muted">
