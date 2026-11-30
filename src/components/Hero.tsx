@@ -39,7 +39,7 @@ export default function Hero() {
             </div>
 
             {/* 헤드라인 — 가치 제안 한 문장 */}
-            <h1 className="font-[family-name:var(--font-syne)] text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.1] tracking-tight whitespace-pre-line">
+            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.1] tracking-tight whitespace-pre-line">
               {renderAccent(profile.headline, "glow-accent text-gradient-accent")}
             </h1>
 

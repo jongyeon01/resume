@@ -36,7 +36,7 @@ export default function Skills() {
                 i < lone ? "md:col-span-2" : (i - lone) % 2 ? "md:border-l md:pl-8" : "md:pr-8",
               )}
             >
-              <dt className="font-[family-name:var(--font-syne)] text-sm font-bold uppercase tracking-widest text-accent">
+              <dt className="text-sm font-bold uppercase tracking-widest text-accent">
                 {category}
               </dt>
               <dd className="mt-4 space-y-1.5">

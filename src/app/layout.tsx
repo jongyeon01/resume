@@ -1,18 +1,13 @@
 import type { Metadata } from "next";
-import { Syne, Outfit } from "next/font/google";
+import { Schibsted_Grotesk } from "next/font/google";
 import "./globals.css";
 import "lenis/dist/lenis.css";
 import SmoothScroll from "@/components/SmoothScroll";
 
-const syne = Syne({
+// 제목·본문 단일 영문 폰트 — Syne·Outfit은 일부 알파벳이 잘려 교체
+const schibsted = Schibsted_Grotesk({
   subsets: ["latin"],
-  variable: "--font-syne",
-  display: "swap",
-});
-
-const outfit = Outfit({
-  subsets: ["latin"],
-  variable: "--font-outfit",
+  variable: "--font-schibsted",
   display: "swap",
 });
 
@@ -27,10 +22,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="ko" className={`${syne.variable} ${outfit.variable}`}>
+    <html lang="ko" className={schibsted.variable}>
       {/* 확장 프로그램이 body에 속성을 주입해 하이드레이션 경고 발생 → 억제 */}
       <body
-        className="font-[family-name:var(--font-outfit)] bg-bg text-text antialiased"
+        className="font-[family-name:var(--font-schibsted)] bg-bg text-text antialiased"
         suppressHydrationWarning
       >
         <SmoothScroll />
