@@ -67,12 +67,12 @@ export default function Projects() {
                       className="size-8 shrink-0 rounded-[8px] object-contain sm:size-10"
                     />
                   )}
-                  <h3 className="font-[family-name:var(--font-syne)] text-xl font-bold sm:text-2xl">
+                  <h3 className="text-xl font-bold sm:text-2xl">
                     {project.title}
                   </h3>
                 </div>
                 {project.highlight && (
-                  <p className="mt-2 font-[family-name:var(--font-syne)] text-lg font-bold text-gradient-accent sm:text-xl">
+                  <p className="mt-2 text-lg font-bold text-gradient-accent sm:text-xl">
                     {project.highlight}
                   </p>
                 )}
@@ -108,7 +108,7 @@ export default function Projects() {
             href={portfolio}
             target="_blank"
             rel="noopener noreferrer"
-            className={cn(buttonVariants({ variant: "accent" }), "gap-2 font-[family-name:var(--font-outfit)] text-sm normal-case tracking-normal md:col-span-9 md:col-start-4 md:justify-self-start")}
+            className={cn(buttonVariants({ variant: "accent" }), "gap-2 font-[family-name:var(--font-schibsted)] text-sm normal-case tracking-normal md:col-span-9 md:col-start-4 md:justify-self-start")}
           >
             포트폴리오에서 더 보기
             <FaArrowUpRightFromSquare className="text-sm" aria-hidden />

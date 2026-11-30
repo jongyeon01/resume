@@ -24,7 +24,7 @@ export default function Section({ id, children }: SectionProps) {
         <div className="mb-10 sm:mb-12 md:mb-16 print:mb-4 print:break-after-avoid flex items-center gap-3">
           <span className="font-mono text-xs tracking-widest text-accent">{index}</span>
           <span className="block h-px w-12 bg-gradient-to-r from-accent/70 to-transparent" />
-          <span className="font-[family-name:var(--font-syne)] text-sm font-bold uppercase tracking-[0.2em] text-text-muted">
+          <span className="text-sm font-bold uppercase tracking-[0.2em] text-text-muted">
             {label}
           </span>
         </div>

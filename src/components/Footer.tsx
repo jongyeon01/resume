@@ -28,10 +28,10 @@ export default function Footer() {
         <div className="grid gap-10 py-16 md:py-20 lg:grid-cols-12 lg:gap-x-8 print:hidden">
           <div className="lg:col-span-8">
             {/* 섹션 헤더와 같은 라벨 — 번호 없이 */}
-            <p className="font-[family-name:var(--font-syne)] text-sm font-bold uppercase tracking-[0.2em] text-text-muted">
+            <p className="text-sm font-bold uppercase tracking-[0.2em] text-text-muted">
               Contact
             </p>
-            <h2 className="mt-6 whitespace-pre-line font-[family-name:var(--font-syne)] text-2xl font-bold leading-snug sm:text-3xl">
+            <h2 className="mt-6 whitespace-pre-line text-2xl font-bold leading-snug sm:text-3xl">
               {lead}
               <span className="text-gradient-accent">{accent}</span>
               {trail}

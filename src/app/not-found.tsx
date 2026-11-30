@@ -11,7 +11,7 @@ export default function NotFound() {
       <p className="font-mono text-xs font-medium uppercase tracking-widest text-text-muted">
         404
       </p>
-      <h1 className="font-[family-name:var(--font-syne)] text-3xl font-bold leading-tight tracking-tight sm:text-4xl md:text-5xl">
+      <h1 className="text-3xl font-bold leading-tight tracking-tight sm:text-4xl md:text-5xl">
         페이지를 찾을 수 없습니다
       </h1>
       <p className="text-base text-text-muted sm:text-lg">

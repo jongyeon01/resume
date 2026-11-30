@@ -27,7 +27,7 @@ export default function Education() {
                 </span>
               </div>
               <div className="md:col-span-9">
-                <h3 className="font-[family-name:var(--font-syne)] text-xl font-bold sm:text-2xl">
+                <h3 className="text-xl font-bold sm:text-2xl">
                   {school}
                 </h3>
                 {major.length > 0 && (

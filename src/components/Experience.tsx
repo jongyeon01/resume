@@ -28,7 +28,7 @@ export default function Experience() {
             </div>
 
             <div className="md:col-span-9">
-              <h3 className="font-[family-name:var(--font-syne)] text-xl font-bold sm:text-2xl">
+              <h3 className="text-xl font-bold sm:text-2xl">
                 {exp.company}
               </h3>
               {/* 직무 · 직책 — 직책은 없으면 생략 */}
@@ -51,7 +51,7 @@ export default function Experience() {
                     <p className="font-mono text-[11px] font-medium tabular-nums text-text-muted">
                       {achievement.period}
                     </p>
-                    <h4 className="mt-1.5 font-[family-name:var(--font-syne)] text-[15px] font-bold sm:text-base">
+                    <h4 className="mt-1.5 text-[15px] font-bold sm:text-base">
                       {achievement.title}
                     </h4>
                     {/* 직책 — 없으면 생략 */}
