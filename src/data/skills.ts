@@ -21,8 +21,12 @@ export const skillsHeading: SectionHeading = {
 
 export const skillCategories: SkillCategory[] = [
   {
-    category: "Coding Agent",
-    items: [{ name: "Claude Code", level: 3 }],
+    category: "AI Tool & Coding Agent",
+    // 작업 흐름 순서(아이디어 스케치 → 개발) — 동률이라 정렬 후에도 유지
+    items: [
+      { name: "ChatGPT", level: 3 },
+      { name: "Claude Code", level: 3 },
+    ],
   },
   {
     category: "Frontend",
@@ -47,15 +51,8 @@ export const skillCategories: SkillCategory[] = [
   {
     category: "Deployment",
     items: [
-      { name: "Vercel", level: 2 },
-      { name: "Cloudflare", level: 2 },
-    ],
-  },
-  {
-    category: "State & Data",
-    items: [
-      { name: "Zustand", level: 2 },
-      { name: "TanStack Query", level: 2 },
+      { name: "Vercel", level: 3 },
+      { name: "Cloudflare", level: 3 },
     ],
   },
 ];
