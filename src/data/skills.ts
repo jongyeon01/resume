@@ -21,7 +21,7 @@ export const skillsHeading: SectionHeading = {
 
 export const skillCategories: SkillCategory[] = [
   {
-    category: "AI Tools",
+    category: "Coding Agent",
     items: [{ name: "Claude Code", level: 3 }],
   },
   {
@@ -45,14 +45,17 @@ export const skillCategories: SkillCategory[] = [
     ],
   },
   {
+    category: "Deployment",
+    items: [
+      { name: "Vercel", level: 2 },
+      { name: "Cloudflare", level: 2 },
+    ],
+  },
+  {
     category: "State & Data",
     items: [
       { name: "Zustand", level: 2 },
       { name: "TanStack Query", level: 2 },
     ],
-  },
-  {
-    category: "Animation",
-    items: [{ name: "GSAP", level: 2 }],
   },
 ];
