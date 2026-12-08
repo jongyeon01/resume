@@ -41,7 +41,7 @@ export default function Hero() {
 
             {/* 헤드라인 — 가치 제안 한 문장 */}
             <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.1] tracking-tight whitespace-pre-line">
-              {renderAccent(profile.headline, "glow-accent text-gradient-accent")}
+              {renderAccent(profile.headline, "text-gradient-accent")}
             </h1>
 
             <p className="mt-6 sm:mt-8 max-w-xl text-base sm:text-lg md:text-xl leading-relaxed text-text-muted">
