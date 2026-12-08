@@ -5,8 +5,7 @@ import { experiences, experiencesHeading } from "@/data/experiences";
 
 /**
  * 경력 섹션 — 좌측 기간·재직형태 + 우측 회사·성과 목록.
- * 성과는 점 마커와 함께 기간 / 제목 / 직책 / 설명 순으로 쌓인다.
- * 기술 스택(`skills`)은 데이터에만 두고 화면엔 표시하지 않는다.
+ * 성과는 점 마커와 함께 기간 / 제목 / 직책 / 핵심 기술 / 설명 순으로 쌓인다.
  */
 export default function Experience() {
   return (
@@ -59,6 +58,13 @@ export default function Experience() {
                     {achievement.role && (
                       <p className="mt-1 text-[13px] font-medium text-text-muted">
                         {achievement.role}
+                      </p>
+                    )}
+                    {/* 핵심 기술 — Projects와 같은 위치·스타일(제목 아래, 본문 글꼴) */}
+                    {achievement.skills && achievement.skills.length > 0 && (
+                      <p className="mt-1.5 text-[13px] font-medium text-text-muted">
+                        {/* 이름 안·구분점 앞 공백은 NBSP — 줄바꿈은 구분점 뒤에서만 */}
+                        {achievement.skills.map((s) => s.replaceAll(" ", "\u00A0")).join("\u00A0· ")}
                       </p>
                     )}
                     {/* 설명 — 대시 목록, \n은 항목 내 줄바꿈 */}
