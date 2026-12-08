@@ -24,7 +24,7 @@ export const profile: Profile = {
   name: "김종연",
   headline: "**불편함**을 발견하고,\n**제품**으로 해결합니다.",
   summary:
-    "**AI 에이전트**를 도구가 아니라 개발 프로세스로 다룹니다. 기획·설계·구현을 한 흐름으로 이어 **제품을 완성**합니다.",
+    "AI 에이전트를 활용해 아이디어를 빠르게 구현하고, **기술적 의사결정과 데이터 기반 검증**을 통해 제품을 발전시킵니다.",
   email: "somaindev@gmail.com",
   contacts: [
     { label: "GitHub", href: "https://github.com/jongyeon01" },
