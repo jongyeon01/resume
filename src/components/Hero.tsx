@@ -31,8 +31,9 @@ export default function Hero() {
 
           {/* 우측: 텍스트 */}
           <div className="max-w-3xl">
-            {/* 직무 태그 — 본문 섹션의 사각 accent 태그와 동일 형태 */}
-            <div className="mb-6">
+            {/* 이름+직무 태그 — 헤드라인엔 이름을 넣지 않으므로 PDF 첫 장 신원 표시는 여기서 */}
+            <div className="mb-6 flex items-center gap-3">
+              <span className="text-base font-semibold sm:text-lg">{profile.name}</span>
               <span className="inline-block rounded-[5px] border border-accent/25 bg-accent/[0.07] px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.2em] text-accent sm:text-xs">
                 {profile.position}
               </span>
