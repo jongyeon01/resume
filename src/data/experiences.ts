@@ -9,7 +9,7 @@ export interface Achievement {
   role?: string;
   /** 항목별 설명(대시 목록) — "**키워드**" 마커로 accent 강조 */
   description: string[];
-  /** 사용 기술 — `·`로 이은 플레인 라벨 */
+  /** 핵심 기술만(5개 이내) — Projects와 같은 기준, `·`로 이은 플레인 라벨 */
   skills?: string[];
 }
 
@@ -51,7 +51,7 @@ export const experiences: Experience[] = [
           "반자동 편집 도구를 통해 도서 1권당 검수 및 수정 시간을 2~5일에서 6시간으로 단축",
           "2개월간의 R&D를 통해 기술적 구현 가능성과 남은 개발 범위를 검증했으며, 회사의 수익화 일정에 따라 프로젝트 종료",
         ],
-        skills: ["Python", "Next.js", "TypeScript", "Tailwind CSS"],
+        skills: ["Python", "Next.js", "TypeScript"],
       },
       {
         title: "출판사 관리 CMS 개발 참여",
@@ -64,7 +64,7 @@ export const experiences: Experience[] = [
           "TanStack Query와 Zustand를 활용해 서버 데이터와 클라이언트 상태를 분리하고, 목록·상세 화면 간 데이터 재요청 및 캐시 갱신 기준을 일원화하여 일관된 데이터 관리 구조 구현",
           "사용자 역할별 기능 테스트를 수행하여 주요 기능의 정상 동작과 데이터 접근 범위의 적절성을 검증",
         ],
-        skills: ["Next.js", "TypeScript", "Tailwind CSS", "TanStack Query", "Zustand", "Node.js", "Express", "PostgreSQL(AWS RDS)"],
+        skills: ["Next.js", "TypeScript", "TanStack Query", "Express", "PostgreSQL(AWS RDS)"],
       },
     ],
   },
@@ -85,7 +85,7 @@ export const experiences: Experience[] = [
           "Figma Make와 Claude Code 2가지 코딩 도구의 역할 분담 및 생성 코드의 실사용 적합성을 검증하고 개발 프로세스 재설계",
           "R&D 과정에서 검증한 프롬프트 작성 패턴과 개발 프로세스를 표준화하여 주니어 개발자 온보딩 가이드로 배포",
         ],
-        skills: ["Next.js", "TypeScript", "Tailwind CSS", "Figma Make", "Claude Code"],
+        skills: ["Next.js", "TypeScript", "Figma Make", "Claude Code"],
       },
     ],
   },
@@ -105,7 +105,7 @@ export const experiences: Experience[] = [
           "Kakao Maps API와 TossPayments 테스트 결제를 연동하여 지도 기반 매물 탐색부터 결제까지의 사용자 경험 구현",
           "프로토타입 시연 피드백을 반영하여 정산 주체를 운영자에서 호스트로 변경하고, 역할별 권한 및 서비스 이용 흐름 재설계",
         ],
-        skills: ["Next.js", "TypeScript", "Tailwind CSS", "LocalStorage", "Kakao Maps API", "TossPayments"],
+        skills: ["Next.js", "TypeScript", "LocalStorage", "Kakao Maps API", "TossPayments"],
       },
     ],
   },

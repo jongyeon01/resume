@@ -14,7 +14,7 @@ export interface Project {
   value?: string;
   /** 성과 — 수치 중심 대시 목록 */
   achievements?: string[];
-  /** 사용 기술 — 현재 화면 미표시(데이터만 보관) */
+  /** 핵심 기술만(5개 이내) — 언어·프레임워크·데이터/백엔드 위주, 스타일링·모니터링 도구 제외. 전체 목록은 포트폴리오 */
   skills?: string[];
 }
 
@@ -38,12 +38,7 @@ export const projects: Project[] = [
     period: "2026.08.12 ~ 2026.09.10",
     value: "실제 개발자들이 어떤 상황에서, 어떤 순서로 agent를 쓰는지, 그 워크플로우를 카드 한 장으로 공유한다.",
     achievements: [],
-    skills: [
-      "Next.js", "TypeScript", "Tailwind CSS", "shadcn/ui", "GSAP", "React ViewTransition",
-      "Supabase", "GitHub OAuth", "RLS",
-      "Vercel", "Sentry",
-      "GA4", "Microsoft Clarity",
-    ],
+    skills: ["Next.js", "TypeScript", "Supabase", "Vercel"],
   },
   {
     title: "scored",
@@ -58,12 +53,6 @@ export const projects: Project[] = [
     period: "2026.08.11 ~ 09.10",
     value: "내가 오늘 Claude Code를 어떻게 썼는지를 스탯 카드와 대시보드로 보고 공유한다.",
     achievements: [],
-    skills: [
-      "Next.js", "TypeScript", "Tailwind CSS", "shadcn/ui",
-      "Node.js", "npm",
-      "Vercel",
-      "Sentry", "GA4", "Microsoft Clarity",
-      "node:test", "Playwright",
-    ],
+    skills: ["Next.js", "TypeScript", "Node.js", "npm", "Playwright"],
   },
 ];
