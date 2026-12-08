@@ -26,7 +26,7 @@ const labelClass = "mb-2 text-[11px] font-medium tracking-[0.12em] text-text-mut
 
 /**
  * 프로젝트 섹션 — 카드 없이 헤어라인으로 나눈 인덱스 리스트.
- * 좌측 번호·기간 / 우측 제목→highlight→핵심 가치→설명→성과. 빈 필드는 생략.
+ * 좌측 번호·기간 / 우측 제목→highlight→핵심 기술→핵심 가치→설명→성과. 빈 필드는 생략.
  */
 export default function Projects() {
   // 포트폴리오 주소 — Footer와 같은 contacts 단일 출처
@@ -74,6 +74,13 @@ export default function Projects() {
                 {project.highlight && (
                   <p className="mt-2 text-lg font-bold text-gradient-accent sm:text-xl">
                     {project.highlight}
+                  </p>
+                )}
+                {/* 핵심 기술 — 본문 글꼴·원래 대소문자(mono 대문자는 Next.js·npm 표기를 깨뜨림) */}
+                {project.skills && project.skills.length > 0 && (
+                  <p className="mt-2 text-[13px] font-medium text-text-muted">
+                    {/* 이름 안·구분점 앞 공백은 NBSP — 줄바꿈은 구분점 뒤에서만 */}
+                    {project.skills.map((s) => s.replaceAll(" ", "\u00A0")).join("\u00A0· ")}
                   </p>
                 )}
                 {/* 핵심 가치 — 라벨 + 한두 문장 */}
