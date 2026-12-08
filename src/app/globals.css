@@ -62,11 +62,6 @@ body::before {
     radial-gradient(600px circle at 45% 55%, rgba(241, 116, 0, 0.03), transparent 70%);
 }
 
-/* Accent 텍스트 글로우 */
-.glow-accent {
-  filter: drop-shadow(0 0 18px color-mix(in srgb, var(--color-accent) 35%, transparent));
-}
-
 /* Accent gradient text — accent 토큰에서 파생, 인쇄에서는 단색 accent로 폴백 */
 .text-gradient-accent {
   background: linear-gradient(
@@ -128,10 +123,6 @@ body::before {
   /* 앰비언트 광원은 지면에서 불필요 */
   body::before {
     display: none;
-  }
-
-  .glow-accent {
-    filter: none;
   }
 
   /* background-clip 텍스트는 배경 제거 시 사라짐 → 단색 accent 폴백 */
