@@ -64,7 +64,7 @@ export default function Footer() {
               );
             })}
           </nav>
-          <p>© 2026 {profile.name}</p>
+          <p>© 2026 {profile.name} · by BANKAN</p>
         </div>
       </div>
     </footer>
