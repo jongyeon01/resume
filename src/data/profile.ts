@@ -29,7 +29,7 @@ export const profile: Profile = {
   contacts: [
     { label: "GitHub", href: "https://github.com/jongyeon01" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/%EC%A2%85%EC%97%B0-%EA%B9%80-a02aa2327/" },
-    { label: "Threads", href: "https://www.threads.com/@soma.in.dev" },
+    { label: "Threads", href: "https://www.threads.com/@bankan.in.dev" },
     { label: "Blog", href: "https://velog.io/@kjjyyy01" },
     { label: "Portfolio", href: "https://www.jongyeon.dev" },
   ],
