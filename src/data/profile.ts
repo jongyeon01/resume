@@ -25,7 +25,7 @@ export const profile: Profile = {
   headline: "**불편함**을 발견하고,\n**제품**으로 해결합니다.",
   summary:
     "AI 에이전트를 활용해 아이디어를 빠르게 구현하고, **기술적 의사결정과 데이터 기반 검증**을 통해 제품을 발전시킵니다.",
-  email: "somaindev@gmail.com",
+  email: "me@jongyeon.dev",
   contacts: [
     { label: "GitHub", href: "https://github.com/jongyeon01" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/%EC%A2%85%EC%97%B0-%EA%B9%80-a02aa2327/" },
