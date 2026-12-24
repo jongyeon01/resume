@@ -18,7 +18,7 @@ Next.js 16 App Router + React 19 + Tailwind v4 기반 1페이지 프로덕트 �
 - 배치 CSS는 `globals.css`의 `@layer components` 한 곳에 있다. 기간+세로선+내용은 `Row`를 재사용한다.
 - 섹션 순서: 첫 화면 → About → Experience → Projects → Skills → Education. 제목은 영문만.
 - 기본은 밝은 화면이다. 시스템 설정은 따르지 않고 `ThemeToggle`로 고른 값만 `localStorage`에 남긴다.
-- 연락처는 상단에만 둔다. 맨 위로 버튼(`.to-top`)은 CSS sticky라 스크립트가 없고, 한 화면 내린 뒤부터 보인다.
+- 연락처는 상단에만 둔다. 화면은 아이콘만, PDF는 아이콘과 주소를 함께 보인다. 이메일은 복사만 하고 메일 앱을 열지 않는다. 아이콘은 라이브러리 없이 `icons.tsx`에 SVG로 둔다. 맨 위로 버튼(`.to-top`)은 CSS sticky라 스크립트가 없고, 한 화면 내린 뒤부터 보인다.
 - PDF는 브라우저 인쇄(`PrintButton`)로 저장한다. `@media print`는 레이어 밖에 두어 화면 규칙을 이기고, 항상 밝은 색으로 바꾼다. 본문 9.4pt, **2쪽**. 내용을 고치면 쪽수를 다시 확인한다.
 - 내용은 `src/data/*.ts`에서만 고친다. 기간은 `시작 – 끝`(en dash)으로 쓴다. `Row`가 이 구분자로 나눈다. 프로젝트 기간과 수치는 포트폴리오와 같아야 한다.
 - 프로젝트·경력의 `skills`는 핵심만 5개 이내. 전체 목록은 포트폴리오가 맡는다.

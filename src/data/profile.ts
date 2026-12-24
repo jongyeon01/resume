@@ -1,6 +1,7 @@
-/** 첫 화면 외부 링크 — label은 표시 텍스트, href는 대상 URL */
+/** 첫 화면 외부 링크 — 화면에는 아이콘, PDF에는 주소가 함께 나온다 */
 export interface ContactLink {
-  label: string;
+  /** 아이콘을 고르는 이름(Hero의 icons) */
+  label: "Portfolio" | "GitHub" | "LinkedIn" | "Blog" | "Threads";
   href: string;
 }
 
@@ -9,7 +10,7 @@ export interface Profile {
   name: string;
   /** 슬로건 */
   headline: string;
-  /** 첫 화면에 주소와 복사 버튼으로 노출 */
+  /** 화면에서는 복사 버튼, PDF에서는 주소로 노출 */
   email: string;
   /** 첫 화면에 배열 순서대로 노출 */
   contacts: ContactLink[];

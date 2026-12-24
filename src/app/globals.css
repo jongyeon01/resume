@@ -82,8 +82,7 @@
     cursor: pointer;
   }
 
-  .tool:hover,
-  .copy:hover {
+  .tool:hover {
     border-color: var(--color-accent);
   }
 
@@ -138,42 +137,43 @@
   }
 
   .contacts {
+    position: relative;
+    display: flex;
+    margin-right: -12px;
+  }
+
+  .contact {
     display: grid;
-    gap: 3px;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    cursor: pointer;
+  }
+
+  .contact:hover {
+    color: var(--color-accent);
+  }
+
+  .contact svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  /* 아이콘 줄 높이가 바뀌지 않게 띄워 둔다 */
+  .copy-status {
+    position: absolute;
+    top: 100%;
+    left: 12px;
     font-size: 14px;
+    white-space: nowrap;
   }
 
-  .contacts div {
-    display: grid;
-    grid-template-columns: 70px 1fr;
-  }
-
-  .contacts dt,
   .skills dt,
   .meta,
   .sub,
   .footer {
     color: var(--color-text-muted);
     font-size: 14px;
-  }
-
-  .contacts a {
-    border-bottom: 1px solid var(--color-line);
-  }
-
-  .contacts a:hover {
-    border-color: var(--color-accent);
-  }
-
-  .copy {
-    min-height: 24px;
-    margin-left: 8px;
-    padding-inline: 8px;
-    border: 1px solid var(--color-text-muted);
-    font-size: 12px;
-    line-height: 1;
-    font-weight: 600;
-    cursor: pointer;
   }
 
   .section {
@@ -308,6 +308,7 @@
 
     .contacts {
       grid-column: 1 / -1;
+      margin-inline: -12px;
     }
 
     .section h2 {
@@ -349,6 +350,13 @@
   }
 }
 
+/* screen으로 좁혀 어두운 화면에서 인쇄할 때 전환 중인 색이 찍히지 않게 한다 */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .contact {
+    transition: color var(--bankan-motion-micro) var(--bankan-ease-standard);
+  }
+}
+
 @page {
   size: A4;
   margin: 11mm 13mm;
@@ -372,7 +380,7 @@
   }
 
   .tools,
-  .copy,
+  .copy-status,
   .to-top,
   .more {
     display: none;
@@ -398,7 +406,6 @@
 
   .role,
   .contacts,
-  .contacts dt,
   .skills dt,
   .meta,
   .sub {
@@ -416,8 +423,24 @@
     height: 82px;
   }
 
+  /* 지면에서는 누를 수 없으므로 아이콘 옆에 주소를 함께 싣는다 */
   .contacts {
-    gap: 0;
+    /* relative면 PDF 글자 순서에서 연락처가 첫 쪽 맨 뒤로 밀린다 */
+    position: static;
+    display: grid;
+    margin: 0;
+  }
+
+  .contact {
+    display: flex;
+    gap: 6px;
+    width: auto;
+    height: auto;
+  }
+
+  .contact svg {
+    width: 10px;
+    height: 10px;
   }
 
   .section {

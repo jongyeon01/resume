@@ -1,11 +1,10 @@
 "use client";
 
 import { useState } from "react";
-
-const labels = { idle: "복사", copied: "복사됨", failed: "복사 실패" };
+import { Mail } from "./icons";
 
 export default function CopyEmailButton({ email }: { email: string }) {
-  const [status, setStatus] = useState<keyof typeof labels>("idle");
+  const [status, setStatus] = useState<"idle" | "copied" | "failed">("idle");
 
   async function copy() {
     try {
@@ -17,14 +16,23 @@ export default function CopyEmailButton({ email }: { email: string }) {
   }
 
   return (
-    <button
-      type="button"
-      onClick={copy}
-      onBlur={() => setStatus("idle")}
-      className="copy"
-    >
-      <span className="sr-only">이메일 주소 </span>
-      <span aria-live="polite">{labels[status]}</span>
-    </button>
+    <>
+      <button
+        type="button"
+        onClick={copy}
+        onBlur={() => setStatus("idle")}
+        className="contact"
+        aria-label="이메일 주소 복사"
+        title="이메일 주소 복사"
+      >
+        <Mail />
+        <span className="hidden print:inline">{email}</span>
+      </button>
+      {/* 화면에 주소가 없으므로 복사에 실패하면 주소를 보여 준다 */}
+      <span role="status" className="copy-status">
+        {status === "copied" && "이메일 주소를 복사했습니다"}
+        {status === "failed" && email}
+      </span>
+    </>
   );
 }

@@ -1,6 +1,15 @@
 import Image from "next/image";
 import CopyEmailButton from "./CopyEmailButton";
+import { Briefcase, GitHub, LinkedIn, Threads, Velog } from "./icons";
 import { profile } from "@/data/profile";
+
+const icons = {
+  Portfolio: Briefcase,
+  GitHub,
+  LinkedIn,
+  Blog: Velog,
+  Threads,
+};
 
 /** PDF에서도 읽히도록 링크 이름 대신 주소를 보여 준다 */
 function readable(href: string) {
@@ -24,25 +33,26 @@ export default function Hero() {
         <h1>{profile.name}</h1>
         <p className="slogan">{profile.headline}</p>
       </div>
-      <dl className="contacts">
-        <div>
-          <dt>Email</dt>
-          <dd>
-            <a href={`mailto:${profile.email}`}>{profile.email}</a>
-            <CopyEmailButton email={profile.email} />
-          </dd>
-        </div>
-        {profile.contacts.map(({ label, href }) => (
-          <div key={label}>
-            <dt>{label}</dt>
-            <dd>
-              <a href={href} target="_blank" rel="noreferrer">
-                {readable(href)}
-              </a>
-            </dd>
-          </div>
-        ))}
-      </dl>
+      <div className="contacts">
+        <CopyEmailButton email={profile.email} />
+        {profile.contacts.map(({ label, href }) => {
+          const Icon = icons[label];
+          return (
+            <a
+              key={label}
+              href={href}
+              target="_blank"
+              rel="noreferrer"
+              className="contact"
+              aria-label={`${label} (새 탭)`}
+              title={`${label} (새 탭)`}
+            >
+              <Icon />
+              <span className="hidden print:inline">{readable(href)}</span>
+            </a>
+          );
+        })}
+      </div>
     </header>
   );
 }
