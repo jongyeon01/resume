@@ -69,21 +69,28 @@
   .tools {
     display: flex;
     justify-content: flex-end;
-    gap: 8px;
+    margin-right: -12px;
     padding-top: 16px;
   }
 
-  .tool {
-    min-height: 44px;
-    padding-inline: 12px;
-    border: 1px solid var(--color-text-muted);
-    font-size: 14px;
-    font-weight: 600;
+  .tool,
+  .contact {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
     cursor: pointer;
   }
 
-  .tool:hover {
-    border-color: var(--color-accent);
+  .tool:hover,
+  .contact:hover {
+    color: var(--color-accent);
+  }
+
+  .tool svg,
+  .contact svg {
+    width: 20px;
+    height: 20px;
   }
 
   /* 한 화면 아래에서 시작하는 띠 안에 sticky로 두어, 스크립트 없이 내렸을 때만 보인다 */
@@ -140,23 +147,6 @@
     position: relative;
     display: flex;
     margin-right: -12px;
-  }
-
-  .contact {
-    display: grid;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-    cursor: pointer;
-  }
-
-  .contact:hover {
-    color: var(--color-accent);
-  }
-
-  .contact svg {
-    width: 20px;
-    height: 20px;
   }
 
   /* 아이콘 줄 높이가 바뀌지 않게 띄워 둔다 */
@@ -352,6 +342,7 @@
 
 /* screen으로 좁혀 어두운 화면에서 인쇄할 때 전환 중인 색이 찍히지 않게 한다 */
 @media screen and (prefers-reduced-motion: no-preference) {
+  .tool,
   .contact {
     transition: color var(--bankan-motion-micro) var(--bankan-ease-standard);
   }
