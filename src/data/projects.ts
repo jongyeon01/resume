@@ -1,15 +1,11 @@
 export interface Project {
   title: string;
-  /** 항목별 설명(대시 목록) — "**키워드**" 마커로 굵게 강조 */
+  /** 항목별 설명(대시 목록) */
   description: string[];
-  /** 핵심 성과 한 줄 — 제목 아래 노출 */
-  highlight?: string;
   /** 개발 기간 */
   period: string;
   /** 핵심 가치 — 문제·해결 요지 한두 문장 */
   value?: string;
-  /** 성과 — 수치 중심 대시 목록 */
-  achievements?: string[];
   /** 핵심 기술만(5개 이내) — 언어·프레임워크·데이터/백엔드 위주, 스타일링·모니터링 도구 제외. 전체 목록은 포트폴리오 */
   skills?: string[];
 }
@@ -23,10 +19,8 @@ export const projects: Project[] = [
       "사용자 관점의 품질 검증: 신규 사용자 계정과 iOS Safari 환경에서 실제 사용 흐름을 검증하고, 주요 결함 8건 발견 및 수정",
       "실측 기반 성능 개선: Vercel 서버리스 함수 리전을 서울로 변경하여 TTFB를 574~1,402ms에서 133~138ms로 단축",
     ],
-    highlight: "",
     period: "2026.08.12 – 2026.09.10",
     value: "실제 개발자들이 어떤 상황에서, 어떤 순서로 agent를 쓰는지, 그 워크플로우를 카드 한 장으로 공유한다.",
-    achievements: [],
     skills: ["Next.js", "TypeScript", "Supabase", "Vercel"],
   },
   {
@@ -37,10 +31,8 @@ export const projects: Project[] = [
       "프라이버시 중심 아키텍처 설계: 로컬 데이터 분석과 URL Fragment 기반 데이터 전달을 통해 대화 원문을 서버로 전송하지 않는 구조 구현",
       "데이터 신뢰성 및 품질 개선: 중복 세션 제거 로직을 구현하여 통계 정확성을 높이고, 단위 테스트와 Playwright E2E 테스트로 핵심 기능 검증",
     ],
-    highlight: "",
     period: "2026.08.11 – 2026.09.10",
     value: "내가 오늘 Claude Code를 어떻게 썼는지를 스탯 카드와 대시보드로 보고 공유한다.",
-    achievements: [],
     skills: ["Next.js", "TypeScript", "Node.js", "npm", "Playwright"],
   },
 ];

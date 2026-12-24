@@ -1,12 +1,5 @@
 import Section from "./Section";
-import { skillCategories, type SkillLevel } from "@/data/skills";
-
-/** 숙련도는 글자 위계로만 보인다. 주력은 굵게, 학습 중은 흐리게 */
-const levelClass: Record<SkillLevel, string | undefined> = {
-  3: "font-bold",
-  2: undefined,
-  1: "text-text-muted",
-};
+import { skillCategories } from "@/data/skills";
 
 export default function Skills() {
   return (
@@ -21,7 +14,10 @@ export default function Skills() {
                 .map(({ name, level }, i) => (
                   <span key={name}>
                     {i > 0 && ", "}
-                    <span className={levelClass[level]}>{name}</span>
+                    {/* 숙련도는 글자 굵기로만 보인다 */}
+                    <span className={level === 3 ? "font-bold" : undefined}>
+                      {name}
+                    </span>
                   </span>
                 ))}
             </dd>

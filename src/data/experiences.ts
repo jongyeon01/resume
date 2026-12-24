@@ -3,9 +3,7 @@ export interface Achievement {
   title: string;
   /** 성과 수행 기간(회사 재직 기간 내 구간) */
   period: string;
-  /** 이 프로젝트에서 맡은 직책·역할 */
-  role?: string;
-  /** 항목별 설명(대시 목록) — "**키워드**" 마커로 굵게 강조 */
+  /** 항목별 설명(대시 목록) */
   description: string[];
   /** 핵심 기술만(5개 이내) — Projects와 같은 기준, `·`로 이은 플레인 라벨 */
   skills?: string[];
@@ -34,7 +32,6 @@ export const experiences: Experience[] = [
       {
         title: "전자책 제작 자동화 R&D 및 사내 편집 도구 개발",
         period: "2026.01 – 2026.02",
-        role: "",
         description: [
           "전자책 1권당 평균 2~5일이 소요되는 검수 및 수정 작업을 자동화하기 위해 Python 규칙 기반 검수와 LLM 기반 검수 2가지 방식을 순차적으로 검증",
           "100권의 도서 편집 오류 유형을 대상으로 검증한 결과, 도서마다 다른 편집 특성으로 인해 검수 기준의 범용화가 어렵다는 점을 확인하고, 완전 자동화에서 작업자의 검수와 수정을 지원하는 반자동 방식으로 전환",
@@ -48,7 +45,6 @@ export const experiences: Experience[] = [
       {
         title: "출판사 관리 CMS 개발 참여",
         period: "2026.02 – 2026.03",
-        role: "",
         description: [
           "운영자(Master)와 출판사(Publisher) 2개 사용자 역할의 기능 요구사항을 기반으로 총 11종의 관리 화면과 13개의 API 엔드포인트를 설계하고, 1개월간 프론트엔드부터 백엔드까지 단독 개발하여 기능 점검 단계까지 완료",
           "운영자용 4종, 출판사용 7종의 관리 화면을 구성하고, 사용자 역할별 데이터 접근 범위 및 라우팅 구조 설계",
@@ -70,7 +66,6 @@ export const experiences: Experience[] = [
       {
         title: "코딩 에이전트 기반 개발 프로세스 R&D 및 가이드 구축",
         period: "2025.11 – 2026.01",
-        role: "",
         description: [
           "외주 개발자 2명이 2개월간 개발한 유아 영어 교육 서비스를 동일한 디자인·API 명세를 기반으로 1인 25일 만에 재구현하여 개발 생산성 검증",
           "구독·비구독 2가지 사용자 유형의 영상 접근 권한, 실제 API 연동 및 TossPayments 테스트 결제를 구현하여 기존 서비스와의 기능 동등성 검증",
@@ -90,7 +85,6 @@ export const experiences: Experience[] = [
       {
         title: "단기 임대 서비스 프로토타입 개발",
         period: "2025.09 – 2025.10",
-        role: "",
         description: [
           "게스트·호스트·운영자 3개 사용자 역할의 요구사항을 화면 단위 명세로 구체화하고 프로토타입 개발",
           "백엔드 구축 없이 LocalStorage를 활용하여 예약·매물 등록·정산 3가지 핵심 서비스 검증",

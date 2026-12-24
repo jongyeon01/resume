@@ -18,7 +18,6 @@ export default function Experience() {
               {exp.achievements.length > 1 && (
                 <p className="sub">{item.period}</p>
               )}
-              {item.role && <p className="sub">{item.role}</p>}
               <Tech items={item.skills} />
               <Points items={item.description} />
             </section>

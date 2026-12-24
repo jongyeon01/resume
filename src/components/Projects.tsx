@@ -3,7 +3,6 @@ import Row, { Points, Tech } from "./Row";
 import Section from "./Section";
 import { profile } from "@/data/profile";
 import { projects } from "@/data/projects";
-import { renderAccent } from "@/lib/accent";
 
 export default function Projects() {
   const portfolio = profile.contacts.find((c) => c.label === "Portfolio")?.href;
@@ -13,13 +12,9 @@ export default function Projects() {
       {projects.map((project) => (
         <Row key={project.title} period={project.period}>
           <h3>{project.title}</h3>
-          {project.highlight && <p>{project.highlight}</p>}
-          {project.value && (
-            <p className="value">{renderAccent(project.value)}</p>
-          )}
+          {project.value && <p className="value">{project.value}</p>}
           <Tech items={project.skills} />
           <Points items={project.description} />
-          <Points items={project.achievements} />
         </Row>
       ))}
       {portfolio && (

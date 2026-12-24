@@ -1,5 +1,5 @@
-/** 숙련도 3단계 — 3=주력(굵게)·1=학습 중(연한 폰트) */
-export type SkillLevel = 1 | 2 | 3;
+/** 숙련도 — 3=주력(굵게), 2=사용 가능 */
+export type SkillLevel = 2 | 3;
 
 export interface SkillItem {
   name: string;

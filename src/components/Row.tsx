@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import { renderAccent } from "@/lib/accent";
 
 /** 왼쪽 기간, 주황색 세로선, 오른쪽 내용. 경력·프로젝트·교육이 함께 쓴다 */
 export default function Row({
@@ -42,7 +41,7 @@ export function Points({ items = [] }: { items?: string[] }) {
   return (
     <ul>
       {items.map((line) => (
-        <li key={line}>{renderAccent(line)}</li>
+        <li key={line}>{line}</li>
       ))}
     </ul>
   );
