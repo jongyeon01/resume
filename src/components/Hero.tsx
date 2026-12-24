@@ -1,61 +1,48 @@
 import Image from "next/image";
+import CopyEmailButton from "./CopyEmailButton";
 import { profile } from "@/data/profile";
-import { renderAccent } from "@/lib/accent";
 
-/**
- * 이력서 상단 헤더(기본정보).
- * - 이름은 그라데이션+글로우 단일 유닛
- * - 프로필은 더블 베젤 프레임(보더 셸 + 동심원 radius)
- */
+/** PDF에서도 읽히도록 링크 이름 대신 주소를 보여 준다 */
+function readable(href: string) {
+  return decodeURIComponent(href)
+    .replace(/^https?:\/\/(www\.)?/, "")
+    .replace(/\/$/, "");
+}
+
 export default function Hero() {
   return (
-    <section id="top" className="relative flex min-h-screen items-center overflow-x-clip px-5 sm:px-6 md:px-8 lg:px-10">
-      {/* Dot grid — 중앙만 은은하게 드러나는 점 패턴 */}
-      <div className="pointer-events-none absolute inset-0 [background-image:radial-gradient(rgba(255,255,255,0.07)_1px,transparent_1px)] [background-size:32px_32px] [mask-image:radial-gradient(ellipse_65%_60%_at_50%_45%,black,transparent)]" />
-
-      {/* max-w-5xl — 본문 섹션과 좌측 정렬 축을 공유 */}
-      <div className="mx-auto w-full max-w-5xl">
-        <div className="flex flex-col gap-10 md:flex-row md:items-center md:gap-12 lg:gap-16">
-          {/* 좌측: 프로필 이미지 — 프레임 없이 라운드 마스크만 */}
-          <div className="relative h-[165px] w-[165px] shrink-0 overflow-hidden rounded-[1.5rem] sm:h-[197px] sm:w-[197px] md:h-[229px] md:w-[229px] lg:h-[261px] lg:w-[261px]">
-            {/* sizes — 위 박스 폭 단계와 동일하게 유지 */}
-            <Image
-              src="/profile.jpg"
-              alt={`${profile.name} 프로필 사진`}
-              fill
-              sizes="(min-width: 1024px) 261px, (min-width: 768px) 229px, (min-width: 640px) 197px, 165px"
-              className="object-cover"
-              priority
-            />
-          </div>
-
-          {/* 우측: 텍스트 */}
-          <div className="max-w-3xl">
-            {/* 이름+직무 태그 — 헤드라인엔 이름을 넣지 않으므로 PDF 첫 장 신원 표시는 여기서 */}
-            <div className="mb-6 flex items-center gap-3">
-              <span className="text-base font-semibold sm:text-lg">{profile.name}</span>
-              <span className="inline-block rounded-[5px] border border-accent/25 bg-accent/[0.07] px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.2em] text-accent sm:text-xs">
-                {profile.position}
-              </span>
-            </div>
-
-            {/* 헤드라인 — 가치 제안 한 문장 */}
-            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.1] tracking-tight whitespace-pre-line">
-              {renderAccent(profile.headline, "text-gradient-accent")}
-            </h1>
-
-            <p className="mt-6 sm:mt-8 max-w-xl text-base sm:text-lg md:text-xl leading-relaxed text-text-muted">
-              {renderAccent(profile.summary)}
-            </p>
-          </div>
+    <header className="identity">
+      <Image
+        src="/profile.jpg"
+        alt={`${profile.name} 프로필 사진`}
+        width={104}
+        height={128}
+        priority
+      />
+      <div>
+        <p className="role">{profile.position}</p>
+        <h1>{profile.name}</h1>
+        <p className="slogan">{profile.headline}</p>
+      </div>
+      <dl className="contacts">
+        <div>
+          <dt>Email</dt>
+          <dd>
+            <a href={`mailto:${profile.email}`}>{profile.email}</a>
+            <CopyEmailButton email={profile.email} />
+          </dd>
         </div>
-      </div>
-
-      {/* Scroll indicator — 정적 라인. 지면에선 의미 없어 제외 */}
-      <div className="absolute bottom-6 sm:bottom-10 left-1/2 -translate-x-1/2 hidden sm:flex flex-col items-center gap-2 print:hidden">
-        <span className="text-[10px] font-mono uppercase tracking-[0.3em] text-text-muted">Scroll</span>
-        <div className="h-8 w-px bg-gradient-to-b from-text-muted/50 to-transparent" />
-      </div>
-    </section>
+        {profile.contacts.map(({ label, href }) => (
+          <div key={label}>
+            <dt>{label}</dt>
+            <dd>
+              <a href={href} target="_blank" rel="noreferrer">
+                {readable(href)}
+              </a>
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </header>
   );
 }

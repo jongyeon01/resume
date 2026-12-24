@@ -1,0 +1,29 @@
+import Link from "next/link";
+import type { ReactNode } from "react";
+import { ArrowRight, ExternalLink } from "./icons";
+
+/** Hover에서 글자 밑줄 없이 하단선만 강조색으로 바뀐다(BDR-20261217-EDITORIAL-LINK-HOVER) */
+export default function EditorialLink({
+  href,
+  label,
+  children,
+}: {
+  href: string;
+  /** 같은 문구의 링크가 여러 개일 때 대상을 구분하는 이름 */
+  label?: string;
+  children: ReactNode;
+}) {
+  const external = href.startsWith("http");
+  const Icon = external ? ExternalLink : ArrowRight;
+  return (
+    <Link
+      href={href}
+      aria-label={label && (external ? `${label} (새 탭)` : label)}
+      {...(external && { target: "_blank", rel: "noreferrer" })}
+      className="group inline-flex min-h-11 min-w-32 items-center justify-between gap-3 border-b border-text text-small font-semibold transition-colors hover:border-accent motion-reduce:transition-none md:min-w-36"
+    >
+      {children}
+      <Icon className="nudge size-5 shrink-0 text-accent" />
+    </Link>
+  );
+}

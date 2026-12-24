@@ -1,13 +1,4 @@
-import type { SectionHeading } from "./section";
-
-/** About 섹션 제목 — 다른 섹션과 동일하게 SectionHeading 공용 타입 사용 */
-export const aboutHeading: SectionHeading = {
-  headingLead: "**문제 정의**부터 ",
-  headingAccent: "제품 개선",
-  headingTrail: "까지",
-};
-
-/** 소개 문단(여러 개) — "**키워드**" 마커로 accent 강조 */
+/** 소개 문단(여러 개) — "**키워드**" 마커로 굵게 강조 */
 export const aboutParagraphs: string[] = [
   "프론트엔드 개발 경험을 기반으로, 제품의 전체 라이프사이클을 주도하는 프로덕트 엔지니어입니다.",
   "단순한 기능 구현을 넘어 제품을 만드는 이유와 해결해야 할 사용자 문제에 집중합니다. Claude Code 기반의 Agentic Workflow와 MCP, Skills 등을 활용해 문제 정의, 기획, 설계, 개발, 배포부터 사용자 데이터 분석과 개선까지 제품 개발 전 과정을 주도합니다.",

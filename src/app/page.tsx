@@ -1,27 +1,35 @@
-import Hero from "@/components/Hero";
 import About from "@/components/About";
+import Education from "@/components/Education";
 import Experience from "@/components/Experience";
+import Footer from "@/components/Footer";
+import Hero from "@/components/Hero";
+import PrintButton from "@/components/PrintButton";
 import Projects from "@/components/Projects";
 import Skills from "@/components/Skills";
-import Education from "@/components/Education";
-import Footer from "@/components/Footer";
-import SideNav from "@/components/SideNav";
-import BackToTop from "@/components/BackToTop";
+import ThemeToggle from "@/components/ThemeToggle";
+import { ArrowUp } from "@/components/icons";
 
 export default function Home() {
   return (
-    <>
-      <SideNav />
-      <BackToTop />
+    <div className="page">
+      <div className="tools">
+        <ThemeToggle />
+        <PrintButton />
+      </div>
       <main>
         <Hero />
         <About />
-        <Skills />
-        <Projects />
         <Experience />
+        <Projects />
+        <Skills />
         <Education />
       </main>
       <Footer />
-    </>
+      <div className="to-top">
+        <a href="#" aria-label="맨 위로">
+          <ArrowUp className="size-5 text-accent" />
+        </a>
+      </div>
+    </div>
   );
 }

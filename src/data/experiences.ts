@@ -1,5 +1,3 @@
-import type { SectionHeading } from "./section";
-
 /** 재직 중 이룬 개별 성과 — 제목·기간·설명 단위 */
 export interface Achievement {
   title: string;
@@ -7,7 +5,7 @@ export interface Achievement {
   period: string;
   /** 이 프로젝트에서 맡은 직책·역할 */
   role?: string;
-  /** 항목별 설명(대시 목록) — "**키워드**" 마커로 accent 강조 */
+  /** 항목별 설명(대시 목록) — "**키워드**" 마커로 굵게 강조 */
   description: string[];
   /** 핵심 기술만(5개 이내) — Projects와 같은 기준, `·`로 이은 플레인 라벨 */
   skills?: string[];
@@ -25,15 +23,9 @@ export interface Experience {
   achievements: Achievement[];
 }
 
-export const experiencesHeading: SectionHeading = {
-  headingLead: "실무에서의 ",
-  headingAccent: "구현과 검증",
-  headingTrail: "",
-};
-
 export const experiences: Experience[] = [
   {
-    period: "2026.01 — 2026.03",
+    period: "2026.01 – 2026.03",
     company: "멘탯",
     employmentType: "계약직",
     jobFunction: "웹 개발",
@@ -41,7 +33,7 @@ export const experiences: Experience[] = [
     achievements: [
       {
         title: "전자책 제작 자동화 R&D 및 사내 편집 도구 개발",
-        period: "2026.01 — 2026.02",
+        period: "2026.01 – 2026.02",
         role: "",
         description: [
           "전자책 1권당 평균 2~5일이 소요되는 검수 및 수정 작업을 자동화하기 위해 Python 규칙 기반 검수와 LLM 기반 검수 2가지 방식을 순차적으로 검증",
@@ -55,7 +47,7 @@ export const experiences: Experience[] = [
       },
       {
         title: "출판사 관리 CMS 개발 참여",
-        period: "2026.02 — 2026.03",
+        period: "2026.02 – 2026.03",
         role: "",
         description: [
           "운영자(Master)와 출판사(Publisher) 2개 사용자 역할의 기능 요구사항을 기반으로 총 11종의 관리 화면과 13개의 API 엔드포인트를 설계하고, 1개월간 프론트엔드부터 백엔드까지 단독 개발하여 기능 점검 단계까지 완료",
@@ -69,7 +61,7 @@ export const experiences: Experience[] = [
     ],
   },
   {
-    period: "2025.11 — 2026.01",
+    period: "2025.11 – 2026.01",
     company: "팀스파르타",
     employmentType: "계약직",
     jobFunction: "프론트엔드 개발",
@@ -77,7 +69,7 @@ export const experiences: Experience[] = [
     achievements: [
       {
         title: "코딩 에이전트 기반 개발 프로세스 R&D 및 가이드 구축",
-        period: "2025.11 — 2026.01",
+        period: "2025.11 – 2026.01",
         role: "",
         description: [
           "외주 개발자 2명이 2개월간 개발한 유아 영어 교육 서비스를 동일한 디자인·API 명세를 기반으로 1인 25일 만에 재구현하여 개발 생산성 검증",
@@ -90,14 +82,14 @@ export const experiences: Experience[] = [
     ],
   },
   {
-    period: "2025.09 — 2025.10",
+    period: "2025.09 – 2025.10",
     company: "(주)시소",
     employmentType: "인턴",
     jobFunction: "프론트엔드 개발자",
     achievements: [
       {
         title: "단기 임대 서비스 프로토타입 개발",
-        period: "2025.09 — 2025.10",
+        period: "2025.09 – 2025.10",
         role: "",
         description: [
           "게스트·호스트·운영자 3개 사용자 역할의 요구사항을 화면 단위 명세로 구체화하고 프로토타입 개발",

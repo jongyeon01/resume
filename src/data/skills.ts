@@ -1,5 +1,3 @@
-import type { SectionHeading } from "./section";
-
 /** 숙련도 3단계 — 3=주력(굵게)·1=학습 중(연한 폰트) */
 export type SkillLevel = 1 | 2 | 3;
 
@@ -12,12 +10,6 @@ export interface SkillCategory {
   category: string;
   items: SkillItem[];
 }
-
-export const skillsHeading: SectionHeading = {
-  headingLead: "제품을 구현하는 ",
-  headingAccent: "기술과 도구",
-  headingTrail: "",
-};
 
 export const skillCategories: SkillCategory[] = [
   {
