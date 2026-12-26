@@ -11,14 +11,20 @@ export default function Row({
   note?: string;
   children: ReactNode;
 }) {
-  const [start, end] = period.split(" – ");
   return (
     <article className="row">
       <div className="meta">
         {/* 두 조각으로 나눠야 좁은 칸에서 날짜 중간이 아니라 – 뒤에서 줄이 바뀐다 */}
-        <p>
-          <span>{start} –</span> <span>{end}</span>
-        </p>
+        {period.split(" · ").map((range, i) => {
+          const [start, end] = range.split(" – ");
+          return (
+            <p key={range}>
+              {/* 휴대폰에서만 두 구간이 한 줄에 놓인다 */}
+              {i > 0 && <span className="md:hidden print:hidden">· </span>}
+              <span>{start} –</span> <span>{end}</span>
+            </p>
+          );
+        })}
         {note && <p>{note}</p>}
       </div>
       <div className="body">{children}</div>

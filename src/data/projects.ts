@@ -2,7 +2,7 @@ export interface Project {
   title: string;
   /** 항목별 설명(대시 목록) */
   description: string[];
-  /** 개발 기간 */
+  /** 개발 기간. 구간이 둘이면 " · "로 잇는다 */
   period: string;
   /** 핵심 가치 — 문제·해결 요지 한두 문장 */
   value?: string;
@@ -20,7 +20,7 @@ export const projects: Project[] = [
       "성능 개선: 함수 리전을 서울로 옮겨 TTFB 574~1,402ms → 133~138ms (프리뷰 측정)",
       "가설 검증과 전환: 결과를 보기 전에 중단 기준(외부 작성자 3명 미만)을 정하고, 중단 기준에 해당해 생성·공유 가설을 접은 뒤 저장·복제 중심의 2.0 배포",
     ],
-    period: "2026.08.12 – 2026.09.10",
+    period: "2026.08 – 2026.09 개발 · 2026.10 – 현재 운영",
     value: "실제 개발자들이 어떤 상황에서, 어떤 순서로 agent를 쓰는지, 그 워크플로우를 카드 한 장으로 공유한다.",
     skills: ["Next.js", "TypeScript", "Supabase", "Vercel"],
   },
