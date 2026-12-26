@@ -9,6 +9,7 @@ Next.js 16 App Router + React 19 + Tailwind v4 기반 1페이지 프로덕트 �
 - `npm run dev` 개발 서버
 - `npm run build` / `npm start` 빌드·실행
 - `npm run lint` ESLint (eslint-config-next)
+- `npm run pdf` 빌드 후 로컬 Chrome으로 `public/resume.pdf` 생성
 
 ## 핵심 원칙
 - 디자인 기준은 `../bankan-brand/docs/resume/RESUME-DESIGN-SPEC.md`(시안 A). 바꿀 때는 규격을 먼저 고친다.
@@ -19,7 +20,7 @@ Next.js 16 App Router + React 19 + Tailwind v4 기반 1페이지 프로덕트 �
 - 섹션 순서: 첫 화면 → About → Experience → Projects → Skills → Education. 제목은 영문만.
 - 기본은 밝은 화면이다. 시스템 설정은 따르지 않고 `ThemeToggle`로 고른 값만 `localStorage`에 남긴다. 상단 버튼은 아이콘이며, 화면 전환 아이콘은 누르면 바뀔 화면을 나타낸다.
 - 연락처는 상단에만 둔다. 화면은 아이콘만, PDF는 아이콘과 주소를 함께 보인다. 이메일은 복사만 하고 메일 앱을 열지 않는다. 아이콘은 라이브러리 없이 `icons.tsx`에 SVG로 둔다. 맨 위로 버튼(`.to-top`)은 CSS sticky라 스크립트가 없고, 한 화면 내린 뒤부터 보인다.
-- PDF는 브라우저 인쇄(`PrintButton`)로 저장한다. `@media print`는 레이어 밖에 두어 화면 규칙을 이기고, 항상 밝은 색으로 바꾼다. 본문 9.4pt, **2쪽**. 내용을 고치면 쪽수를 다시 확인한다.
+- PDF는 미리 만든 `public/resume.pdf`를 바로 내려받는다. **내용이나 인쇄 규칙을 바꾸면 `npm run pdf`로 다시 만들어 함께 커밋한다.** `@media print`는 레이어 밖에 두어 화면 규칙을 이기고, 항상 밝은 색으로 바꾼다. 본문 9.4pt, **2쪽**. 내용을 고치면 쪽수를 다시 확인한다.
 - 내용은 `src/data/*.ts`에서만 고친다. 기간은 `시작 – 끝`(en dash)으로 쓴다. `Row`가 이 구분자로 나눈다. 프로젝트 기간과 수치는 포트폴리오와 같아야 한다.
 - 프로젝트·경력의 `skills`는 핵심만 5개 이내. 전체 목록은 포트폴리오가 맡는다.
 - `/qr`은 `lib/site.ts`의 `siteUrl`(`NEXT_PUBLIC_SITE_URL` → Vercel 주입 → localhost)을 쓴다. 스캔을 위해 흰 바탕을 유지한다.
@@ -33,8 +34,9 @@ src/
                  qr/page.tsx, not-found.tsx
   components/    Hero, About, Experience, Projects, Skills, Education, Footer,
                  Section(제목), Row(기간+세로선+내용, Tech·Points), EditorialLink, icons,
-                 ThemeToggle, PrintButton, CopyEmailButton
+                 ThemeToggle, CopyEmailButton
   data/          profile, about, experiences, projects, skills, education
   lib/           site.ts(siteUrl)
+scripts/         make-pdf.mjs(PDF 생성)
 docs/            history.md(작업 기록, git 제외)
 ```

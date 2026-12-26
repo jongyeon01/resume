@@ -3,18 +3,26 @@ import Education from "@/components/Education";
 import Experience from "@/components/Experience";
 import Footer from "@/components/Footer";
 import Hero from "@/components/Hero";
-import PrintButton from "@/components/PrintButton";
 import Projects from "@/components/Projects";
 import Skills from "@/components/Skills";
 import ThemeToggle from "@/components/ThemeToggle";
-import { ArrowUp } from "@/components/icons";
+import { ArrowUp, Download } from "@/components/icons";
 
 export default function Home() {
   return (
     <div className="page">
       <div className="tools">
         <ThemeToggle />
-        <PrintButton />
+        {/* 파일은 npm run pdf가 만든다 */}
+        <a
+          href="/resume.pdf"
+          download="김종연_이력서.pdf"
+          className="tool"
+          aria-label="이력서 PDF 내려받기"
+          title="PDF 내려받기"
+        >
+          <Download />
+        </a>
       </div>
       <main>
         <Hero />
