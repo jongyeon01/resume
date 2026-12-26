@@ -86,8 +86,8 @@ export const experiences: Experience[] = [
         description: [
           "게스트·호스트·운영자 3개 사용자 역할의 요구사항을 화면 단위 명세로 구체화하고 프로토타입 개발",
           "백엔드 구축 없이 LocalStorage를 활용하여 예약·매물 등록·정산 3가지 핵심 서비스 검증",
-          "Kakao Maps API와 TossPayments 테스트 결제를 연동하여 지도 기반 매물 탐색부터 결제까지의 사용자 경험 구현",
-          "프로토타입 시연 피드백을 반영하여 정산 주체를 운영자에서 호스트로 변경하고, 역할별 권한 및 서비스 이용 흐름 재설계",
+          "Kakao Maps API·TossPayments 테스트 결제로 지도 탐색부터 결제까지 구현",
+          "시연 피드백으로 정산 주체를 운영자에서 호스트로 바꾸고 권한·이용 흐름 재설계",
         ],
         skills: ["Next.js", "TypeScript", "LocalStorage", "Kakao Maps API", "TossPayments"],
       },
