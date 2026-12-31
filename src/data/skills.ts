@@ -43,10 +43,6 @@ export const skillCategories: SkillCategory[] = [
     ],
   },
   {
-    category: "Testing",
-    items: [{ name: "Playwright", level: 2 }],
-  },
-  {
     category: "Deployment",
     items: [
       { name: "Vercel", level: 3 },
