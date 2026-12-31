@@ -27,6 +27,8 @@ export const skillCategories: SkillCategory[] = [
       { name: "Next.js", level: 3 },
       { name: "TypeScript", level: 2 },
       { name: "Tailwind CSS", level: 2 },
+      { name: "TanStack Query", level: 2 },
+      { name: "Zustand", level: 2 },
     ],
   },
   {
@@ -39,6 +41,10 @@ export const skillCategories: SkillCategory[] = [
       { name: "AWS RDS", level: 2 },
       { name: "AWS EC2", level: 2 },
     ],
+  },
+  {
+    category: "Testing",
+    items: [{ name: "Playwright", level: 2 }],
   },
   {
     category: "Deployment",
